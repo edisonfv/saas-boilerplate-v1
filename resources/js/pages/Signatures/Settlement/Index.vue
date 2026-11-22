@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
@@ -102,60 +103,53 @@ function applyPeriod(): void {
     <Head title="Liquidación de firmas" />
 
     <GeneralLayout title="Liquidación de firmas">
-        <div class="col-span-12 space-y-6">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Firmas electrónicas
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                    >
-                        Liquidación y rentabilidad
-                    </h2>
-                    <p
-                        class="mt-1 max-w-3xl text-sm text-ink-600 dark:text-ink-400"
-                    >
-                        Firmas enviadas a la entidad certificadora entre el
-                        {{ date(period.from) }} y el {{ date(period.to) }}: lo
-                        cobrado a tus clientes frente a lo que te costó cada
-                        firma.
-                    </p>
-                </div>
-
-                <form
-                    class="flex flex-wrap items-end gap-2"
-                    @submit.prevent="applyPeriod"
+        <div class="col-span-12 space-y-5">
+            <PageHeader
+                eyebrow="Firmas electrónicas"
+                title="Liquidación y rentabilidad"
+            >
+                <p
+                    class="mt-1 max-w-3xl text-sm text-ink-600 dark:text-ink-400"
                 >
-                    <div>
-                        <label for="desde" :class="ui.label">Desde</label>
-                        <input
-                            id="desde"
-                            v-model="from"
-                            type="date"
-                            :class="ui.input"
-                        />
-                    </div>
-                    <div>
-                        <label for="hasta" :class="ui.label">Hasta</label>
-                        <input
-                            id="hasta"
-                            v-model="to"
-                            type="date"
-                            :min="from"
-                            :class="ui.input"
-                        />
-                    </div>
-                    <button type="submit" :class="ui.buttonSecondary">
-                        Aplicar
-                    </button>
-                    <a :href="exportUrl" :class="ui.buttonPrimary">
-                        Exportar CSV
-                    </a>
-                </form>
-            </div>
+                    Firmas enviadas a la entidad certificadora entre el
+                    {{ date(period.from) }} y el {{ date(period.to) }}: lo
+                    cobrado a tus clientes frente a lo que te costó cada firma.
+                </p>
+                <template #actions>
+                    <form
+                        class="flex flex-wrap items-end gap-2"
+                        @submit.prevent="applyPeriod"
+                    >
+                        <div>
+                            <label for="desde" :class="ui.label">Desde</label>
+                            <input
+                                id="desde"
+                                v-model="from"
+                                type="date"
+                                :class="ui.input"
+                            />
+                        </div>
+                        <div>
+                            <label for="hasta" :class="ui.label">Hasta</label>
+                            <input
+                                id="hasta"
+                                v-model="to"
+                                type="date"
+                                :min="from"
+                                :class="ui.input"
+                            />
+                        </div>
+                        <button type="submit" :class="ui.buttonSecondary">
+                            Aplicar
+                        </button>
+                        <a :href="exportUrl" :class="ui.buttonPrimary">
+                            Exportar CSV
+                        </a>
+                    </form>
+                </template>
+            </PageHeader>
 
-            <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 <StatCard
                     label="Firmas liquidadas"
                     :value="summary.sold"

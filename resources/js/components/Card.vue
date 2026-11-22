@@ -13,9 +13,7 @@ const { t } = useTranslations();
 </script>
 
 <template>
-    <div
-        class="rounded-xl border border-ink-200 bg-white shadow-sm shadow-ink-950/[0.03] dark:border-ink-800 dark:bg-ink-900"
-    >
+    <div class="surface">
         <div
             v-if="title"
             class="border-b border-ink-200 px-5 py-4 dark:border-ink-800"

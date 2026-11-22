@@ -4,6 +4,7 @@ import { update } from '@/actions/Modules/Central/Http/Controllers/LimitTypeCont
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import central from '@/routes/central';
 
@@ -21,7 +22,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.limitType.name}`" />
 
     <CentralLayout :title="`Editar ${props.limitType.name}`">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="central.limitTypes.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -30,16 +31,10 @@ const props = defineProps<{
                 Volver a límites
             </Link>
 
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Catálogo central
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Editar tipo de límite
-                </h2>
-            </div>
+            <PageHeader
+                eyebrow="Catálogo central"
+                title="Editar tipo de límite"
+            />
 
             <Form
                 autocomplete="off"
@@ -106,6 +101,7 @@ const props = defineProps<{
                     :processing="processing"
                     :is-dirty="isDirty"
                     submit-label="Guardar cambios"
+                    hint="Cambiar la clave afecta a los tenants que ya tienen este límite en su plan."
                     processing-label="Guardando…"
                     :cancel-href="central.limitTypes.index().url"
                 />

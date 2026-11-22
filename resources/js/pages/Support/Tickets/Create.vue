@@ -128,6 +128,7 @@ defineProps<{
                 :processing="processing"
                 :is-dirty="isDirty"
                 submit-label="Enviar solicitud"
+                hint="Recibirás un correo de confirmación; la prioridad ajusta los plazos de respuesta de tu plan."
                 processing-label="Enviando…"
                 :cancel-href="tenant.support.tickets.index().url"
             />

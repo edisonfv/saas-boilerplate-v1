@@ -4,6 +4,7 @@ import { update } from '@/actions/Modules/Central/Http/Controllers/StaffControll
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import central from '@/routes/central';
 
@@ -22,7 +23,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.user.name}`" />
 
     <CentralLayout :title="`Editar ${props.user.name}`">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="central.staff.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -31,19 +32,11 @@ const props = defineProps<{
                 Volver a staff
             </Link>
 
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Control de acceso
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    {{ props.user.name }}
-                </h2>
+            <PageHeader eyebrow="Control de acceso" :title="props.user.name">
                 <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
                     {{ props.user.email }}
                 </p>
-            </div>
+            </PageHeader>
 
             <Form
                 autocomplete="off"
@@ -82,6 +75,7 @@ const props = defineProps<{
                     submit-label="Guardar cambios"
                     processing-label="Guardando…"
                     :cancel-href="central.staff.index().url"
+                    hint="Los permisos cambian al guardar; el último super-admin no puede perder su rol."
                 />
             </Form>
         </div>

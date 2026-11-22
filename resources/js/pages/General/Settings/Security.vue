@@ -33,7 +33,7 @@ const { t } = useTranslations();
     <Head :title="t('Seguridad')" />
 
     <GeneralLayout title="Seguridad">
-        <div class="max-w-3xl space-y-6">
+        <div class="max-w-3xl space-y-5">
             <Card title="Verificación en dos pasos">
                 <div class="space-y-5 text-sm text-ink-600 dark:text-ink-300">
                     <div class="flex items-center justify-between gap-4">

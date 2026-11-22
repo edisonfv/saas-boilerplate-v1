@@ -2,6 +2,7 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import Card from '@/components/Card.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
@@ -94,26 +95,14 @@ function markInvoiced(): void {
     <Head title="Reportes de soporte" />
 
     <CentralLayout title="Reportes de soporte">
-        <div class="space-y-6">
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Soporte
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Facturación y satisfacción
-                </h2>
-                <p
-                    class="mt-2 max-w-3xl text-sm text-ink-600 dark:text-ink-400"
-                >
-                    Horas consumidas en el ciclo vigente de cada tenant, cobros
-                    pendientes por ticket y la calidad de la atención (CSAT) por
-                    agente.
-                </p>
-            </div>
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Soporte"
+                title="Facturación y satisfacción"
+                description="Horas consumidas en el ciclo vigente de cada tenant, cobros pendientes por ticket y la calidad de la atención (CSAT) por agente."
+            />
 
-            <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 <StatCard
                     label="Por cobrar (ciclo actual)"
                     :value="formatMoney(totalDue)"

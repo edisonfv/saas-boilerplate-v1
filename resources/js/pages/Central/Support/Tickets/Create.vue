@@ -242,6 +242,7 @@ watch(tenantId, (id) => {
                 :processing="processing"
                 :is-dirty="isDirty"
                 submit-label="Registrar ticket"
+                hint="El solicitante recibe un correo de confirmación; si el plan del tenant tiene SLA, los plazos dependen de la prioridad."
                 processing-label="Registrando…"
                 :cancel-href="central.support.tickets.index().url"
             />

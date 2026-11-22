@@ -3,11 +3,13 @@ import { Form, Head, Link } from '@inertiajs/vue3';
 import { destroy } from '@/actions/Modules/General/Http/Controllers/RoleController';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
+import { ui } from '@/lib/ui';
 import tenant from '@/routes/tenant';
 
 interface RoleRow {
@@ -49,30 +51,22 @@ const { t } = useTranslations();
     <Head :title="t('Roles')" />
 
     <GeneralLayout title="Roles">
-        <div class="space-y-6">
-            <div
-                class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
-            >
-                <div>
-                    <h2
-                        class="text-xl font-semibold text-ink-900 dark:text-white"
+        <div class="space-y-5">
+            <PageHeader eyebrow="Control de acceso" title="Roles">
+                <p class="mt-1 text-sm text-ink-600 dark:text-ink-400">
+                    Crea roles combinando los permisos disponibles ({{
+                        stats.totalPermissions
+                    }}) y asígnalos a tus usuarios.
+                </p>
+                <template v-if="can.create" #actions>
+                    <Link
+                        :href="tenant.roles.create().url"
+                        :class="ui.buttonPrimary"
                     >
-                        {{ t('Roles') }}
-                    </h2>
-                    <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
-                        Crea roles combinando los permisos disponibles ({{
-                            stats.totalPermissions
-                        }}) y asígnalos a tus usuarios.
-                    </p>
-                </div>
-                <Link
-                    v-if="can.create"
-                    :href="tenant.roles.create().url"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700"
-                >
-                    {{ t('Nuevo rol') }}
-                </Link>
-            </div>
+                        {{ t('Nuevo rol') }}
+                    </Link>
+                </template>
+            </PageHeader>
 
             <Card>
                 <div

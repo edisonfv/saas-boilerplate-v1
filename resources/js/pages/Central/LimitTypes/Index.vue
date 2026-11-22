@@ -4,10 +4,12 @@ import { toggleActive } from '@/actions/Modules/Central/Http/Controllers/LimitTy
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
+import { ui } from '@/lib/ui';
 import central from '@/routes/central';
 
 interface LimitTypeRow {
@@ -43,35 +45,22 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
     <Head title="Límites" />
 
     <CentralLayout title="Límites">
-        <div class="space-y-6">
-            <div
-                class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Catálogo central"
+                title="Tipos de límite"
+                description="Contadores comerciales (usuarios, almacenamiento, etc.) que un plan puede acotar con un valor."
             >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Catálogo central
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
+                <template v-if="can.create" #actions>
+                    <Link
+                        :href="central.limitTypes.create().url"
+                        :class="ui.buttonPrimary"
                     >
-                        Tipos de límite
-                    </h2>
-                    <p
-                        class="mt-2 max-w-2xl text-sm text-ink-600 dark:text-ink-400"
-                    >
-                        Contadores comerciales (usuarios, almacenamiento, etc.)
-                        que un plan puede acotar con un valor.
-                    </p>
-                </div>
-                <Link
-                    v-if="can.create"
-                    :href="central.limitTypes.create().url"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700"
-                >
-                    <Icon name="plus" class="size-4.5" />
-                    Nuevo límite
-                </Link>
-            </div>
+                        <Icon name="plus" class="size-4.5" />
+                        Nuevo límite
+                    </Link>
+                </template>
+            </PageHeader>
 
             <Card>
                 <div

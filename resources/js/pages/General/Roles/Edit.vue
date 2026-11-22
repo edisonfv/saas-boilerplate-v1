@@ -3,6 +3,7 @@ import { Form, Head, Link } from '@inertiajs/vue3';
 import { update } from '@/actions/Modules/General/Http/Controllers/RoleController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
@@ -28,7 +29,7 @@ const { t } = useTranslations();
     <Head :title="`Editar ${props.role.name}`" />
 
     <GeneralLayout :title="`Editar ${props.role.name}`">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="tenant.roles.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
@@ -36,9 +37,7 @@ const { t } = useTranslations();
                 {{ t('Volver a roles') }}
             </Link>
 
-            <h2 class="text-xl font-semibold text-ink-900 dark:text-white">
-                {{ t('Editar rol') }}
-            </h2>
+            <PageHeader eyebrow="Control de acceso" title="Editar rol" />
 
             <Form
                 autocomplete="off"
@@ -112,6 +111,7 @@ const { t } = useTranslations();
                     submit-label="Guardar cambios"
                     processing-label="Guardando…"
                     :cancel-href="tenant.roles.index().url"
+                    hint="Los cambios de permisos aplican a todos los usuarios que tienen este rol."
                 />
             </Form>
         </div>

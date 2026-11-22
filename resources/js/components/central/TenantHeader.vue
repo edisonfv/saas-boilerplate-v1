@@ -61,9 +61,7 @@ const tabs = computed(() =>
             Volver a tenants
         </Link>
 
-        <section
-            class="rounded-xl border border-ink-200 bg-white shadow-sm dark:border-ink-800 dark:bg-ink-900"
-        >
+        <section class="surface">
             <div
                 class="flex flex-col gap-4 p-5 md:flex-row md:items-start md:justify-between"
             >
