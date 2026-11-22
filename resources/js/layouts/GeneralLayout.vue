@@ -105,7 +105,7 @@ const sections: NavigationSection[] = [
         :sections="sections"
         :home-href="tenant.dashboard().url"
         :logout-href="destroy().url"
-        :profile-href="tenant.security.edit().url"
+        :profile-href="tenant.profile.edit().url"
         :caption="caption"
         user-fallback="Usuario"
     >

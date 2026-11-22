@@ -15,6 +15,7 @@ use Modules\General\Http\Controllers\Auth\TwoFactorChallengeController;
 use Modules\General\Http\Controllers\Auth\VerifyEmailController;
 use Modules\General\Http\Controllers\DashboardController;
 use Modules\General\Http\Controllers\RoleController;
+use Modules\General\Http\Controllers\Settings\ProfileController;
 use Modules\General\Http\Controllers\Settings\SecurityController;
 use Modules\General\Http\Controllers\UserController;
 
@@ -77,6 +78,12 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware(['verified:tenant.verification.notice', 'tenant.active'])->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('tenant.dashboard');
+
+        Route::get('/settings/profile', [ProfileController::class, 'edit'])->name('tenant.profile.edit');
+        Route::patch('/settings/profile', [ProfileController::class, 'update'])->name('tenant.profile.update');
+        Route::put('/settings/password', [ProfileController::class, 'updatePassword'])
+            ->middleware('throttle:6,1')
+            ->name('tenant.profile.password');
 
         // The user's own two-factor settings show secrets: fresh password required.
         Route::middleware('password.confirm:tenant.password.confirm')->prefix('settings')->group(function () {
