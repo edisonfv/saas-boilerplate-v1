@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { money } from '@/lib/signatures';
 import type { CentralSignatureProduct } from '@/lib/signatures';
@@ -28,33 +29,21 @@ defineProps<{
     <Head title="Catálogo de firmas" />
 
     <CentralLayout title="Catálogo de firmas">
-        <div class="space-y-6">
-            <div
-                class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Firmas electrónicas · Uanataca"
+                title="Productos y paquetes"
+                description="El precio de crédito se cobra por firma emitida a los tenants en crédito; los paquetes se venden a los tenants prepago."
             >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Firmas electrónicas · Uanataca
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
+                <template v-if="can.create" #actions>
+                    <Link
+                        :href="central.signatures.products.create().url"
+                        :class="ui.buttonPrimary"
                     >
-                        Productos y paquetes
-                    </h2>
-                    <p class="mt-1 text-sm text-ink-500">
-                        El precio de crédito se cobra por firma emitida a los
-                        tenants en crédito; los paquetes se venden a los tenants
-                        prepago.
-                    </p>
-                </div>
-                <Link
-                    v-if="can.create"
-                    :href="central.signatures.products.create().url"
-                    :class="ui.buttonPrimary"
-                >
-                    <Icon name="plus" class="size-4.5" /> Nuevo producto
-                </Link>
-            </div>
+                        <Icon name="plus" class="size-4.5" /> Nuevo producto
+                    </Link>
+                </template>
+            </PageHeader>
 
             <Card>
                 <div class="overflow-x-auto">

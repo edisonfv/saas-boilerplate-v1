@@ -4,6 +4,7 @@ import { store } from '@/actions/Modules/Central/Http/Controllers/PlanController
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import central from '@/routes/central';
 
@@ -24,7 +25,7 @@ defineProps<{
     <Head title="Nuevo plan" />
 
     <CentralLayout title="Nuevo plan">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="central.plans.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -33,22 +34,11 @@ defineProps<{
                 Volver a planes
             </Link>
 
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Catálogo central
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Crear plan
-                </h2>
-                <p
-                    class="mt-2 max-w-2xl text-sm text-ink-600 dark:text-ink-400"
-                >
-                    Define el nombre, precios por periodo, módulos, features y
-                    límites que incluye este plan.
-                </p>
-            </div>
+            <PageHeader
+                eyebrow="Catálogo central"
+                title="Crear plan"
+                description="Define el nombre, precios por periodo, módulos, features y límites que incluye este plan."
+            />
 
             <Form
                 autocomplete="off"
@@ -236,6 +226,7 @@ defineProps<{
                     :processing="processing"
                     :is-dirty="isDirty"
                     submit-label="Crear plan"
+                    hint="Solo los periodos marcados con precio quedan disponibles para suscribirse."
                     processing-label="Creando…"
                     :cancel-href="central.plans.index().url"
                 />

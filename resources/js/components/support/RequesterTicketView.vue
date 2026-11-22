@@ -3,6 +3,7 @@ import { Link, router } from '@inertiajs/vue3';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import TicketConversation from '@/components/support/TicketConversation.vue';
 import TicketRatingForm from '@/components/support/TicketRatingForm.vue';
 import TicketReplyForm from '@/components/support/TicketReplyForm.vue';
@@ -72,24 +73,8 @@ function cancel(appointment: TicketAppointment): void {
 
 <template>
     <div class="col-span-12 grid grid-cols-12 gap-6">
-        <div class="col-span-12 space-y-6 xl:col-span-8">
-            <div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <Badge :tone="ticketStatusTone(ticket.status)">{{
-                        ticket.status_label
-                    }}</Badge>
-                    <span class="font-mono text-xs text-ink-500">{{
-                        ticket.code
-                    }}</span>
-                    <span class="text-xs text-ink-500"
-                        >· {{ ticket.category_label }}</span
-                    >
-                </div>
-                <h2
-                    class="mt-3 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    {{ ticket.subject }}
-                </h2>
+        <div class="col-span-12 space-y-5 xl:col-span-8">
+            <PageHeader :eyebrow="ticket.code" :title="ticket.subject">
                 <p
                     v-if="ticket.assignee_name"
                     class="mt-1 text-sm text-ink-600 dark:text-ink-400"
@@ -99,7 +84,15 @@ function cancel(appointment: TicketAppointment): void {
                         ticket.assignee_name
                     }}</strong>
                 </p>
-            </div>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                    <Badge :tone="ticketStatusTone(ticket.status)">{{
+                        ticket.status_label
+                    }}</Badge>
+                    <span class="text-xs text-ink-500">{{
+                        ticket.category_label
+                    }}</span>
+                </div>
+            </PageHeader>
 
             <TicketConversation
                 :description="ticket.description"

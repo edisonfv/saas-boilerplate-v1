@@ -4,6 +4,7 @@ import { store } from '@/actions/Modules/Central/Http/Controllers/FeatureControl
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import central from '@/routes/central';
 
@@ -16,7 +17,7 @@ defineProps<{
     <Head title="Nueva feature" />
 
     <CentralLayout title="Nueva feature">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="central.features.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -25,16 +26,7 @@ defineProps<{
                 Volver a features
             </Link>
 
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Catálogo central
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Crear feature
-                </h2>
-            </div>
+            <PageHeader eyebrow="Catálogo central" title="Crear feature" />
 
             <Form
                 autocomplete="off"
@@ -110,6 +102,7 @@ defineProps<{
                     submit-label="Crear feature"
                     processing-label="Creando…"
                     :cancel-href="central.features.index().url"
+                    hint="El slug debe ser único: los tenants comprueban la feature por ese identificador."
                 />
             </Form>
         </div>

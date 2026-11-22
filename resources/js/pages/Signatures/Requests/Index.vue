@@ -4,6 +4,7 @@ import { ref } from 'vue';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import QuotaCard from '@/components/signatures/QuotaCard.vue';
@@ -57,21 +58,9 @@ function applyFilters() {
     <Head title="Firmas electrónicas" />
 
     <GeneralLayout title="Firmas electrónicas">
-        <div class="col-span-12 space-y-6 xl:col-span-8">
-            <div
-                class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
-            >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Punto de venta
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                    >
-                        Solicitudes de firma
-                    </h2>
-                </div>
-                <div class="flex flex-wrap gap-2">
+        <div class="col-span-12 space-y-5 xl:col-span-8">
+            <PageHeader eyebrow="Punto de venta" title="Solicitudes de firma">
+                <template #actions>
                     <Link
                         v-if="can.payments"
                         :href="tenant.signatures.invitations.index().url"
@@ -93,10 +82,10 @@ function applyFilters() {
                     >
                         <Icon name="plus" class="size-4.5" /> Nueva venta
                     </Link>
-                </div>
-            </div>
+                </template>
+            </PageHeader>
 
-            <div class="grid gap-4 sm:grid-cols-3">
+            <div class="grid gap-3 sm:grid-cols-3">
                 <StatCard
                     label="Comprobantes por revisar"
                     :value="counts.payment_review"

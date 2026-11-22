@@ -4,6 +4,7 @@ import { update } from '@/actions/Modules/Central/Http/Controllers/RoleControlle
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import central from '@/routes/central';
 
@@ -26,7 +27,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.role.name}`" />
 
     <CentralLayout :title="`Editar ${props.role.name}`">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="central.roles.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -35,16 +36,7 @@ const props = defineProps<{
                 Volver a roles
             </Link>
 
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Control de acceso
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Editar rol
-                </h2>
-            </div>
+            <PageHeader eyebrow="Control de acceso" title="Editar rol" />
 
             <Form
                 autocomplete="off"
@@ -113,6 +105,7 @@ const props = defineProps<{
                     :processing="processing"
                     :is-dirty="isDirty"
                     submit-label="Guardar cambios"
+                    hint="Los cambios de permisos aplican a todo el staff que tiene este rol."
                     processing-label="Guardando…"
                     :cancel-href="central.roles.index().url"
                 />

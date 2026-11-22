@@ -977,6 +977,7 @@ function submit() {
             :processing="form.processing"
             :is-dirty="form.isDirty"
             :submit-label="submitLabel"
+            hint="Guardar no la envía aún: desde su detalle la envías a la entidad certificadora."
             processing-label="Guardando…"
             :cancel-href="cancelHref"
         />

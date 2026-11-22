@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import SlotPicker from '@/components/support/SlotPicker.vue';
 import TicketConversation from '@/components/support/TicketConversation.vue';
 import TicketReplyForm from '@/components/support/TicketReplyForm.vue';
@@ -273,25 +274,8 @@ function describeEvent(event: StaffTicket['events'][number]): string {
     <Head :title="`${ticket.code} · ${ticket.subject}`" />
 
     <CentralLayout :title="ticket.code">
-        <div class="col-span-12 space-y-6 xl:col-span-8">
-            <div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <Badge :tone="ticketStatusTone(ticket.status)">{{
-                        ticket.status_label
-                    }}</Badge>
-                    <Badge :tone="ticketPriorityTone(ticket.priority)">{{
-                        ticket.priority_label
-                    }}</Badge>
-                    <Badge tone="gray">{{ ticket.category_label }}</Badge>
-                    <span class="text-xs text-ink-500"
-                        >vía {{ ticket.channel_label }}</span
-                    >
-                </div>
-                <h2
-                    class="mt-3 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    {{ ticket.subject }}
-                </h2>
+        <div class="col-span-12 space-y-5 xl:col-span-8">
+            <PageHeader :eyebrow="ticket.code" :title="ticket.subject">
                 <p class="mt-1 text-sm text-ink-600 dark:text-ink-400">
                     {{ ticket.requester_name }} &lt;{{
                         ticket.requester_email
@@ -303,7 +287,19 @@ function describeEvent(event: StaffTicket['events'][number]): string {
                         · Módulo {{ ticket.module_name }}</template
                     >
                 </p>
-            </div>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                    <Badge :tone="ticketStatusTone(ticket.status)">{{
+                        ticket.status_label
+                    }}</Badge>
+                    <Badge :tone="ticketPriorityTone(ticket.priority)">{{
+                        ticket.priority_label
+                    }}</Badge>
+                    <Badge tone="gray">{{ ticket.category_label }}</Badge>
+                    <span class="text-xs text-ink-500"
+                        >vía {{ ticket.channel_label }}</span
+                    >
+                </div>
+            </PageHeader>
 
             <TicketConversation
                 :description="ticket.description"

@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
@@ -151,38 +152,24 @@ watch(search, () => {
     <Head title="Tickets de soporte" />
 
     <CentralLayout title="Tickets de soporte">
-        <div class="space-y-6">
-            <div
-                class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Mesa de ayuda"
+                title="Solicitudes de los clientes"
+                description="Atiende, asigna y da seguimiento a los tickets que llegan desde los tenants, el formulario público y el staff."
             >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Mesa de ayuda
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
+                <template v-if="can.create" #actions>
+                    <Link
+                        :href="central.support.tickets.create().url"
+                        :class="ui.buttonPrimary"
                     >
-                        Solicitudes de los clientes
-                    </h2>
-                    <p
-                        class="mt-2 max-w-2xl text-sm text-ink-600 dark:text-ink-400"
-                    >
-                        Atiende, asigna y da seguimiento a los tickets que
-                        llegan desde los tenants, el formulario público y el
-                        staff.
-                    </p>
-                </div>
-                <Link
-                    v-if="can.create"
-                    :href="central.support.tickets.create().url"
-                    :class="ui.buttonPrimary"
-                >
-                    <Icon name="plus" class="size-4.5" />
-                    Registrar ticket
-                </Link>
-            </div>
+                        <Icon name="plus" class="size-4.5" />
+                        Registrar ticket
+                    </Link>
+                </template>
+            </PageHeader>
 
-            <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 <StatCard
                     label="Abiertos"
                     :value="stats.open"

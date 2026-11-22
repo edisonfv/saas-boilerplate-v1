@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { store } from '@/actions/Modules/General/Http/Controllers/UserController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
@@ -24,7 +25,7 @@ const { t } = useTranslations();
     <Head :title="t('Invitar usuario')" />
 
     <GeneralLayout title="Invitar usuario">
-        <div class="max-w-3xl space-y-6">
+        <div class="max-w-3xl space-y-5">
             <Link
                 :href="tenant.users.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
@@ -32,11 +33,8 @@ const { t } = useTranslations();
                 {{ t('Volver a usuarios') }}
             </Link>
 
-            <div>
-                <h2 class="text-xl font-semibold text-ink-900 dark:text-white">
-                    {{ t('Invitar usuario') }}
-                </h2>
-                <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
+            <PageHeader eyebrow="Control de acceso" title="Invitar usuario">
+                <p class="mt-1 text-sm text-ink-600 dark:text-ink-400">
                     {{ t('Recibirá un correo para crear su contraseña.') }}
                     <template v-if="seats.limit !== null">
                         {{
@@ -47,7 +45,7 @@ const { t } = useTranslations();
                         }}
                     </template>
                 </p>
-            </div>
+            </PageHeader>
 
             <p
                 v-if="isFull"
@@ -127,6 +125,7 @@ const { t } = useTranslations();
                     submit-label="Enviar invitación"
                     processing-label="Enviando…"
                     :cancel-href="tenant.users.index().url"
+                    hint="El usuario entra con los roles marcados en cuanto crea su contraseña desde el correo."
                 />
             </Form>
         </div>

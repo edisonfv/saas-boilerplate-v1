@@ -75,7 +75,7 @@ const isActive = computed(() => props.tenant.status === 'Active');
     <Head :title="`Tenant: ${tenant.company_name ?? tenant.id}`" />
 
     <CentralLayout :title="`Tenant: ${tenant.id}`">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <TenantHeader :tenant="header" active="summary">
                 <template #actions>
                     <Form
@@ -143,7 +143,7 @@ const isActive = computed(() => props.tenant.status === 'Active');
                 </template>
             </TenantHeader>
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <StatCard
                     label="Módulos activos"
                     :value="entitlements?.modules.length ?? 0"
