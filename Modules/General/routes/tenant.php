@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use Modules\General\Http\Controllers\Auth\AuthenticatedSessionController;
+use Modules\General\Http\Controllers\Auth\ConfirmablePasswordController;
+use Modules\General\Http\Controllers\Auth\EmailVerificationNotificationController;
+use Modules\General\Http\Controllers\Auth\EmailVerificationPromptController;
 use Modules\General\Http\Controllers\Auth\ImpersonationController;
+use Modules\General\Http\Controllers\Auth\NewPasswordController;
+use Modules\General\Http\Controllers\Auth\PasswordResetLinkController;
+use Modules\General\Http\Controllers\Auth\TwoFactorChallengeController;
+use Modules\General\Http\Controllers\Auth\VerifyEmailController;
 use Modules\General\Http\Controllers\DashboardController;
 use Modules\General\Http\Controllers\RoleController;
+use Modules\General\Http\Controllers\Settings\SecurityController;
 use Modules\General\Http\Controllers\UserController;
 
 /*
@@ -25,6 +33,19 @@ use Modules\General\Http\Controllers\UserController;
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('tenant.login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+
+    Route::get('/two-factor-challenge', [TwoFactorChallengeController::class, 'create'])->name('tenant.two-factor.login');
+    Route::post('/two-factor-challenge', [TwoFactorChallengeController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('tenant.two-factor.login.store');
+
+    Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('tenant.password.request');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('tenant.password.email');
+
+    Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('tenant.password.reset');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('tenant.password.store');
 });
 
 // One-time token issued by central staff (see TenantImpersonationController).
@@ -36,8 +57,28 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('tenant.logout');
     Route::post('/impersonate/leave', [ImpersonationController::class, 'leave'])->name('tenant.impersonation.leave');
 
-    Route::middleware('tenant.active')->group(function () {
+    Route::get('/verify-email', EmailVerificationPromptController::class)->name('tenant.verification.notice');
+    Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('tenant.verification.verify');
+    Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('tenant.verification.send');
+
+    Route::get('/confirm-password', [ConfirmablePasswordController::class, 'show'])->name('tenant.password.confirm');
+    Route::post('/confirm-password', [ConfirmablePasswordController::class, 'store'])->middleware('throttle:6,1');
+
+    Route::middleware(['verified:tenant.verification.notice', 'tenant.active'])->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('tenant.dashboard');
+
+        // The user's own two-factor settings show secrets: fresh password required.
+        Route::middleware('password.confirm:tenant.password.confirm')->prefix('settings')->group(function () {
+            Route::get('/security', [SecurityController::class, 'edit'])->name('tenant.security.edit');
+            Route::post('/two-factor', [SecurityController::class, 'enable'])->name('tenant.two-factor.enable');
+            Route::post('/two-factor/confirm', [SecurityController::class, 'confirm'])->name('tenant.two-factor.confirm');
+            Route::delete('/two-factor', [SecurityController::class, 'disable'])->name('tenant.two-factor.disable');
+            Route::post('/two-factor/recovery-codes', [SecurityController::class, 'regenerateRecoveryCodes'])->name('tenant.two-factor.recovery-codes');
+        });
 
         Route::middleware('permission:tenant.users.view')->group(function () {
             Route::get('/users', [UserController::class, 'index'])->name('tenant.users.index');

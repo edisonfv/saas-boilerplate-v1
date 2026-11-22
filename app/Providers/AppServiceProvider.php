@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Fortify\Fortify;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,6 +35,11 @@ class AppServiceProvider extends ServiceProvider
         // The certification authority behind the Signatures module; swap the
         // adapter here to change (or fake) the provider.
         $this->app->bind(SignatureProvider::class, UanatacaSignatureProvider::class);
+
+        // Fortify only provides two-factor authentication building blocks
+        // (TOTP, QR, recovery codes); central and tenant auth keep their own
+        // routes/controllers, so its catch-all routes must not register.
+        Fortify::ignoreRoutes();
     }
 
     /**
@@ -92,21 +98,22 @@ class AppServiceProvider extends ServiceProvider
      * (`password.reset`, `verification.verify`), which don't exist here.
      *
      * Reuses Laravel's notification classes unmodified — only the URL
-     * generation is overridden. Tenant doesn't have these routes yet, so
-     * this callback only branches for CentralUser for now.
+     * generation is overridden. Tenant users get their tenant routes
+     * (`tenant.password.reset`, `tenant.verification.verify`), built on the
+     * tenant domain of the current request.
      */
     protected function configureAuthNotifications(): void
     {
         Event::listen(Registered::class, SendEmailVerificationNotification::class);
 
         ResetPassword::createUrlUsing(function (CanResetPassword $notifiable, string $token): string {
-            $routeName = $notifiable instanceof CentralUser ? 'central.password.reset' : 'password.reset';
+            $routeName = $notifiable instanceof CentralUser ? 'central.password.reset' : 'tenant.password.reset';
 
             return route($routeName, ['token' => $token, 'email' => $notifiable->getEmailForPasswordReset()]);
         });
 
         VerifyEmail::createUrlUsing(function (Model&MustVerifyEmail $notifiable): string {
-            $routeName = $notifiable instanceof CentralUser ? 'central.verification.verify' : 'verification.verify';
+            $routeName = $notifiable instanceof CentralUser ? 'central.verification.verify' : 'tenant.verification.verify';
 
             return URL::temporarySignedRoute(
                 $routeName,

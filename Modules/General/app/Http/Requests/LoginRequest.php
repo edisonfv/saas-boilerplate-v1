@@ -2,6 +2,8 @@
 
 namespace Modules\General\Http\Requests;
 
+use App\Models\User;
+use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -33,13 +35,20 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Attempt to authenticate the request's credentials against the tenant's "web" guard.
+     * Check the credentials against the tenant's "web" user provider without
+     * logging in yet: users with two-factor authentication still have to
+     * pass the challenge (see AuthenticatedSessionController::store()).
      */
-    public function authenticate(): void
+    public function validateCredentials(): User
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::guard('web')->attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        /** @var EloquentUserProvider $provider */
+        $provider = Auth::guard('web')->getProvider();
+        $credentials = ['email' => $this->string('email')->toString(), 'password' => $this->string('password')->toString()];
+        $user = $provider->retrieveByCredentials(['email' => $credentials['email']]);
+
+        if (! $user instanceof User || ! $provider->validateCredentials($user, $credentials)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -47,7 +56,11 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        $provider->rehashPasswordIfRequired($user, $credentials);
+
         RateLimiter::clear($this->throttleKey());
+
+        return $user;
     }
 
     /**

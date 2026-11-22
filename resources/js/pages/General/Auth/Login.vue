@@ -6,6 +6,10 @@ import AuthShell from '@/components/AuthShell.vue';
 import { brand } from '@/lib/brand';
 import tenant from '@/routes/tenant';
 
+defineProps<{
+    status?: string | null;
+}>();
+
 const page = usePage();
 const context = computed(
     () =>
@@ -23,6 +27,13 @@ const context = computed(
         :context="context"
         variant="tenant"
     >
+        <p
+            v-if="status === 'password-reset'"
+            class="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
+        >
+            Tu contraseña fue restablecida. Ya puedes iniciar sesión.
+        </p>
+
         <Form
             :action="store().url"
             method="post"
@@ -60,12 +71,20 @@ const context = computed(
                 </p>
             </div>
 
-            <label
-                class="flex items-center gap-2 text-sm text-ink-600 dark:text-ink-400"
-            >
-                <input type="checkbox" name="remember" class="form-check" />
-                Recordarme
-            </label>
+            <div class="flex items-center justify-between gap-4">
+                <label
+                    class="flex items-center gap-2 text-sm text-ink-600 dark:text-ink-400"
+                >
+                    <input type="checkbox" name="remember" class="form-check" />
+                    Recordarme
+                </label>
+                <Link
+                    :href="tenant.password.request().url"
+                    class="text-sm font-medium text-primary-700 hover:text-primary-800 dark:text-primary-300"
+                >
+                    ¿Olvidaste tu contraseña?
+                </Link>
+            </div>
 
             <button
                 type="submit"
