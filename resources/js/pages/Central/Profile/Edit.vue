@@ -6,7 +6,13 @@ import {
     destroy as destroyProfile,
     update as updateProfile,
 } from '@/actions/Modules/Central/Http/Controllers/ProfileController';
+import {
+    destroy as destroyPhoto,
+    update as updatePhoto,
+} from '@/actions/Modules/Central/Http/Controllers/ProfilePhotoController';
 import Card from '@/components/Card.vue';
+import PageHeader from '@/components/PageHeader.vue';
+import ProfilePhotoCard from '@/components/ProfilePhotoCard.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 
 defineProps<{
@@ -15,7 +21,12 @@ defineProps<{
 
 const page = usePage();
 const authUser = computed(
-    () => page.props.auth?.user as { name: string; email: string } | null,
+    () =>
+        page.props.auth?.user as {
+            name: string;
+            email: string;
+            avatar?: string | null;
+        } | null,
 );
 </script>
 
@@ -23,26 +34,22 @@ const authUser = computed(
     <Head title="Perfil" />
 
     <CentralLayout title="Perfil">
-        <div class="space-y-6">
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Cuenta central
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Perfil y seguridad
-                </h2>
-                <p
-                    class="mt-2 max-w-2xl text-sm text-ink-600 dark:text-ink-400"
-                >
-                    Administra tus datos de staff, credenciales y cierre de
-                    cuenta.
-                </p>
-            </div>
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Cuenta central"
+                title="Perfil y seguridad"
+                description="Administra tus datos de staff, credenciales y cierre de cuenta."
+            />
 
             <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
                 <div class="space-y-6 xl:col-span-2">
+                    <ProfilePhotoCard
+                        v-if="authUser"
+                        :name="authUser.name"
+                        :src="authUser.avatar"
+                        :update-url="updatePhoto().url"
+                        :destroy-url="destroyPhoto().url"
+                    />
                     <Card title="Datos de perfil">
                         <Form
                             autocomplete="off"

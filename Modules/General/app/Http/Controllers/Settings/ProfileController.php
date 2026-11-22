@@ -29,6 +29,7 @@ class ProfileController extends Controller
                 'email' => $user->email,
                 'roles' => $user->getRoleNames(),
                 'two_factor_enabled' => $user->hasEnabledTwoFactorAuthentication(),
+                'photo' => $user->imageUrl(),
             ],
         ]);
     }

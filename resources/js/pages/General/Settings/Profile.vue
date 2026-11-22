@@ -4,8 +4,13 @@ import {
     update,
     updatePassword,
 } from '@/actions/Modules/General/Http/Controllers/Settings/ProfileController';
+import {
+    destroy as destroyPhoto,
+    update as updatePhoto,
+} from '@/actions/Modules/General/Http/Controllers/Settings/ProfilePhotoController';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
+import ProfilePhotoCard from '@/components/ProfilePhotoCard.vue';
 import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
@@ -16,6 +21,7 @@ defineProps<{
         email: string;
         roles: string[];
         two_factor_enabled: boolean;
+        photo: string | null;
     };
 }>();
 
@@ -30,6 +36,13 @@ const { t } = useTranslations();
 
     <GeneralLayout title="Mi perfil">
         <div class="max-w-3xl space-y-6">
+            <ProfilePhotoCard
+                :name="profile.name"
+                :src="profile.photo"
+                :update-url="updatePhoto().url"
+                :destroy-url="destroyPhoto().url"
+            />
+
             <Card title="Datos personales">
                 <Form
                     v-bind="update.form()"

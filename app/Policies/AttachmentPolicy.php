@@ -6,6 +6,7 @@ use App\Models\Attachment;
 use App\Models\CentralUser;
 use App\Models\SupportTicket;
 use App\Models\SupportTicketMessage;
+use App\Models\TenantAttachment;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Model;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Gate;
  */
 class AttachmentPolicy
 {
-    public function view(CentralUser|User $user, Attachment $attachment): Response
+    public function view(CentralUser|User $user, Attachment|TenantAttachment $attachment): Response
     {
         $owner = $attachment->attachable;
 

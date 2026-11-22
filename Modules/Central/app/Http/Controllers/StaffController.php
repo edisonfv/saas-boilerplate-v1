@@ -25,13 +25,14 @@ class StaffController extends Controller
             )
             ->allowedSorts('name', 'email', 'created_at')
             ->defaultSort('name')
-            ->with('roles:id,name')
+            ->with(['roles:id,name', 'image'])
             ->paginate(15)
             ->withQueryString()
             ->through(fn (CentralUser $user) => [
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
+                'avatar' => $user->imageUrl(),
                 'roles' => $user->roles->pluck('name'),
                 'email_verified_at' => $user->email_verified_at,
             ]);

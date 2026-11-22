@@ -215,5 +215,19 @@
     "¿Eliminar a :name de este espacio de trabajo?": "Remove :name from this workspace?",
     "¿No puedes entrar o necesitas ayuda?": "Can't sign in or need help?",
     "¿No puedes escanearlo? Ingresa esta clave:": "Can't scan it? Enter this key:",
-    "¿Olvidaste tu contraseña?": "Forgot your password?"
+    "¿Olvidaste tu contraseña?": "Forgot your password?",
+    "Cambios sin guardar": "Unsaved changes",
+    "Foto de perfil": "Profile photo",
+    "Subiendo…": "Uploading…",
+    "Cambiar foto": "Change photo",
+    "Subir foto": "Upload photo",
+    "Quitar": "Remove",
+    "JPG, PNG o WebP de hasta 2 MB, mínimo 64×64 px.": "JPG, PNG or WebP up to 2 MB, at least 64×64 px.",
+    "Foto de perfil actualizada.": "Profile photo updated.",
+    "Foto de perfil eliminada.": "Profile photo removed.",
+    "Es una sección protegida: ingresa tu contraseña para continuar.": "This is a protected area: enter your password to continue.",
+    "El usuario entra con los roles marcados en cuanto crea su contraseña desde el correo.": "The user signs in with the checked roles as soon as they set their password from the email.",
+    "Los cambios de permisos aplican a todos los usuarios que tienen este rol.": "Permission changes apply to every user with this role.",
+    "Los permisos cambian al guardar; el último owner no puede perder su rol.": "Permissions change when you save; the last owner can't lose their role.",
+    "Solo puedes asignar permisos de los módulos que tu empresa tiene contratados.": "You can only grant permissions for modules your company has subscribed to."
 }
