@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Form, Head, Link } from '@inertiajs/vue3';
+import {
+    destroy,
+    resendInvitation,
+} from '@/actions/Modules/General/Http/Controllers/UserController';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Pagination from '@/components/Pagination.vue';
@@ -13,6 +17,8 @@ interface UserRow {
     name: string;
     email: string;
     roles: string[];
+    invitation_pending: boolean;
+    is_self: boolean;
 }
 
 const props = defineProps<{
@@ -27,10 +33,16 @@ const props = defineProps<{
         total: number;
         owners: number;
     };
+    seats: { used: number; limit: number | null };
     can: {
+        create: boolean;
         update: boolean;
+        delete: boolean;
     };
 }>();
+
+const confirmDelete = (name: string) =>
+    window.confirm(`¿Eliminar a ${name} de este espacio de trabajo?`);
 
 const { search, toggleSort, sortIndicator } = useListingFilters(
     tenant.users.index().url,
@@ -43,14 +55,27 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
 
     <GeneralLayout title="Usuarios">
         <div class="space-y-6">
-            <div>
-                <h2 class="text-xl font-semibold text-ink-900 dark:text-white">
-                    Usuarios
-                </h2>
-                <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
-                    {{ stats.total }} usuarios, {{ stats.owners }} con rol
-                    owner.
-                </p>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h2
+                        class="text-xl font-semibold text-ink-900 dark:text-white"
+                    >
+                        Usuarios
+                    </h2>
+                    <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
+                        {{ stats.total }} usuarios, {{ stats.owners }} con rol
+                        owner<template v-if="seats.limit !== null"
+                            >; tu plan admite {{ seats.limit }}</template
+                        >.
+                    </p>
+                </div>
+                <Link
+                    v-if="can.create"
+                    :href="tenant.users.create().url"
+                    class="inline-flex h-10 items-center justify-center rounded-lg bg-primary-600 px-4 text-sm font-medium text-white transition hover:bg-primary-700"
+                >
+                    Invitar usuario
+                </Link>
             </div>
 
             <Card>
@@ -128,16 +153,61 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                             class="text-ink-400"
                                             >Sin rol</span
                                         >
+                                        <Badge
+                                            v-if="user.invitation_pending"
+                                            tone="amber"
+                                            >Invitación pendiente</Badge
+                                        >
                                     </div>
                                 </td>
-                                <td class="px-4 py-4 text-right">
-                                    <Link
-                                        v-if="can.update"
-                                        :href="tenant.users.edit(user.id).url"
-                                        class="text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
+                                <td class="px-4 py-4">
+                                    <div
+                                        class="flex items-center justify-end gap-3"
                                     >
-                                        Editar
-                                    </Link>
+                                        <Form
+                                            v-if="
+                                                can.create &&
+                                                user.invitation_pending
+                                            "
+                                            v-bind="
+                                                resendInvitation.form(user.id)
+                                            "
+                                            #default="{ processing }"
+                                        >
+                                            <button
+                                                type="submit"
+                                                :disabled="processing"
+                                                class="text-ink-500 hover:text-ink-900 disabled:opacity-50 dark:text-ink-400 dark:hover:text-white"
+                                            >
+                                                Reenviar invitación
+                                            </button>
+                                        </Form>
+                                        <Link
+                                            v-if="can.update"
+                                            :href="
+                                                tenant.users.edit(user.id).url
+                                            "
+                                            class="text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
+                                        >
+                                            Editar
+                                        </Link>
+                                        <Form
+                                            v-if="can.delete && !user.is_self"
+                                            v-bind="destroy.form(user.id)"
+                                            :on-before="
+                                                () => confirmDelete(user.name)
+                                            "
+                                            #default="{ processing }"
+                                        >
+                                            <button
+                                                type="submit"
+                                                :disabled="processing"
+                                                class="text-red-600 hover:text-red-800 disabled:opacity-50 dark:text-red-400"
+                                            >
+                                                Eliminar
+                                            </button>
+                                        </Form>
+                                    </div>
                                 </td>
                             </tr>
                             <tr v-if="props.users.data.length === 0">

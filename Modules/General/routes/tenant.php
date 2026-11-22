@@ -8,6 +8,7 @@ use Modules\General\Http\Controllers\Auth\ConfirmablePasswordController;
 use Modules\General\Http\Controllers\Auth\EmailVerificationNotificationController;
 use Modules\General\Http\Controllers\Auth\EmailVerificationPromptController;
 use Modules\General\Http\Controllers\Auth\ImpersonationController;
+use Modules\General\Http\Controllers\Auth\InvitationController;
 use Modules\General\Http\Controllers\Auth\NewPasswordController;
 use Modules\General\Http\Controllers\Auth\PasswordResetLinkController;
 use Modules\General\Http\Controllers\Auth\TwoFactorChallengeController;
@@ -46,6 +47,12 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('tenant.password.reset');
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('tenant.password.store');
+
+    // Invited users set their password (see App\Services\TenantUserInvitations).
+    Route::get('/invitation/{token}', [InvitationController::class, 'create'])->name('tenant.invitation.accept');
+    Route::post('/invitation', [InvitationController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('tenant.invitation.store');
 });
 
 // One-time token issued by central staff (see TenantImpersonationController).
@@ -80,6 +87,15 @@ Route::middleware('auth')->group(function () {
             Route::post('/two-factor/recovery-codes', [SecurityController::class, 'regenerateRecoveryCodes'])->name('tenant.two-factor.recovery-codes');
         });
 
+        Route::middleware('permission:tenant.users.create')->group(function () {
+            Route::get('/users/create', [UserController::class, 'create'])->name('tenant.users.create');
+            Route::post('/users', [UserController::class, 'store'])->name('tenant.users.store');
+            Route::post('/users/{user}/invitation', [UserController::class, 'resendInvitation'])
+                ->can('resendInvitation', 'user')
+                ->middleware('throttle:6,1')
+                ->name('tenant.users.invitation');
+        });
+
         Route::middleware('permission:tenant.users.view')->group(function () {
             Route::get('/users', [UserController::class, 'index'])->name('tenant.users.index');
         });
@@ -88,6 +104,11 @@ Route::middleware('auth')->group(function () {
             Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('tenant.users.edit');
             Route::patch('/users/{user}', [UserController::class, 'update'])->name('tenant.users.update');
         });
+
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])
+            ->middleware('permission:tenant.users.delete')
+            ->can('delete', 'user')
+            ->name('tenant.users.destroy');
 
         Route::middleware('permission:tenant.roles.create')->group(function () {
             Route::get('/roles/create', [RoleController::class, 'create'])->name('tenant.roles.create');

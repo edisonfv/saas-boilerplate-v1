@@ -21,12 +21,11 @@ final class GeneralPermissions
     public static function resources(): array
     {
         return [
-            // No "Create": tenant users aren't created from an admin form —
-            // only listed and assigned roles. Matches UserController, which
-            // has no create/store action.
+            // "Create" invites a user by email (they set their own password);
+            // "Delete" removes them from the workspace.
             'users' => [
                 'label' => 'Usuarios',
-                'actions' => [Action::View(), Action::Update()],
+                'actions' => [Action::View(), Action::Create(), Action::Update(), Action::Delete()],
             ],
             'roles' => [
                 'label' => 'Roles',
