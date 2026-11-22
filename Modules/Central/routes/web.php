@@ -28,6 +28,7 @@ use Modules\Central\Http\Controllers\Support\ScheduleController as SupportSchedu
 use Modules\Central\Http\Controllers\Support\TicketActionController as SupportTicketActionController;
 use Modules\Central\Http\Controllers\Support\TicketController as SupportTicketController;
 use Modules\Central\Http\Controllers\TenantController;
+use Modules\Central\Http\Controllers\TenantImpersonationController;
 
 // Central is the routing exception: these routes resolve only on the central
 // domain (config('tenancy.central_domains')), never through tenancy middleware.
@@ -191,6 +192,10 @@ Route::prefix('central')->name('central.')->group(function () {
             Route::get('/tenants/{tenant}/signatures', [SignatureAccountController::class, 'show'])
                 ->middleware('permission:central.signature-accounts.view')
                 ->name('tenants.signatures');
+
+            Route::post('/tenants/{tenant}/impersonate', [TenantImpersonationController::class, 'store'])
+                ->middleware(['permission:central.tenants.impersonate', 'throttle:10,1'])
+                ->name('tenants.impersonate');
 
             Route::middleware('permission:central.tenants.update')->group(function () {
                 Route::patch('/tenants/{tenant}/toggle-status', [TenantController::class, 'toggleStatus'])->name('tenants.toggle-status');

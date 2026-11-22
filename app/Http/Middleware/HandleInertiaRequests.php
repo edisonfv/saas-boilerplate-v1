@@ -7,6 +7,7 @@ use App\Services\TenantEntitlements;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Middleware;
+use Modules\General\Http\Controllers\Auth\ImpersonationController;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -65,6 +66,10 @@ class HandleInertiaRequests extends Middleware
                 'id' => $tenant->getTenantKey(),
                 'name' => $tenant->company_name ?? $tenant->getTenantKey(),
                 'modules' => app(TenantEntitlements::class)->activeModules($tenant)->values(),
+            ] : null,
+            // Set while central staff act as a tenant user (banner + "leave").
+            'impersonation' => $tenant instanceof Tenant && $request->session()->has(ImpersonationController::SessionKey) ? [
+                'by' => $request->session()->get(ImpersonationController::SessionKey.'.name'),
             ] : null,
             // Dates are rendered in the app timezone (support hours, SLAs,
             // bookings are all defined in it).

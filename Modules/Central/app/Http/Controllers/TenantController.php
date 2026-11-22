@@ -11,6 +11,7 @@ use App\Models\Plan;
 use App\Models\SignatureAccount;
 use App\Models\SignatureProviderRequest;
 use App\Models\Tenant;
+use App\Models\User;
 use App\Services\TenantEntitlements;
 use App\Services\TenantPlanSubscriber;
 use App\Services\TenantPresenter;
@@ -106,13 +107,16 @@ class TenantController extends Controller
         $tenant->load(['domains', 'subscription.plan']);
 
         $subscription = $tenant->subscription;
+        $canImpersonate = $request->user()->can('central.tenants.impersonate');
 
         return Inertia::render('Central/Tenants/Show', [
             'header' => $presenter->header($tenant),
             'can' => [
-                'impersonate' => $request->user()->can('central.tenants.impersonate'),
+                'impersonate' => $canImpersonate,
                 'manage' => $request->user()->can('central.tenants.update'),
             ],
+            // Users staff may "log in as" (see TenantImpersonationController).
+            'impersonableUsers' => $canImpersonate ? $this->impersonableUsers($tenant) : [],
             'tenant' => [
                 'id' => $tenant->getTenantKey(),
                 'company_name' => $tenant->company_name,
@@ -189,6 +193,27 @@ class TenantController extends Controller
         }
 
         return redirect()->route('central.tenants.show', $tenant)->with('status', 'tenant-created');
+    }
+
+    /**
+     * @return list<array{id: string, name: string, email: string, is_owner: bool}>
+     */
+    private function impersonableUsers(Tenant $tenant): array
+    {
+        return $tenant->run(fn (): array => User::query()
+            ->with('roles:id,name')
+            ->orderBy('name')
+            ->limit(100)
+            ->get(['id', 'name', 'email'])
+            ->map(fn (User $user): array => [
+                'id' => $user->getKey(),
+                'name' => $user->name,
+                'email' => $user->email,
+                'is_owner' => $user->roles->contains('name', 'owner'),
+            ])
+            ->sortByDesc('is_owner')
+            ->values()
+            ->all());
     }
 
     /**

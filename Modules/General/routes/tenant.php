@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use Modules\General\Http\Controllers\Auth\AuthenticatedSessionController;
+use Modules\General\Http\Controllers\Auth\ImpersonationController;
 use Modules\General\Http\Controllers\DashboardController;
 use Modules\General\Http\Controllers\RoleController;
 use Modules\General\Http\Controllers\UserController;
@@ -26,8 +27,14 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 });
 
+// One-time token issued by central staff (see TenantImpersonationController).
+Route::get('/impersonate/{token}', [ImpersonationController::class, 'start'])
+    ->middleware('throttle:10,1')
+    ->name('tenant.impersonation.start');
+
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('tenant.logout');
+    Route::post('/impersonate/leave', [ImpersonationController::class, 'leave'])->name('tenant.impersonation.leave');
 
     Route::middleware('tenant.active')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('tenant.dashboard');

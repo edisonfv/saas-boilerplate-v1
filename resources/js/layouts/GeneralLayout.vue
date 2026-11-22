@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { usePage } from '@inertiajs/vue3';
+import { Form, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { destroy } from '@/actions/Modules/General/Http/Controllers/Auth/AuthenticatedSessionController';
+import { leave } from '@/actions/Modules/General/Http/Controllers/Auth/ImpersonationController';
 import AppShell from '@/components/AppShell.vue';
 import { brand } from '@/lib/brand';
 import tenant from '@/routes/tenant';
@@ -18,6 +19,11 @@ const caption = computed(
     () =>
         (page.props.tenant as { name: string } | null)?.name ??
         brand.workspaceName,
+);
+
+/** Set while central staff act as this user (see ImpersonationController). */
+const impersonation = computed(
+    () => page.props.impersonation as { by: string | null } | null,
 );
 
 const sections: NavigationSection[] = [
@@ -105,6 +111,28 @@ const sections: NavigationSection[] = [
         <template #header-actions>
             <slot name="header-actions" />
         </template>
+
+        <div
+            v-if="impersonation"
+            role="status"
+            class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100"
+        >
+            <p>
+                Estás navegando como este usuario
+                <span v-if="impersonation.by">
+                    (sesión iniciada por {{ impersonation.by }})</span
+                >.
+            </p>
+            <Form v-bind="leave.form()" #default="{ processing }">
+                <button
+                    type="submit"
+                    :disabled="processing"
+                    class="font-semibold underline underline-offset-2 disabled:opacity-50"
+                >
+                    Volver a la consola central
+                </button>
+            </Form>
+        </div>
 
         <slot />
     </AppShell>
