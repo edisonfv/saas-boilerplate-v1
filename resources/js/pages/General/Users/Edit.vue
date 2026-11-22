@@ -3,6 +3,7 @@ import { Form, Head, Link } from '@inertiajs/vue3';
 import { update } from '@/actions/Modules/General/Http/Controllers/UserController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
 
@@ -15,6 +16,8 @@ const props = defineProps<{
     roles: { id: string; name: string }[];
     assigned_role_ids: string[];
 }>();
+
+const { t } = useTranslations();
 </script>
 
 <template>
@@ -26,7 +29,7 @@ const props = defineProps<{
                 :href="tenant.users.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
             >
-                Volver a usuarios
+                {{ t('Volver a usuarios') }}
             </Link>
 
             <div>

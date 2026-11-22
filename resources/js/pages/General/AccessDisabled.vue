@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { destroy } from '@/actions/Modules/General/Http/Controllers/Auth/AuthenticatedSessionController';
 import AuthShell from '@/components/AuthShell.vue';
 import { useDateTime } from '@/composables/useDateTime';
+import { useTranslations } from '@/composables/useTranslations';
 import { brand } from '@/lib/brand';
 import { ui } from '@/lib/ui';
 
@@ -35,10 +36,12 @@ const description = computed(() =>
         ? 'El acceso a este espacio de trabajo fue suspendido por el administrador de la plataforma.'
         : 'La suscripción de tu organización caducó. Renuévala para volver a usar el sistema; tus datos se conservan.',
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Espacio inhabilitado" />
+    <Head :title="t('Espacio inhabilitado')" />
 
     <AuthShell
         title="Espacio inhabilitado"
@@ -64,8 +67,11 @@ const description = computed(() =>
         </div>
 
         <p class="mt-6 text-sm text-ink-600 dark:text-ink-400">
-            Comunícate con el equipo de soporte o tu ejecutivo comercial para
-            reactivar el servicio.
+            {{
+                t(
+                    'Comunícate con el equipo de soporte o tu ejecutivo comercial para reactivar el servicio.',
+                )
+            }}
         </p>
 
         <Link
@@ -74,7 +80,7 @@ const description = computed(() =>
             as="button"
             :class="[ui.buttonSecondary, 'mt-6 w-full']"
         >
-            Cerrar sesión
+            {{ t('Cerrar sesión') }}
         </Link>
     </AuthShell>
 </template>

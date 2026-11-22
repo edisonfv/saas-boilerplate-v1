@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Icon from '@/components/Icon.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import type { IconName } from '@/types/icon';
 
 defineProps<{
@@ -8,6 +9,8 @@ defineProps<{
     icon: IconName;
     helper?: string;
 }>();
+
+const { t } = useTranslations();
 </script>
 
 <template>
@@ -21,7 +24,7 @@ defineProps<{
         </div>
         <div class="min-w-0">
             <p class="text-xs font-medium text-ink-500 dark:text-ink-400">
-                {{ label }}
+                {{ t(label) }}
             </p>
             <p
                 class="mt-0.5 text-2xl font-extrabold tracking-tight text-ink-950 tabular-nums dark:text-white"
@@ -32,7 +35,7 @@ defineProps<{
                 v-if="helper"
                 class="mt-0.5 text-xs text-ink-500 dark:text-ink-400"
             >
-                {{ helper }}
+                {{ t(helper) }}
             </p>
         </div>
     </div>

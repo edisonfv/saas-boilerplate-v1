@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { destroy } from '@/actions/Modules/General/Http/Controllers/Auth/AuthenticatedSessionController';
 import { leave } from '@/actions/Modules/General/Http/Controllers/Auth/ImpersonationController';
 import AppShell from '@/components/AppShell.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import { brand } from '@/lib/brand';
 import tenant from '@/routes/tenant';
 import type { NavigationSection } from '@/types/navigation';
@@ -96,6 +97,8 @@ const sections: NavigationSection[] = [
         ],
     },
 ];
+
+const { t } = useTranslations();
 </script>
 
 <template>
@@ -119,10 +122,14 @@ const sections: NavigationSection[] = [
             class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100"
         >
             <p>
-                Estás navegando como este usuario
-                <span v-if="impersonation.by">
-                    (sesión iniciada por {{ impersonation.by }})</span
-                >.
+                {{
+                    impersonation.by
+                        ? t(
+                              'Estás navegando como este usuario (sesión iniciada por :name).',
+                              { name: impersonation.by },
+                          )
+                        : t('Estás navegando como este usuario.')
+                }}
             </p>
             <Form v-bind="leave.form()" #default="{ processing }">
                 <button
@@ -130,7 +137,7 @@ const sections: NavigationSection[] = [
                     :disabled="processing"
                     class="font-semibold underline underline-offset-2 disabled:opacity-50"
                 >
-                    Volver a la consola central
+                    {{ t('Volver a la consola central') }}
                 </button>
             </Form>
         </div>

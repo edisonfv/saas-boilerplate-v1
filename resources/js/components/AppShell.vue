@@ -6,7 +6,9 @@ import AppLogo from '@/components/AppLogo.vue';
 import AppLogoMark from '@/components/AppLogoMark.vue';
 import FlashToast from '@/components/FlashToast.vue';
 import Icon from '@/components/Icon.vue';
+import LocaleToggle from '@/components/LocaleToggle.vue';
 import { useSidebar } from '@/composables/useSidebar';
+import { useTranslations } from '@/composables/useTranslations';
 import type {
     Breadcrumb,
     NavigationItem,
@@ -62,6 +64,7 @@ const theme = computed(() =>
 );
 
 const page = usePage();
+const { t } = useTranslations();
 const {
     isCollapsed: isSidebarCollapsed,
     isRestored,
@@ -86,12 +89,16 @@ const visibleSections = computed(() =>
     props.sections
         .map((section) => ({
             ...section,
-            items: section.items.filter(
-                (item) =>
-                    (!item.permission ||
-                        permissions.value.includes(item.permission)) &&
-                    (!item.module || tenantModules.value.includes(item.module)),
-            ),
+            label: t(section.label),
+            items: section.items
+                .filter(
+                    (item) =>
+                        (!item.permission ||
+                            permissions.value.includes(item.permission)) &&
+                        (!item.module ||
+                            tenantModules.value.includes(item.module)),
+                )
+                .map((item) => ({ ...item, name: t(item.name) })),
         }))
         .filter((section) => section.items.length > 0),
 );
@@ -163,8 +170,8 @@ const breadcrumbs = computed<Breadcrumb[]>(() => {
         href: isOnItemPage ? undefined : item.href,
     });
 
-    if (!isOnItemPage && props.title !== item.name) {
-        crumbs.push({ label: props.title });
+    if (!isOnItemPage && t(props.title) !== item.name) {
+        crumbs.push({ label: t(props.title) });
     }
 
     return crumbs;
@@ -180,7 +187,7 @@ const userInitials = computed(() =>
 );
 
 const collapseLabel = computed(() =>
-    isSidebarCollapsed.value ? 'Expandir menú' : 'Contraer menú',
+    t(isSidebarCollapsed.value ? 'Expandir menú' : 'Contraer menú'),
 );
 
 function isActive(item: NavigationItem): boolean {
@@ -329,7 +336,7 @@ onBeforeUnmount(() => {
                         'mt-8 flex-1 overflow-x-hidden overflow-y-auto',
                         isSidebarCollapsed ? 'space-y-4' : 'space-y-6',
                     ]"
-                    aria-label="Navegación principal"
+                    :aria-label="t('Navegación principal')"
                 >
                     <section
                         v-for="section in visibleSections"
@@ -421,7 +428,7 @@ onBeforeUnmount(() => {
                                     class="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800"
                                 >
                                     <Icon name="settings" class="size-4.5" />
-                                    Mi perfil
+                                    {{ t('Mi perfil') }}
                                 </Link>
                                 <Link
                                     :href="logoutHref"
@@ -431,7 +438,7 @@ onBeforeUnmount(() => {
                                     class="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
                                 >
                                     <Icon name="log-out" class="size-4.5" />
-                                    Cerrar sesión
+                                    {{ t('Cerrar sesión') }}
                                 </Link>
                             </div>
                         </div>
@@ -501,7 +508,7 @@ onBeforeUnmount(() => {
             ]"
             :aria-hidden="!isMobileNavigationOpen"
             :inert="!isMobileNavigationOpen || undefined"
-            aria-label="Navegación móvil"
+            :aria-label="t('Navegación móvil')"
         >
             <div class="flex h-full flex-col px-4 py-5">
                 <div class="flex items-center justify-between gap-3 px-1">
@@ -511,7 +518,7 @@ onBeforeUnmount(() => {
                     <button
                         type="button"
                         class="flex size-9 shrink-0 items-center justify-center rounded-lg text-ink-400 transition hover:bg-white/10 hover:text-white"
-                        aria-label="Cerrar menú"
+                        :aria-label="t('Cerrar menú')"
                         @click="closeMenus"
                     >
                         <Icon name="x-mark" class="size-5" />
@@ -613,7 +620,7 @@ onBeforeUnmount(() => {
                             ]"
                         >
                             <Icon name="log-out" class="size-4" />
-                            Salir
+                            {{ t('Salir') }}
                         </Link>
                     </div>
                 </div>
@@ -639,7 +646,7 @@ onBeforeUnmount(() => {
                     <button
                         type="button"
                         class="-ml-1 flex size-10 shrink-0 items-center justify-center rounded-lg text-ink-600 transition hover:bg-ink-100 hover:text-ink-950 lg:hidden dark:text-ink-300 dark:hover:bg-ink-800 dark:hover:text-white"
-                        aria-label="Abrir menú"
+                        :aria-label="t('Abrir menú')"
                         :aria-expanded="isMobileNavigationOpen"
                         @click="isMobileNavigationOpen = true"
                     >
@@ -657,7 +664,7 @@ onBeforeUnmount(() => {
                     <div class="min-w-0">
                         <nav
                             v-if="breadcrumbs.length > 1"
-                            aria-label="Ruta de navegación"
+                            :aria-label="t('Ruta de navegación')"
                             class="hidden items-center gap-1 text-xs font-medium text-ink-500 sm:flex dark:text-ink-400"
                         >
                             <template
@@ -686,7 +693,7 @@ onBeforeUnmount(() => {
                         <h1
                             class="truncate text-base font-bold text-ink-950 md:text-lg dark:text-white"
                         >
-                            {{ title }}
+                            {{ t(title) }}
                         </h1>
                     </div>
                 </div>
@@ -705,6 +712,7 @@ onBeforeUnmount(() => {
                         <span class="max-w-40 truncate">{{ caption }}</span>
                     </span>
                     <slot name="header-actions" />
+                    <LocaleToggle />
                     <AppearanceToggle />
                 </div>
             </header>

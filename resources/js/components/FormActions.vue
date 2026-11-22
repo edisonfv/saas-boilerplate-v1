@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
+import { useTranslations } from '@/composables/useTranslations';
 import { ui } from '@/lib/ui';
 
 /**
@@ -25,6 +26,8 @@ withDefaults(
         isDirty: false,
     },
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
@@ -50,14 +53,14 @@ withDefaults(
                 :href="cancelHref"
                 :class="[ui.buttonSecondary, 'flex-1 sm:flex-none']"
             >
-                {{ cancelLabel }}
+                {{ t(cancelLabel) }}
             </Link>
             <button
                 type="submit"
                 :disabled="processing"
                 :class="[ui.buttonPrimary, 'flex-1 sm:flex-none']"
             >
-                {{ processing ? processingLabel : submitLabel }}
+                {{ t(processing ? processingLabel : submitLabel) }}
             </button>
         </div>
     </div>

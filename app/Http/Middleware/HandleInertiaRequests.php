@@ -71,6 +71,13 @@ class HandleInertiaRequests extends Middleware
             'impersonation' => $tenant instanceof Tenant && $request->session()->has(ImpersonationController::SessionKey) ? [
                 'by' => $request->session()->get(ImpersonationController::SessionKey.'.name'),
             ] : null,
+            // UI language: Spanish strings are the keys, lang/{locale}.json
+            // translates them (resources/js/composables/useTranslations.ts).
+            // Remembered by the client per locale instead of resent on every visit.
+            'locale' => app()->getLocale(),
+            'locales' => config('app.supported_locales'),
+            'translations' => Inertia::once(fn (): array => app('translator')->getLoader()->load(app()->getLocale(), '*', '*'))
+                ->as('translations.'.app()->getLocale()),
             // Dates are rendered in the app timezone (support hours, SLAs,
             // bookings are all defined in it).
             'timezone' => config('app.timezone'),

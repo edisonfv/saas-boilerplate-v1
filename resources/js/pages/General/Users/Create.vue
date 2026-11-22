@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { store } from '@/actions/Modules/General/Http/Controllers/UserController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
 
@@ -15,10 +16,12 @@ const props = defineProps<{
 const isFull = computed(
     () => props.seats.limit !== null && props.seats.used >= props.seats.limit,
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Invitar usuario" />
+    <Head :title="t('Invitar usuario')" />
 
     <GeneralLayout title="Invitar usuario">
         <div class="max-w-3xl space-y-6">
@@ -26,17 +29,22 @@ const isFull = computed(
                 :href="tenant.users.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
             >
-                Volver a usuarios
+                {{ t('Volver a usuarios') }}
             </Link>
 
             <div>
                 <h2 class="text-xl font-semibold text-ink-900 dark:text-white">
-                    Invitar usuario
+                    {{ t('Invitar usuario') }}
                 </h2>
                 <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
-                    Recibirá un correo para crear su contraseña.
+                    {{ t('Recibirá un correo para crear su contraseña.') }}
                     <template v-if="seats.limit !== null">
-                        Usuarios: {{ seats.used }} de {{ seats.limit }}.
+                        {{
+                            t('Usuarios: :used de :limit.', {
+                                used: seats.used,
+                                limit: seats.limit,
+                            })
+                        }}
                     </template>
                 </p>
             </div>
@@ -45,8 +53,11 @@ const isFull = computed(
                 v-if="isFull"
                 class="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"
             >
-                Tu plan ya no admite más usuarios. Elimina uno o mejora tu plan
-                para invitar a alguien más.
+                {{
+                    t(
+                        'Tu plan ya no admite más usuarios. Elimina uno o mejora tu plan para invitar a alguien más.',
+                    )
+                }}
             </p>
 
             <Form
@@ -58,7 +69,9 @@ const isFull = computed(
                 <Card title="Datos">
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="name" class="form-label">Nombre</label>
+                            <label for="name" class="form-label">{{
+                                t('Nombre')
+                            }}</label>
                             <input
                                 id="name"
                                 name="name"
@@ -70,7 +83,9 @@ const isFull = computed(
                             </p>
                         </div>
                         <div>
-                            <label for="email" class="form-label">Email</label>
+                            <label for="email" class="form-label">{{
+                                t('Email')
+                            }}</label>
                             <input
                                 id="email"
                                 type="email"

@@ -3,6 +3,7 @@ import { Form, Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { store } from '@/actions/Modules/General/Http/Controllers/Auth/AuthenticatedSessionController';
 import AuthShell from '@/components/AuthShell.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import { brand } from '@/lib/brand';
 import tenant from '@/routes/tenant';
 
@@ -16,10 +17,12 @@ const context = computed(
         (page.props.tenant as { name: string } | null)?.name ??
         brand.workspaceName,
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Iniciar sesión" />
+    <Head :title="t('Iniciar sesión')" />
 
     <AuthShell
         title="Iniciar sesión"
@@ -31,7 +34,7 @@ const context = computed(
             v-if="status === 'password-reset'"
             class="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
         >
-            Tu contraseña fue restablecida. Ya puedes iniciar sesión.
+            {{ t('Tu contraseña fue restablecida. Ya puedes iniciar sesión.') }}
         </p>
 
         <Form
@@ -41,7 +44,7 @@ const context = computed(
             class="space-y-4"
         >
             <div>
-                <label for="email" class="form-label">Email</label>
+                <label for="email" class="form-label">{{ t('Email') }}</label>
                 <input
                     id="email"
                     type="email"
@@ -57,7 +60,9 @@ const context = computed(
             </div>
 
             <div>
-                <label for="password" class="form-label">Contraseña</label>
+                <label for="password" class="form-label">{{
+                    t('Contraseña')
+                }}</label>
                 <input
                     id="password"
                     type="password"
@@ -76,13 +81,13 @@ const context = computed(
                     class="flex items-center gap-2 text-sm text-ink-600 dark:text-ink-400"
                 >
                     <input type="checkbox" name="remember" class="form-check" />
-                    Recordarme
+                    {{ t('Recordarme') }}
                 </label>
                 <Link
                     :href="tenant.password.request().url"
                     class="text-sm font-medium text-primary-700 hover:text-primary-800 dark:text-primary-300"
                 >
-                    ¿Olvidaste tu contraseña?
+                    {{ t('¿Olvidaste tu contraseña?') }}
                 </Link>
             </div>
 
@@ -91,19 +96,19 @@ const context = computed(
                 :disabled="processing"
                 class="w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700 disabled:opacity-50"
             >
-                {{ processing ? 'Ingresando…' : 'Ingresar' }}
+                {{ t(processing ? 'Ingresando…' : 'Ingresar') }}
             </button>
         </Form>
 
         <p
             class="mt-8 border-t border-ink-200 pt-6 text-sm text-ink-600 dark:border-ink-800 dark:text-ink-400"
         >
-            ¿No puedes entrar o necesitas ayuda?
+            {{ t('¿No puedes entrar o necesitas ayuda?') }}
             <Link
                 :href="tenant.support.public.create().url"
                 class="font-semibold text-primary-700 hover:text-primary-800 dark:text-primary-300"
             >
-                Deja una solicitud de soporte
+                {{ t('Deja una solicitud de soporte') }}
             </Link>
         </p>
     </AuthShell>

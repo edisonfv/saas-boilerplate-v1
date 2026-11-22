@@ -2,6 +2,7 @@
 import { router, usePage } from '@inertiajs/vue3';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import Icon from '@/components/Icon.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import type { FlashMessage } from '@/lib/flash';
 import { resolveFlash } from '@/lib/flash';
 import type { IconName } from '@/types/icon';
@@ -56,6 +57,8 @@ onBeforeUnmount(() => {
     clearTimeout(hideTimer);
     removeFlashListener?.();
 });
+
+const { t } = useTranslations();
 </script>
 
 <template>
@@ -78,7 +81,9 @@ onBeforeUnmount(() => {
                     :name="icons[toast.tone]"
                     :class="['mt-0.5 size-5 shrink-0', iconClasses[toast.tone]]"
                 />
-                <p class="flex-1 leading-6 font-medium">{{ toast.message }}</p>
+                <p class="flex-1 leading-6 font-medium">
+                    {{ t(toast.message) }}
+                </p>
                 <button
                     type="button"
                     class="-mr-1 flex size-7 shrink-0 items-center justify-center rounded-md text-ink-300 transition hover:bg-white/10 hover:text-white"

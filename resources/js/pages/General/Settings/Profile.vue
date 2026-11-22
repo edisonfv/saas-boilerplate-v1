@@ -6,6 +6,7 @@ import {
 } from '@/actions/Modules/General/Http/Controllers/Settings/ProfileController';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
 
@@ -20,10 +21,12 @@ defineProps<{
 
 const primaryButton =
     'inline-flex h-10 items-center justify-center rounded-lg bg-primary-600 px-4 text-sm font-medium text-white transition hover:bg-primary-700 disabled:opacity-50';
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Mi perfil" />
+    <Head :title="t('Mi perfil')" />
 
     <GeneralLayout title="Mi perfil">
         <div class="max-w-3xl space-y-6">
@@ -35,7 +38,9 @@ const primaryButton =
                 >
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="name" class="form-label">Nombre</label>
+                            <label for="name" class="form-label">{{
+                                t('Nombre')
+                            }}</label>
                             <input
                                 id="name"
                                 name="name"
@@ -49,7 +54,9 @@ const primaryButton =
                             </p>
                         </div>
                         <div>
-                            <label for="email" class="form-label">Email</label>
+                            <label for="email" class="form-label">{{
+                                t('Email')
+                            }}</label>
                             <input
                                 id="email"
                                 type="email"
@@ -65,13 +72,16 @@ const primaryButton =
                         </div>
                     </div>
                     <p class="text-xs text-ink-500 dark:text-ink-400">
-                        Si cambias el email te enviaremos un enlace para
-                        verificarlo antes de seguir.
+                        {{
+                            t(
+                                'Si cambias el email te enviaremos un enlace para verificarlo antes de seguir.',
+                            )
+                        }}
                     </p>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-sm text-ink-500 dark:text-ink-400"
-                            >Roles:</span
-                        >
+                        <span class="text-sm text-ink-500 dark:text-ink-400">{{
+                            t('Roles:')
+                        }}</span>
                         <Badge
                             v-for="role in profile.roles"
                             :key="role"
@@ -81,7 +91,7 @@ const primaryButton =
                         <span
                             v-if="profile.roles.length === 0"
                             class="text-sm text-ink-400"
-                            >Sin rol</span
+                            >{{ t('Sin rol') }}</span
                         >
                     </div>
                     <button
@@ -89,7 +99,7 @@ const primaryButton =
                         :disabled="processing"
                         :class="primaryButton"
                     >
-                        Guardar
+                        {{ t('Guardar') }}
                     </button>
                 </Form>
             </Card>
@@ -105,7 +115,7 @@ const primaryButton =
                     <div class="grid gap-4 sm:grid-cols-3">
                         <div>
                             <label for="current_password" class="form-label">
-                                Contraseña actual
+                                {{ t('Contraseña actual') }}
                             </label>
                             <input
                                 id="current_password"
@@ -124,7 +134,7 @@ const primaryButton =
                         </div>
                         <div>
                             <label for="password" class="form-label">
-                                Nueva contraseña
+                                {{ t('Nueva contraseña') }}
                             </label>
                             <input
                                 id="password"
@@ -143,7 +153,7 @@ const primaryButton =
                                 for="password_confirmation"
                                 class="form-label"
                             >
-                                Confirmar
+                                {{ t('Confirmar') }}
                             </label>
                             <input
                                 id="password_confirmation"
@@ -160,7 +170,7 @@ const primaryButton =
                         :disabled="processing"
                         :class="primaryButton"
                     >
-                        Cambiar contraseña
+                        {{ t('Cambiar contraseña') }}
                     </button>
                 </Form>
             </Card>
@@ -170,16 +180,18 @@ const primaryButton =
                     class="flex flex-wrap items-center justify-between gap-4 text-sm text-ink-600 dark:text-ink-300"
                 >
                     <p>
-                        Verificación en dos pasos:
+                        {{ t('Verificación en dos pasos:') }}
                         <Badge
                             :tone="
                                 profile.two_factor_enabled ? 'green' : 'gray'
                             "
                         >
                             {{
-                                profile.two_factor_enabled
-                                    ? 'Activa'
-                                    : 'Inactiva'
+                                t(
+                                    profile.two_factor_enabled
+                                        ? 'Activa'
+                                        : 'Inactiva',
+                                )
                             }}
                         </Badge>
                     </p>
@@ -187,7 +199,7 @@ const primaryButton =
                         :href="tenant.security.edit().url"
                         class="font-medium text-primary-700 hover:text-primary-800 dark:text-primary-300"
                     >
-                        Administrar
+                        {{ t('Administrar') }}
                     </Link>
                 </div>
             </Card>

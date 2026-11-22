@@ -3,6 +3,7 @@ import { Form, Head, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { store } from '@/actions/Modules/General/Http/Controllers/Auth/NewPasswordController';
 import AuthShell from '@/components/AuthShell.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import { brand } from '@/lib/brand';
 
 defineProps<{
@@ -16,10 +17,12 @@ const context = computed(
         (page.props.tenant as { name: string } | null)?.name ??
         brand.workspaceName,
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Nueva contraseña" />
+    <Head :title="t('Nueva contraseña')" />
 
     <AuthShell
         title="Nueva contraseña"
@@ -36,7 +39,7 @@ const context = computed(
             <input type="hidden" name="token" :value="token" />
 
             <div>
-                <label for="email" class="form-label">Email</label>
+                <label for="email" class="form-label">{{ t('Email') }}</label>
                 <input
                     id="email"
                     type="email"
@@ -52,7 +55,9 @@ const context = computed(
             </div>
 
             <div>
-                <label for="password" class="form-label">Contraseña</label>
+                <label for="password" class="form-label">{{
+                    t('Contraseña')
+                }}</label>
                 <input
                     id="password"
                     type="password"
@@ -69,7 +74,7 @@ const context = computed(
 
             <div>
                 <label for="password_confirmation" class="form-label">
-                    Confirmar contraseña
+                    {{ t('Confirmar contraseña') }}
                 </label>
                 <input
                     id="password_confirmation"
@@ -86,7 +91,7 @@ const context = computed(
                 :disabled="processing"
                 class="w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700 disabled:opacity-50"
             >
-                {{ processing ? 'Guardando…' : 'Restablecer contraseña' }}
+                {{ t(processing ? 'Guardando…' : 'Restablecer contraseña') }}
             </button>
         </Form>
     </AuthShell>

@@ -3,6 +3,7 @@ import { Form, Head, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import { store } from '@/actions/Modules/General/Http/Controllers/Auth/TwoFactorChallengeController';
 import AuthShell from '@/components/AuthShell.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import { brand } from '@/lib/brand';
 
 const page = usePage();
@@ -14,10 +15,12 @@ const context = computed(
 
 /** Recovery codes replace the app code when the phone isn't at hand. */
 const usingRecoveryCode = ref(false);
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Verificación en dos pasos" />
+    <Head :title="t('Verificación en dos pasos')" />
 
     <AuthShell
         title="Verificación en dos pasos"
@@ -36,7 +39,7 @@ const usingRecoveryCode = ref(false);
             class="space-y-4"
         >
             <div v-if="!usingRecoveryCode">
-                <label for="code" class="form-label">Código</label>
+                <label for="code" class="form-label">{{ t('Código') }}</label>
                 <input
                     id="code"
                     name="code"
@@ -53,7 +56,7 @@ const usingRecoveryCode = ref(false);
 
             <div v-else>
                 <label for="recovery_code" class="form-label">
-                    Código de recuperación
+                    {{ t('Código de recuperación') }}
                 </label>
                 <input
                     id="recovery_code"
@@ -73,7 +76,7 @@ const usingRecoveryCode = ref(false);
                 :disabled="processing"
                 class="w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700 disabled:opacity-50"
             >
-                {{ processing ? 'Verificando…' : 'Continuar' }}
+                {{ t(processing ? 'Verificando…' : 'Continuar') }}
             </button>
         </Form>
 
@@ -83,9 +86,11 @@ const usingRecoveryCode = ref(false);
             @click="usingRecoveryCode = !usingRecoveryCode"
         >
             {{
-                usingRecoveryCode
-                    ? 'Usar el código de la app'
-                    : 'Usar un código de recuperación'
+                t(
+                    usingRecoveryCode
+                        ? 'Usar el código de la app'
+                        : 'Usar un código de recuperación',
+                )
             }}
         </button>
     </AuthShell>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useTranslations } from '@/composables/useTranslations';
 withDefaults(
     defineProps<{
         title?: string;
@@ -7,6 +8,8 @@ withDefaults(
         title: undefined,
     },
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
@@ -18,7 +21,7 @@ withDefaults(
             class="border-b border-ink-200 px-5 py-4 dark:border-ink-800"
         >
             <h2 class="text-sm font-bold text-ink-950 dark:text-white">
-                {{ title }}
+                {{ t(title) }}
             </h2>
         </div>
         <div class="p-5">

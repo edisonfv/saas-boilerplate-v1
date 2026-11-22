@@ -2,6 +2,7 @@
 import Icon from '@/components/Icon.vue';
 import { useAppearance } from '@/composables/useAppearance';
 import type { Appearance } from '@/composables/useAppearance';
+import { useTranslations } from '@/composables/useTranslations';
 import type { IconName } from '@/types/icon';
 
 const { appearance, updateAppearance } = useAppearance();
@@ -11,6 +12,8 @@ const options: { value: Appearance; icon: IconName; label: string }[] = [
     { value: 'dark', icon: 'moon', label: 'Oscuro' },
     { value: 'system', icon: 'monitor', label: 'Sistema' },
 ];
+
+const { t } = useTranslations();
 </script>
 
 <template>
@@ -21,8 +24,8 @@ const options: { value: Appearance; icon: IconName; label: string }[] = [
             v-for="option in options"
             :key="option.value"
             type="button"
-            :title="option.label"
-            :aria-label="`Tema ${option.label.toLowerCase()}`"
+            :title="t(option.label)"
+            :aria-label="t('Tema') + ' ' + t(option.label).toLowerCase()"
             :aria-pressed="appearance === option.value"
             :class="[
                 'flex size-7 items-center justify-center rounded-md transition-colors',

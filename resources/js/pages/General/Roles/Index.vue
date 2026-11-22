@@ -6,6 +6,7 @@ import Card from '@/components/Card.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
+import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
 
@@ -40,10 +41,12 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
     tenant.roles.index().url,
     ['roles'],
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Roles" />
+    <Head :title="t('Roles')" />
 
     <GeneralLayout title="Roles">
         <div class="space-y-6">
@@ -54,7 +57,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     <h2
                         class="text-xl font-semibold text-ink-900 dark:text-white"
                     >
-                        Roles
+                        {{ t('Roles') }}
                     </h2>
                     <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
                         Crea roles combinando los permisos disponibles ({{
@@ -67,7 +70,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     :href="tenant.roles.create().url"
                     class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700"
                 >
-                    Nuevo rol
+                    {{ t('Nuevo rol') }}
                 </Link>
             </div>
 
@@ -76,13 +79,16 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
                 >
                     <p class="text-sm text-ink-500 dark:text-ink-400">
-                        El rol owner está protegido y no puede editarse ni
-                        eliminarse.
+                        {{
+                            t(
+                                'El rol owner está protegido y no puede editarse ni eliminarse.',
+                            )
+                        }}
                     </p>
                     <input
                         v-model="search"
                         type="search"
-                        placeholder="Buscar por nombre..."
+                        :placeholder="t('Buscar por nombre...')"
                         class="form-control w-full sm:w-64"
                     />
                 </div>
@@ -99,7 +105,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                         class="inline-flex items-center gap-1"
                                         @click="toggleSort('name')"
                                     >
-                                        Rol
+                                        {{ t('Rol') }}
                                         <span v-if="sortIndicator('name')">{{
                                             sortIndicator('name') === 'asc'
                                                 ? '↑'
@@ -107,8 +113,12 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                         }}</span>
                                     </button>
                                 </th>
-                                <th class="px-4 py-3 text-right">Permisos</th>
-                                <th class="px-4 py-3 text-right">Usuarios</th>
+                                <th class="px-4 py-3 text-right">
+                                    {{ t('Permisos') }}
+                                </th>
+                                <th class="px-4 py-3 text-right">
+                                    {{ t('Usuarios') }}
+                                </th>
                                 <th class="px-4 py-3"></th>
                             </tr>
                         </thead>
@@ -125,7 +135,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                         <Badge
                                             v-if="role.is_protected"
                                             tone="gray"
-                                            >Protegido</Badge
+                                            >{{ t('Protegido') }}</Badge
                                         >
                                     </div>
                                 </td>
@@ -152,7 +162,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                             "
                                             class="text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
                                         >
-                                            Editar
+                                            {{ t('Editar') }}
                                         </Link>
                                         <Form
                                             autocomplete="off"
@@ -169,7 +179,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                                 :disabled="processing"
                                                 class="text-ink-500 hover:text-red-600 disabled:opacity-50 dark:text-ink-400 dark:hover:text-red-400"
                                             >
-                                                Eliminar
+                                                {{ t('Eliminar') }}
                                             </button>
                                         </Form>
                                     </div>
@@ -180,7 +190,11 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                     colspan="4"
                                     class="px-4 py-10 text-center text-sm text-ink-500 dark:text-ink-400"
                                 >
-                                    No hay roles que coincidan con la búsqueda.
+                                    {{
+                                        t(
+                                            'No hay roles que coincidan con la búsqueda.',
+                                        )
+                                    }}
                                 </td>
                             </tr>
                         </tbody>

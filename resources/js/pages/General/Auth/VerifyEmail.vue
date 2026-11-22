@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { destroy } from '@/actions/Modules/General/Http/Controllers/Auth/AuthenticatedSessionController';
 import { store } from '@/actions/Modules/General/Http/Controllers/Auth/EmailVerificationNotificationController';
 import AuthShell from '@/components/AuthShell.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import { brand } from '@/lib/brand';
 
 defineProps<{
@@ -16,10 +17,12 @@ const context = computed(
         (page.props.tenant as { name: string } | null)?.name ??
         brand.workspaceName,
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Verificar email" />
+    <Head :title="t('Verificar email')" />
 
     <AuthShell
         title="Verifica tu correo"
@@ -31,7 +34,7 @@ const context = computed(
             v-if="status === 'verification-link-sent'"
             class="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
         >
-            Te enviamos un nuevo enlace de verificación.
+            {{ t('Te enviamos un nuevo enlace de verificación.') }}
         </p>
 
         <Form v-bind="store.form()" #default="{ processing }">
@@ -40,7 +43,7 @@ const context = computed(
                 :disabled="processing"
                 class="w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-700 disabled:opacity-50"
             >
-                {{ processing ? 'Enviando…' : 'Reenviar enlace' }}
+                {{ t(processing ? 'Enviando…' : 'Reenviar enlace') }}
             </button>
         </Form>
 
@@ -50,7 +53,7 @@ const context = computed(
             as="button"
             class="mt-4 w-full rounded-lg px-4 py-2 text-center text-sm font-medium text-ink-600 hover:bg-ink-100 hover:text-ink-950 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-white"
         >
-            Salir
+            {{ t('Salir') }}
         </Link>
     </AuthShell>
 </template>

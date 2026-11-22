@@ -9,6 +9,7 @@ import Card from '@/components/Card.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
+import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
 
@@ -42,16 +43,20 @@ const props = defineProps<{
 }>();
 
 const confirmDelete = (name: string) =>
-    window.confirm(`¿Eliminar a ${name} de este espacio de trabajo?`);
+    window.confirm(
+        t('¿Eliminar a :name de este espacio de trabajo?', { name }),
+    );
 
 const { search, toggleSort, sortIndicator } = useListingFilters(
     tenant.users.index().url,
     ['users'],
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Usuarios" />
+    <Head :title="t('Usuarios')" />
 
     <GeneralLayout title="Usuarios">
         <div class="space-y-6">
@@ -60,13 +65,18 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     <h2
                         class="text-xl font-semibold text-ink-900 dark:text-white"
                     >
-                        Usuarios
+                        {{ t('Usuarios') }}
                     </h2>
                     <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
-                        {{ stats.total }} usuarios, {{ stats.owners }} con rol
-                        owner<template v-if="seats.limit !== null"
-                            >; tu plan admite {{ seats.limit }}</template
-                        >.
+                        {{
+                            t(':total usuarios, :owners con rol owner.', {
+                                total: stats.total,
+                                owners: stats.owners,
+                            })
+                        }}
+                        <template v-if="seats.limit !== null">{{
+                            t('Tu plan admite :limit.', { limit: seats.limit })
+                        }}</template>
                     </p>
                 </div>
                 <Link
@@ -74,7 +84,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     :href="tenant.users.create().url"
                     class="inline-flex h-10 items-center justify-center rounded-lg bg-primary-600 px-4 text-sm font-medium text-white transition hover:bg-primary-700"
                 >
-                    Invitar usuario
+                    {{ t('Invitar usuario') }}
                 </Link>
             </div>
 
@@ -83,7 +93,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     <input
                         v-model="search"
                         type="search"
-                        placeholder="Buscar por nombre..."
+                        :placeholder="t('Buscar por nombre...')"
                         class="form-control w-full sm:w-64"
                     />
                 </div>
@@ -100,7 +110,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                         class="inline-flex items-center gap-1"
                                         @click="toggleSort('name')"
                                     >
-                                        Nombre
+                                        {{ t('Nombre') }}
                                         <span v-if="sortIndicator('name')">{{
                                             sortIndicator('name') === 'asc'
                                                 ? '↑'
@@ -114,7 +124,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                         class="inline-flex items-center gap-1"
                                         @click="toggleSort('email')"
                                     >
-                                        Email
+                                        {{ t('Email') }}
                                         <span v-if="sortIndicator('email')">{{
                                             sortIndicator('email') === 'asc'
                                                 ? '↑'
@@ -122,7 +132,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                         }}</span>
                                     </button>
                                 </th>
-                                <th class="px-4 py-3">Roles</th>
+                                <th class="px-4 py-3">{{ t('Roles') }}</th>
                                 <th class="px-4 py-3"></th>
                             </tr>
                         </thead>
@@ -151,12 +161,14 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                         <span
                                             v-if="user.roles.length === 0"
                                             class="text-ink-400"
-                                            >Sin rol</span
+                                            >{{ t('Sin rol') }}</span
                                         >
                                         <Badge
                                             v-if="user.invitation_pending"
                                             tone="amber"
-                                            >Invitación pendiente</Badge
+                                            >{{
+                                                t('Invitación pendiente')
+                                            }}</Badge
                                         >
                                     </div>
                                 </td>
@@ -179,7 +191,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                                 :disabled="processing"
                                                 class="text-ink-500 hover:text-ink-900 disabled:opacity-50 dark:text-ink-400 dark:hover:text-white"
                                             >
-                                                Reenviar invitación
+                                                {{ t('Reenviar invitación') }}
                                             </button>
                                         </Form>
                                         <Link
@@ -189,7 +201,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                             "
                                             class="text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
                                         >
-                                            Editar
+                                            {{ t('Editar') }}
                                         </Link>
                                         <Form
                                             v-if="can.delete && !user.is_self"
@@ -204,7 +216,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                                 :disabled="processing"
                                                 class="text-red-600 hover:text-red-800 disabled:opacity-50 dark:text-red-400"
                                             >
-                                                Eliminar
+                                                {{ t('Eliminar') }}
                                             </button>
                                         </Form>
                                     </div>
@@ -215,8 +227,11 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                     colspan="4"
                                     class="px-4 py-10 text-center text-sm text-ink-500 dark:text-ink-400"
                                 >
-                                    No hay usuarios que coincidan con la
-                                    búsqueda.
+                                    {{
+                                        t(
+                                            'No hay usuarios que coincidan con la búsqueda.',
+                                        )
+                                    }}
                                 </td>
                             </tr>
                         </tbody>

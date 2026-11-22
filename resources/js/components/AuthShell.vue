@@ -2,6 +2,8 @@
 import AppearanceToggle from '@/components/AppearanceToggle.vue';
 import AppLogo from '@/components/AppLogo.vue';
 import AppLogoMark from '@/components/AppLogoMark.vue';
+import LocaleToggle from '@/components/LocaleToggle.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import { brand } from '@/lib/brand';
 
 /**
@@ -19,6 +21,8 @@ withDefaults(
     }>(),
     { variant: 'central' },
 );
+
+const { t } = useTranslations();
 </script>
 
 <template>
@@ -79,6 +83,7 @@ withDefaults(
 
         <main class="relative flex flex-1 flex-col">
             <div class="flex justify-end p-4 sm:p-6">
+                <LocaleToggle />
                 <AppearanceToggle />
             </div>
 
@@ -93,12 +98,12 @@ withDefaults(
                     <h1
                         class="text-2xl font-extrabold text-ink-950 dark:text-white"
                     >
-                        {{ title }}
+                        {{ t(title) }}
                     </h1>
                     <p
                         class="mt-2 mb-8 text-sm leading-6 text-ink-600 dark:text-ink-400"
                     >
-                        {{ description }}
+                        {{ t(description) }}
                     </p>
 
                     <slot />
