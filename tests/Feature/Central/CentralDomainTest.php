@@ -29,3 +29,21 @@ test('the home page of a tenant domain leads to the tenant login', function () {
 
     $this->get('http://'.config('tenancy.central_domains.0').'/')->assertOk();
 });
+
+test('robots.txt and sitemap.xml keep private areas out of search engines', function () {
+    $tenant = Tenant::create(['id' => 'tenant-'.uniqid(), 'company_name' => 'Acme S.A.']);
+    $domain = $tenant->id.'.central-domain-test.local';
+    $tenant->createDomain($domain);
+    $central = config('tenancy.central_domains.0');
+
+    $this->get("http://{$domain}/robots.txt")
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+        ->assertSee('Disallow: /');
+    $this->get("http://{$domain}/sitemap.xml")->assertOk()->assertDontSee('<loc>', false);
+
+    $this->get("http://{$central}/robots.txt")
+        ->assertSee('Disallow: /central')
+        ->assertSee("Sitemap: http://{$central}/sitemap.xml");
+    $this->get("http://{$central}/sitemap.xml")->assertSee("<loc>http://{$central}</loc>", false);
+});

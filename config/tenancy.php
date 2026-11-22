@@ -159,7 +159,7 @@ return [
          *
          * Disabled here: @vite builds its URLs with asset(), so the compiled frontend
          * (public/build) would be requested from /tenancy/assets on tenant domains and
-         * 404. Tenant files use tenant_asset() explicitly (see StorefrontMedia).
+         * 404. Tenant files must use tenant_asset() explicitly.
          */
         'asset_helper_tenancy' => false,
     ],
