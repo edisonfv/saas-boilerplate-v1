@@ -92,6 +92,11 @@ const messages: Record<string, FlashMessage> = {
     },
     'profile-updated': { tone: 'success', message: 'Perfil actualizado.' },
     'password-updated': { tone: 'success', message: 'Contraseña actualizada.' },
+    'photo-updated': {
+        tone: 'success',
+        message: 'Foto de perfil actualizada.',
+    },
+    'photo-removed': { tone: 'success', message: 'Foto de perfil eliminada.' },
     'verification-link-sent': {
         tone: 'info',
         message: 'Te enviamos un nuevo enlace de verificación.',

@@ -16,6 +16,7 @@ use Modules\General\Http\Controllers\Auth\VerifyEmailController;
 use Modules\General\Http\Controllers\DashboardController;
 use Modules\General\Http\Controllers\RoleController;
 use Modules\General\Http\Controllers\Settings\ProfileController;
+use Modules\General\Http\Controllers\Settings\ProfilePhotoController;
 use Modules\General\Http\Controllers\Settings\SecurityController;
 use Modules\General\Http\Controllers\UserController;
 
@@ -81,6 +82,10 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/settings/profile', [ProfileController::class, 'edit'])->name('tenant.profile.edit');
         Route::patch('/settings/profile', [ProfileController::class, 'update'])->name('tenant.profile.update');
+        Route::post('/settings/profile/photo', [ProfilePhotoController::class, 'update'])
+            ->middleware('throttle:10,1')
+            ->name('tenant.profile.photo.update');
+        Route::delete('/settings/profile/photo', [ProfilePhotoController::class, 'destroy'])->name('tenant.profile.photo.destroy');
         Route::put('/settings/password', [ProfileController::class, 'updatePassword'])
             ->middleware('throttle:6,1')
             ->name('tenant.profile.password');

@@ -32,13 +32,14 @@ class UserController extends Controller
             )
             ->allowedSorts('name', 'email', 'created_at')
             ->defaultSort('name')
-            ->with('roles:id,name')
+            ->with(['roles:id,name', 'image'])
             ->paginate(15)
             ->withQueryString()
             ->through(fn (User $user) => [
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
+                'avatar' => $user->imageUrl(),
                 'roles' => $user->roles->pluck('name'),
                 'invitation_pending' => $invitations->isPending($user),
                 'is_self' => $user->is($request->user()),

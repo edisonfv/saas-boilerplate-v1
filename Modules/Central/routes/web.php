@@ -17,6 +17,7 @@ use Modules\Central\Http\Controllers\LimitTypeController;
 use Modules\Central\Http\Controllers\ModuleController;
 use Modules\Central\Http\Controllers\PlanController;
 use Modules\Central\Http\Controllers\ProfileController;
+use Modules\Central\Http\Controllers\ProfilePhotoController;
 use Modules\Central\Http\Controllers\RoleController;
 use Modules\Central\Http\Controllers\Signatures\AccountController as SignatureAccountController;
 use Modules\Central\Http\Controllers\Signatures\ProductController as SignatureProductController;
@@ -62,6 +63,10 @@ Route::prefix('central')->name('central.')->group(function () {
 
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::post('/profile/photo', [ProfilePhotoController::class, 'update'])
+            ->middleware('throttle:10,1')
+            ->name('profile.photo.update');
+        Route::delete('/profile/photo', [ProfilePhotoController::class, 'destroy'])->name('profile.photo.destroy');
         Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
 
         // Deleting the account is sensitive enough to require a fresh

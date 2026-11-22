@@ -7,6 +7,7 @@ import AppLogoMark from '@/components/AppLogoMark.vue';
 import FlashToast from '@/components/FlashToast.vue';
 import Icon from '@/components/Icon.vue';
 import LocaleToggle from '@/components/LocaleToggle.vue';
+import UserAvatar from '@/components/UserAvatar.vue';
 import { useSidebar } from '@/composables/useSidebar';
 import { useTranslations } from '@/composables/useTranslations';
 import type {
@@ -76,7 +77,12 @@ const isUserMenuOpen = ref(false);
 const userMenuRoot = ref<HTMLElement | null>(null);
 
 const authUser = computed(
-    () => page.props.auth?.user as { name: string; email?: string } | null,
+    () =>
+        page.props.auth?.user as {
+            name: string;
+            email?: string;
+            avatar?: string | null;
+        } | null,
 );
 const permissions = computed(
     () => (page.props.auth?.permissions as string[] | undefined) ?? [],
@@ -176,15 +182,6 @@ const breadcrumbs = computed<Breadcrumb[]>(() => {
 
     return crumbs;
 });
-
-const userInitials = computed(() =>
-    (authUser.value?.name ?? '')
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((part) => part[0]?.toUpperCase())
-        .join(''),
-);
 
 const collapseLabel = computed(() =>
     t(isSidebarCollapsed.value ? 'Expandir menú' : 'Contraer menú'),
@@ -458,14 +455,11 @@ onBeforeUnmount(() => {
                         :title="isSidebarCollapsed ? authUser.name : undefined"
                         @click="isUserMenuOpen = !isUserMenuOpen"
                     >
-                        <span
-                            :class="[
-                                'flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white',
-                                theme.avatar,
-                            ]"
-                        >
-                            {{ userInitials }}
-                        </span>
+                        <UserAvatar
+                            :name="authUser.name"
+                            :src="authUser.avatar"
+                            :class="['size-9', theme.avatar]"
+                        />
                         <span v-if="!isSidebarCollapsed" class="min-w-0 flex-1">
                             <span
                                 class="block truncate text-sm font-semibold text-white"
@@ -582,14 +576,11 @@ onBeforeUnmount(() => {
                     class="space-y-3 border-t border-white/10 pt-4"
                 >
                     <div class="flex items-center gap-3 px-1">
-                        <span
-                            :class="[
-                                'flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white',
-                                theme.avatar,
-                            ]"
-                        >
-                            {{ userInitials }}
-                        </span>
+                        <UserAvatar
+                            :name="authUser.name"
+                            :src="authUser.avatar"
+                            :class="['size-9', theme.avatar]"
+                        />
                         <span class="min-w-0 flex-1">
                             <span
                                 class="block truncate text-sm font-semibold text-white"

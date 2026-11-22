@@ -57,7 +57,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $user,
+                'user' => $user ? [...$user->toArray(), 'avatar' => $user->imageUrl()] : null,
                 'permissions' => $user?->getAllPermissions()->pluck('name') ?? [],
             ],
             // Lets the tenant navigation hide items of modules the tenant
