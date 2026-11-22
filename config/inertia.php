@@ -15,10 +15,31 @@ return [
     |
     */
 
+    // In development the @inertiajs/vite plugin renders through the Vite dev
+    // server (npm run dev / composer run dev). In production `npm run build`
+    // also builds bootstrap/ssr/app.js, served by `php artisan inertia:start-ssr`
+    // under a process monitor. If the SSR server is down, pages fall back to
+    // client-side rendering (the failure is reported, not fatal).
     'ssr' => [
-        'enabled' => true,
-        'url' => 'http://127.0.0.1:13714',
-        // 'bundle' => base_path('bootstrap/ssr/ssr.mjs'),
+
+        'enabled' => (bool) env('INERTIA_SSR_ENABLED', true),
+
+        'runtime' => env('INERTIA_SSR_RUNTIME', 'node'),
+
+        'ensure_runtime_exists' => (bool) env('INERTIA_SSR_ENSURE_RUNTIME_EXISTS', false),
+
+        'url' => env('INERTIA_SSR_URL', 'http://127.0.0.1:13714'),
+
+        'hot_url' => env('INERTIA_SSR_HOT_URL'),
+
+        // Keep a slow SSR server from delaying responses (client-side fallback).
+        'timeout' => env('INERTIA_SSR_TIMEOUT', 2),
+
+        'ensure_bundle_exists' => (bool) env('INERTIA_SSR_ENSURE_BUNDLE_EXISTS', true),
+
+        'bundle' => base_path('bootstrap/ssr/app.js'),
+
+        'throw_on_error' => (bool) env('INERTIA_SSR_THROW_ON_ERROR', false),
 
     ],
 
