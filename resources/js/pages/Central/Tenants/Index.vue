@@ -4,12 +4,14 @@ import { ref } from 'vue';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { subscriptionStatusTone } from '@/lib/status';
+import { ui } from '@/lib/ui';
 import central from '@/routes/central';
 
 interface TenantRow {
@@ -93,40 +95,26 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
     <Head title="Tenants" />
 
     <CentralLayout title="Tenants">
-        <div class="space-y-6">
-            <div
-                class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Estado comercial"
+                title="Tenants provisionados"
+                description="Revisa dominio, plan, estado de suscripción y, para los distribuidores de firmas, su afiliación, saldo y ventas del mes."
             >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Estado comercial
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
+                <template v-if="can.create" #actions>
+                    <Link
+                        :href="central.tenants.create().url"
+                        :class="ui.buttonPrimary"
                     >
-                        Tenants provisionados
-                    </h2>
-                    <p
-                        class="mt-2 max-w-2xl text-sm text-ink-600 dark:text-ink-400"
-                    >
-                        Revisa dominio, plan, estado de suscripción y, para los
-                        distribuidores de firmas, su afiliación, saldo y ventas
-                        del mes.
-                    </p>
-                </div>
-                <Link
-                    v-if="can.create"
-                    :href="central.tenants.create().url"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700"
-                >
-                    <Icon name="plus" class="size-4.5" />
-                    Nuevo tenant
-                </Link>
-            </div>
+                        <Icon name="plus" class="size-4.5" />
+                        Nuevo tenant
+                    </Link>
+                </template>
+            </PageHeader>
 
             <div
                 :class="[
-                    'grid grid-cols-1 gap-4 sm:grid-cols-3',
+                    'grid grid-cols-1 gap-3 sm:grid-cols-3',
                     can.signatures && 'xl:grid-cols-5',
                 ]"
             >

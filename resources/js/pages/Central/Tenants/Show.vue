@@ -5,6 +5,7 @@ import {
     renewSubscription,
     toggleStatus,
 } from '@/actions/Modules/Central/Http/Controllers/TenantController';
+import { store as impersonate } from '@/actions/Modules/Central/Http/Controllers/TenantImpersonationController';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import TenantHeader from '@/components/central/TenantHeader.vue';
@@ -42,6 +43,13 @@ interface Subscription {
     grants_access: boolean;
 }
 
+interface ImpersonableUser {
+    id: string;
+    name: string;
+    email: string;
+    is_owner: boolean;
+}
+
 interface Entitlements {
     modules: string[];
     features: string[];
@@ -54,6 +62,7 @@ const props = defineProps<{
         impersonate: boolean;
         manage: boolean;
     };
+    impersonableUsers: ImpersonableUser[];
     tenant: Tenant;
     subscription: Subscription | null;
     entitlements: Entitlements | null;
@@ -66,9 +75,46 @@ const isActive = computed(() => props.tenant.status === 'Active');
     <Head :title="`Tenant: ${tenant.company_name ?? tenant.id}`" />
 
     <CentralLayout :title="`Tenant: ${tenant.id}`">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <TenantHeader :tenant="header" active="summary">
                 <template #actions>
+                    <Form
+                        v-if="can.impersonate && impersonableUsers.length > 0"
+                        v-bind="impersonate.form(tenant.id)"
+                        class="flex items-start gap-2"
+                        #default="{ processing, errors }"
+                    >
+                        <div>
+                            <label for="impersonate_user_id" class="sr-only">
+                                Usuario a suplantar
+                            </label>
+                            <select
+                                id="impersonate_user_id"
+                                name="user_id"
+                                class="form-control h-10 max-w-56"
+                            >
+                                <option
+                                    v-for="user in impersonableUsers"
+                                    :key="user.id"
+                                    :value="user.id"
+                                >
+                                    {{ user.name
+                                    }}{{ user.is_owner ? ' (owner)' : '' }}
+                                </option>
+                            </select>
+                            <p v-if="errors.user_id" class="form-error">
+                                {{ errors.user_id }}
+                            </p>
+                        </div>
+                        <button
+                            type="submit"
+                            :disabled="processing"
+                            class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-ink-300 px-3.5 text-sm font-medium text-ink-700 transition hover:bg-ink-50 disabled:opacity-50 dark:border-ink-700 dark:text-ink-200 dark:hover:bg-ink-800"
+                        >
+                            <Icon name="users" class="size-4.5" />
+                            Entrar como
+                        </button>
+                    </Form>
                     <Form
                         autocomplete="off"
                         v-if="can.manage"
@@ -97,7 +143,7 @@ const isActive = computed(() => props.tenant.status === 'Active');
                 </template>
             </TenantHeader>
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <StatCard
                     label="Módulos activos"
                     :value="entitlements?.modules.length ?? 0"

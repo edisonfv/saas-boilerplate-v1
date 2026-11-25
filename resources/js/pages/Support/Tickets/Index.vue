@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import { useDateTime } from '@/composables/useDateTime';
@@ -45,32 +46,22 @@ const usedPercent = props.usage.included_minutes
     <Head title="Soporte" />
 
     <GeneralLayout title="Soporte">
-        <div class="col-span-12 space-y-6 xl:col-span-8">
-            <div
-                class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        <div class="col-span-12 space-y-5 xl:col-span-8">
+            <PageHeader
+                eyebrow="Centro de ayuda"
+                :title="
+                    seesAll ? 'Solicitudes de la empresa' : 'Mis solicitudes'
+                "
             >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Centro de ayuda
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
+                <template v-if="can.create" #actions>
+                    <Link
+                        :href="tenant.support.tickets.create().url"
+                        :class="ui.buttonPrimary"
                     >
-                        {{
-                            seesAll
-                                ? 'Solicitudes de la empresa'
-                                : 'Mis solicitudes'
-                        }}
-                    </h2>
-                </div>
-                <Link
-                    v-if="can.create"
-                    :href="tenant.support.tickets.create().url"
-                    :class="ui.buttonPrimary"
-                >
-                    <Icon name="plus" class="size-4.5" /> Nueva solicitud
-                </Link>
-            </div>
+                        <Icon name="plus" class="size-4.5" /> Nueva solicitud
+                    </Link>
+                </template>
+            </PageHeader>
 
             <Card>
                 <nav

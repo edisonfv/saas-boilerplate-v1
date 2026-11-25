@@ -5,6 +5,7 @@ import { computed, nextTick, reactive, ref, watch } from 'vue';
 import Badge from '@/components/Badge.vue';
 import DatePicker from '@/components/DatePicker.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import ScheduleSection from '@/components/support/ScheduleSection.vue';
 import WeeklyHoursEditor from '@/components/support/WeeklyHoursEditor.vue';
 import { useDateTime } from '@/composables/useDateTime';
@@ -467,32 +468,25 @@ const rulesSummary = computed(
 
     <CentralLayout title="Agenda de soporte">
         <div class="space-y-8">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Soporte
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                    >
-                        Agenda de sesiones
-                    </h2>
-                    <p
-                        class="mt-2 max-w-2xl text-sm text-ink-600 dark:text-ink-400"
-                    >
-                        Aquí ves las sesiones agendadas con los clientes. Más
-                        abajo configuras cuándo atiende el equipo y quién
-                        atiende. Horas en {{ timezone }}.
-                    </p>
-                </div>
-                <button
-                    type="button"
-                    :class="ui.buttonSecondary"
-                    @click="openSection('hours')"
+            <PageHeader eyebrow="Soporte" title="Agenda de sesiones">
+                <p
+                    class="mt-1 max-w-3xl text-sm text-ink-600 dark:text-ink-400"
                 >
-                    <Icon name="settings" class="size-4" /> Configurar agenda
-                </button>
-            </div>
+                    Aquí ves las sesiones agendadas con los clientes. Más abajo
+                    configuras cuándo atiende el equipo y quién atiende. Horas
+                    en {{ timezone }}.
+                </p>
+                <template #actions>
+                    <button
+                        type="button"
+                        :class="ui.buttonSecondary"
+                        @click="openSection('hours')"
+                    >
+                        <Icon name="settings" class="size-4" /> Configurar
+                        agenda
+                    </button>
+                </template>
+            </PageHeader>
 
             <!-- Setup checklist: only while the agenda cannot take bookings -->
             <div
@@ -627,10 +621,9 @@ const rulesSummary = computed(
                         :key="day.key"
                         :class="
                             cn(
-                                'flex flex-col rounded-xl border bg-white lg:min-h-80 dark:bg-ink-900',
-                                day.isToday
-                                    ? 'border-primary-400 ring-2 ring-primary-500/15'
-                                    : 'border-ink-200 dark:border-ink-800',
+                                'surface flex flex-col lg:min-h-80',
+                                day.isToday &&
+                                    'border-primary-400 ring-2 ring-primary-500/15',
                                 day.isPast && 'opacity-70',
                             )
                         "

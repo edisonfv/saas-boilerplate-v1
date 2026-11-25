@@ -7,6 +7,7 @@ use App\Services\TenantEntitlements;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Middleware;
+use Modules\General\Http\Controllers\Auth\ImpersonationController;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -56,7 +57,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $user,
+                'user' => $user ? [...$user->toArray(), 'avatar' => $user->imageUrl()] : null,
                 'permissions' => $user?->getAllPermissions()->pluck('name') ?? [],
             ],
             // Lets the tenant navigation hide items of modules the tenant
@@ -66,6 +67,17 @@ class HandleInertiaRequests extends Middleware
                 'name' => $tenant->company_name ?? $tenant->getTenantKey(),
                 'modules' => app(TenantEntitlements::class)->activeModules($tenant)->values(),
             ] : null,
+            // Set while central staff act as a tenant user (banner + "leave").
+            'impersonation' => $tenant instanceof Tenant && $request->session()->has(ImpersonationController::SessionKey) ? [
+                'by' => $request->session()->get(ImpersonationController::SessionKey.'.name'),
+            ] : null,
+            // UI language: Spanish strings are the keys, lang/{locale}.json
+            // translates them (resources/js/composables/useTranslations.ts).
+            // Remembered by the client per locale instead of resent on every visit.
+            'locale' => app()->getLocale(),
+            'locales' => config('app.supported_locales'),
+            'translations' => Inertia::once(fn (): array => app('translator')->getLoader()->load(app()->getLocale(), '*', '*'))
+                ->as('translations.'.app()->getLocale()),
             // Dates are rendered in the app timezone (support hours, SLAs,
             // bookings are all defined in it).
             'timezone' => config('app.timezone'),

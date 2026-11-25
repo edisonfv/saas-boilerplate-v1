@@ -68,8 +68,35 @@ const messages: Record<string, FlashMessage> = {
     'staff-created': { tone: 'success', message: 'Miembro del staff creado.' },
     'staff-updated': { tone: 'success', message: 'Staff actualizado.' },
     'user-updated': { tone: 'success', message: 'Usuario actualizado.' },
+    'user-invited': {
+        tone: 'success',
+        message: 'Invitación enviada por correo.',
+    },
+    'invitation-resent': { tone: 'info', message: 'Invitación reenviada.' },
+    'invitation-accepted': {
+        tone: 'success',
+        message: '¡Bienvenido! Tu cuenta está lista.',
+    },
+    'user-deleted': { tone: 'warning', message: 'Usuario eliminado.' },
+    'two-factor-enabled': {
+        tone: 'success',
+        message: 'Verificación en dos pasos activada.',
+    },
+    'two-factor-disabled': {
+        tone: 'warning',
+        message: 'Verificación en dos pasos desactivada.',
+    },
+    'recovery-codes-generated': {
+        tone: 'info',
+        message: 'Generamos códigos de recuperación nuevos.',
+    },
     'profile-updated': { tone: 'success', message: 'Perfil actualizado.' },
     'password-updated': { tone: 'success', message: 'Contraseña actualizada.' },
+    'photo-updated': {
+        tone: 'success',
+        message: 'Foto de perfil actualizada.',
+    },
+    'photo-removed': { tone: 'success', message: 'Foto de perfil eliminada.' },
     'verification-link-sent': {
         tone: 'info',
         message: 'Te enviamos un nuevo enlace de verificación.',

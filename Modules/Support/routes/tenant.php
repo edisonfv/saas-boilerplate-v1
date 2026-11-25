@@ -26,7 +26,7 @@ Route::post('/ayuda', [PublicTicketController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('tenant.support.public.store');
 
-Route::middleware(['auth', 'tenant.active', 'tenant.module:support'])
+Route::middleware(['auth', 'verified:tenant.verification.notice', 'tenant.active', 'tenant.module:support'])
     ->prefix('mi-soporte')
     ->name('tenant.support.')
     ->group(function () {

@@ -3,6 +3,8 @@ import { Form, Head, Link } from '@inertiajs/vue3';
 import { update } from '@/actions/Modules/General/Http/Controllers/UserController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
+import PageHeader from '@/components/PageHeader.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
 
@@ -15,28 +17,27 @@ const props = defineProps<{
     roles: { id: string; name: string }[];
     assigned_role_ids: string[];
 }>();
+
+const { t } = useTranslations();
 </script>
 
 <template>
     <Head :title="`Editar ${props.user.name}`" />
 
     <GeneralLayout :title="`Editar ${props.user.name}`">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="tenant.users.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
             >
-                Volver a usuarios
+                {{ t('Volver a usuarios') }}
             </Link>
 
-            <div>
-                <h2 class="text-xl font-semibold text-ink-900 dark:text-white">
-                    {{ props.user.name }}
-                </h2>
+            <PageHeader eyebrow="Control de acceso" :title="props.user.name">
                 <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
                     {{ props.user.email }}
                 </p>
-            </div>
+            </PageHeader>
 
             <Form
                 autocomplete="off"
@@ -75,6 +76,7 @@ const props = defineProps<{
                     submit-label="Guardar cambios"
                     processing-label="Guardando…"
                     :cancel-href="tenant.users.index().url"
+                    hint="Los permisos cambian al guardar; el último owner no puede perder su rol."
                 />
             </Form>
         </div>

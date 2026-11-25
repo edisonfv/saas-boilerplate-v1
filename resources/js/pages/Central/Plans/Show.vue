@@ -4,8 +4,10 @@ import { toggleActive } from '@/actions/Modules/Central/Http/Controllers/PlanCon
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import StatCard from '@/components/StatCard.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
+import { ui } from '@/lib/ui';
 import central from '@/routes/central';
 
 interface PlanDetail {
@@ -43,7 +45,7 @@ defineProps<{
     <Head :title="plan.name" />
 
     <CentralLayout :title="plan.name">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="central.plans.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -52,76 +54,48 @@ defineProps<{
                 Volver a planes
             </Link>
 
-            <section
-                class="rounded-lg border border-ink-200 bg-white p-5 shadow-sm dark:border-ink-800 dark:bg-ink-900"
-            >
-                <div
-                    class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between"
-                >
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h2
-                                class="text-xl font-semibold text-ink-950 dark:text-white"
-                            >
-                                {{ plan.name }}
-                            </h2>
-                            <Badge :tone="plan.is_active ? 'green' : 'gray'">
-                                {{ plan.is_active ? 'Activo' : 'Inactivo' }}
-                            </Badge>
-                        </div>
-                        <p class="mt-2 text-sm text-ink-500">
-                            {{ plan.slug }}
-                        </p>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <div
-                            class="rounded-lg border border-ink-200 px-4 py-3 text-sm dark:border-ink-800"
-                        >
-                            <p class="text-ink-500 dark:text-ink-400">Trial</p>
-                            <p
-                                class="mt-1 font-semibold text-ink-950 dark:text-white"
-                            >
-                                {{
-                                    plan.trial_days
-                                        ? `${plan.trial_days} días`
-                                        : 'Sin trial'
-                                }}
-                            </p>
-                        </div>
-
-                        <template v-if="can.update">
-                            <Link
-                                :href="central.plans.edit(plan.id).url"
-                                class="inline-flex h-10 items-center gap-2 rounded-lg border border-ink-300 px-3.5 text-sm font-medium text-ink-700 transition hover:bg-ink-50 dark:border-ink-700 dark:text-ink-300 dark:hover:bg-ink-800"
-                            >
-                                <Icon name="pencil" />
-                                Editar
-                            </Link>
-
-                            <Form
-                                autocomplete="off"
-                                v-bind="toggleActive.form(plan.id)"
-                                #default="{ processing }"
-                            >
-                                <button
-                                    type="submit"
-                                    :disabled="processing"
-                                    class="inline-flex h-10 items-center gap-2 rounded-lg border border-ink-300 px-3.5 text-sm font-medium text-ink-700 transition hover:bg-ink-50 disabled:opacity-50 dark:border-ink-700 dark:text-ink-300 dark:hover:bg-ink-800"
-                                >
-                                    <Icon name="power" />
-                                    {{
-                                        plan.is_active
-                                            ? 'Desactivar'
-                                            : 'Activar'
-                                    }}
-                                </button>
-                            </Form>
-                        </template>
-                    </div>
+            <PageHeader eyebrow="Catálogo central" :title="plan.name">
+                <div class="mt-1 flex flex-wrap items-center gap-2">
+                    <Badge :tone="plan.is_active ? 'green' : 'gray'">
+                        {{ plan.is_active ? 'Activo' : 'Inactivo' }}
+                    </Badge>
+                    <span class="text-sm text-ink-500">{{ plan.slug }}</span>
+                    <span class="text-sm text-ink-500">
+                        ·
+                        {{
+                            plan.trial_days
+                                ? `Trial de ${plan.trial_days} días`
+                                : 'Sin trial'
+                        }}
+                    </span>
                 </div>
-            </section>
+                <template v-if="can.update" #actions>
+                    <Link
+                        :href="central.plans.edit(plan.id).url"
+                        :class="ui.buttonSecondary"
+                    >
+                        <Icon name="pencil" />
+                        Editar
+                    </Link>
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <Form
+                        autocomplete="off"
+                        v-bind="toggleActive.form(plan.id)"
+                        #default="{ processing }"
+                    >
+                        <button
+                            type="submit"
+                            :disabled="processing"
+                            :class="ui.buttonSecondary"
+                        >
+                            <Icon name="power" />
+                            {{ plan.is_active ? 'Desactivar' : 'Activar' }}
+                        </button>
+                    </Form>
+                </template>
+            </PageHeader>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <StatCard
                     label="Precios"
                     :value="plan.prices.length"

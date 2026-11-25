@@ -55,11 +55,15 @@ class TenantProvisioner
     {
         $tenant->run(function () use ($name, $email, $password): void {
             $owner = Role::query()->where('name', 'owner')->where('guard_name', 'web')->sole();
-            $user = User::create([
+            // Staff typed the owner's address while onboarding the customer,
+            // so it starts verified (tenant routes require a verified email).
+            $user = (new User)->forceFill([
                 'name' => $name,
                 'email' => $email,
                 'password' => $password,
+                'email_verified_at' => now(),
             ]);
+            $user->save();
 
             $user->assignRole($owner);
         });

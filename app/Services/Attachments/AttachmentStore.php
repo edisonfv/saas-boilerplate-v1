@@ -4,6 +4,7 @@ namespace App\Services\Attachments;
 
 use App\Models\Attachment;
 use App\Models\Contracts\Attachable;
+use App\Models\TenantAttachment;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -12,7 +13,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  * Stores uploads for any model using App\Models\Concerns\HasAttachments on
  * the private "attachments" disk. That disk is deliberately not listed in
  * config('tenancy.filesystem.disks'), so files uploaded from a tenant
- * workspace land in the same central location as the console's.
+ * workspace land in the same central location as the console's. Tenant
+ * models (HasTenantAttachments) store on the tenant-suffixed private
+ * "local" disk instead, so their files stay inside the tenant.
  */
 class AttachmentStore
 {
@@ -28,15 +31,18 @@ class AttachmentStore
 
     /**
      * @param  array<int, UploadedFile>  $files
-     * @param  string|null  $uploadedBy  central user id when staff uploads
+     * @param  string|null  $uploadedBy  id of the uploader (central user for central owners, tenant user for tenant owners)
      */
     public function store(Attachable $owner, array $files, ?string $uploadedBy = null): void
     {
+        $disk = $owner->attachments()->getRelated() instanceof TenantAttachment ? TenantAttachment::Disk : self::Disk;
+        $directory = ($disk === self::Disk ? '' : 'attachments/').$owner->getMorphClass().'/'.$owner->getKey();
+
         foreach ($files as $file) {
             $owner->attachments()->create([
                 'uploaded_by' => $uploadedBy,
-                'disk' => self::Disk,
-                'path' => $file->store($owner->getMorphClass().'/'.$owner->getKey(), self::Disk),
+                'disk' => $disk,
+                'path' => $file->store($directory, $disk),
                 'original_name' => $file->getClientOriginalName(),
                 'mime_type' => $file->getClientMimeType(),
                 'size' => $file->getSize(),
@@ -44,7 +50,7 @@ class AttachmentStore
         }
     }
 
-    public function download(Attachment $attachment): StreamedResponse
+    public function download(Attachment|TenantAttachment $attachment): StreamedResponse
     {
         return Storage::disk($attachment->disk)->download($attachment->path, $attachment->original_name);
     }

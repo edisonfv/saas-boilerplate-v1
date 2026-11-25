@@ -17,6 +17,7 @@ use Modules\Central\Http\Controllers\LimitTypeController;
 use Modules\Central\Http\Controllers\ModuleController;
 use Modules\Central\Http\Controllers\PlanController;
 use Modules\Central\Http\Controllers\ProfileController;
+use Modules\Central\Http\Controllers\ProfilePhotoController;
 use Modules\Central\Http\Controllers\RoleController;
 use Modules\Central\Http\Controllers\Signatures\AccountController as SignatureAccountController;
 use Modules\Central\Http\Controllers\Signatures\ProductController as SignatureProductController;
@@ -28,6 +29,7 @@ use Modules\Central\Http\Controllers\Support\ScheduleController as SupportSchedu
 use Modules\Central\Http\Controllers\Support\TicketActionController as SupportTicketActionController;
 use Modules\Central\Http\Controllers\Support\TicketController as SupportTicketController;
 use Modules\Central\Http\Controllers\TenantController;
+use Modules\Central\Http\Controllers\TenantImpersonationController;
 
 // Central is the routing exception: these routes resolve only on the central
 // domain (config('tenancy.central_domains')), never through tenancy middleware.
@@ -61,6 +63,10 @@ Route::prefix('central')->name('central.')->group(function () {
 
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::post('/profile/photo', [ProfilePhotoController::class, 'update'])
+            ->middleware('throttle:10,1')
+            ->name('profile.photo.update');
+        Route::delete('/profile/photo', [ProfilePhotoController::class, 'destroy'])->name('profile.photo.destroy');
         Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
 
         // Deleting the account is sensitive enough to require a fresh
@@ -191,6 +197,10 @@ Route::prefix('central')->name('central.')->group(function () {
             Route::get('/tenants/{tenant}/signatures', [SignatureAccountController::class, 'show'])
                 ->middleware('permission:central.signature-accounts.view')
                 ->name('tenants.signatures');
+
+            Route::post('/tenants/{tenant}/impersonate', [TenantImpersonationController::class, 'store'])
+                ->middleware(['permission:central.tenants.impersonate', 'throttle:10,1'])
+                ->name('tenants.impersonate');
 
             Route::middleware('permission:central.tenants.update')->group(function () {
                 Route::patch('/tenants/{tenant}/toggle-status', [TenantController::class, 'toggleStatus'])->name('tenants.toggle-status');

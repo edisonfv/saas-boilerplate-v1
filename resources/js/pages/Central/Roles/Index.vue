@@ -4,11 +4,13 @@ import { destroy } from '@/actions/Modules/Central/Http/Controllers/RoleControll
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
+import { ui } from '@/lib/ui';
 import central from '@/routes/central';
 
 interface RoleRow {
@@ -48,37 +50,24 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
     <Head title="Roles" />
 
     <CentralLayout title="Roles">
-        <div class="space-y-6">
-            <div
-                class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Control de acceso"
+                title="Roles del equipo central"
+                description="Crea roles personalizados combinando los permisos disponibles y asígnalos al staff."
             >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Control de acceso
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
+                <template v-if="can.create" #actions>
+                    <Link
+                        :href="central.roles.create().url"
+                        :class="ui.buttonPrimary"
                     >
-                        Roles del equipo central
-                    </h2>
-                    <p
-                        class="mt-2 max-w-2xl text-sm text-ink-600 dark:text-ink-400"
-                    >
-                        Crea roles personalizados combinando los permisos
-                        disponibles y asígnalos al staff.
-                    </p>
-                </div>
-                <Link
-                    v-if="can.create"
-                    :href="central.roles.create().url"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700"
-                >
-                    <Icon name="plus" class="size-4.5" />
-                    Nuevo rol
-                </Link>
-            </div>
+                        <Icon name="plus" class="size-4.5" />
+                        Nuevo rol
+                    </Link>
+                </template>
+            </PageHeader>
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <StatCard
                     label="Total roles"
                     :value="stats.total"

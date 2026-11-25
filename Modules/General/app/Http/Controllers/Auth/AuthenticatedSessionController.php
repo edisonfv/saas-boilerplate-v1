@@ -15,21 +15,35 @@ class AuthenticatedSessionController extends Controller
     /**
      * Show the tenant login page.
      */
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return Inertia::render('General/Auth/Login');
+        return Inertia::render('General/Auth/Login', [
+            'status' => $request->session()->get('status'),
+        ]);
     }
 
     /**
-     * Authenticate a tenant user session.
+     * Authenticate a tenant user session, or hand over to the two-factor
+     * challenge when the user has it enabled.
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
+        $user = $request->validateCredentials();
+
+        if ($user->hasEnabledTwoFactorAuthentication()) {
+            $request->session()->put([
+                TwoFactorChallengeController::LoginIdKey => $user->getKey(),
+                TwoFactorChallengeController::LoginRememberKey => $request->boolean('remember'),
+            ]);
+
+            return redirect()->route('tenant.two-factor.login');
+        }
+
+        Auth::guard('web')->login($user, $request->boolean('remember'));
 
         $request->session()->regenerate();
 
-        return redirect()->route('tenant.dashboard');
+        return redirect()->intended(route('tenant.dashboard'));
     }
 
     /**

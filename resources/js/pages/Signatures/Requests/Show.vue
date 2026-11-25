@@ -104,7 +104,7 @@ const confirmSubmit = () =>
     <Head :title="request.code" />
 
     <GeneralLayout :title="request.code">
-        <div class="col-span-12 space-y-6 xl:col-span-8">
+        <div class="col-span-12 space-y-5 xl:col-span-8">
             <Link
                 :href="tenant.signatures.requests.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"

@@ -2,6 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
+import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import { subscriptionStatusTone } from '@/lib/status';
 
@@ -24,10 +25,12 @@ defineProps<{
     subscription: Subscription | null;
     entitlements: Entitlements | null;
 }>();
+
+const { t } = useTranslations();
 </script>
 
 <template>
-    <Head title="Dashboard" />
+    <Head :title="t('Dashboard')" />
 
     <GeneralLayout title="Dashboard">
         <template v-if="subscription">
@@ -35,7 +38,7 @@ defineProps<{
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <p class="text-sm text-ink-500 dark:text-ink-400">
-                            Plan actual
+                            {{ t('Plan actual') }}
                         </p>
                         <p
                             class="text-2xl font-semibold text-ink-900 dark:text-white"
@@ -72,7 +75,7 @@ defineProps<{
                         <span
                             v-if="!entitlements?.modules.length"
                             class="text-sm text-ink-400"
-                            >Ninguno</span
+                            >{{ t('Ninguno') }}</span
                         >
                     </div>
                 </Card>
@@ -88,7 +91,7 @@ defineProps<{
                         <span
                             v-if="!entitlements?.features.length"
                             class="text-sm text-ink-400"
-                            >Ninguna</span
+                            >{{ t('Ninguna') }}</span
                         >
                     </div>
                 </Card>
@@ -115,7 +118,11 @@ defineProps<{
 
         <Card v-else>
             <p class="text-sm text-ink-500 dark:text-ink-400">
-                Este tenant no tiene ninguna suscripción activa todavía.
+                {{
+                    t(
+                        'Este tenant no tiene ninguna suscripción activa todavía.',
+                    )
+                }}
             </p>
         </Card>
     </GeneralLayout>

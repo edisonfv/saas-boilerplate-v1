@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Tenant;
-use App\Models\User;
 use App\Models\Permission;
 use App\Models\Role;
+use App\Models\Tenant;
+use App\Models\User;
 
 function createRoleTestTenant(): array
 {
@@ -122,7 +122,7 @@ test('the roles index only shows the baseline tenant permissions for a tenant wi
 
     expect($allPermissionNames)->toBe([
         'tenant.roles.create', 'tenant.roles.delete', 'tenant.roles.update', 'tenant.roles.view',
-        'tenant.users.update', 'tenant.users.view',
+        'tenant.users.create', 'tenant.users.delete', 'tenant.users.update', 'tenant.users.view',
     ]);
 
     $tenant->delete();

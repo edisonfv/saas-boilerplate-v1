@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import { useDateTime } from '@/composables/useDateTime';
@@ -59,25 +60,19 @@ async function copy(id: string, link: string) {
     <Head title="Enlaces prepagados" />
 
     <GeneralLayout title="Enlaces prepagados">
-        <div class="col-span-12 space-y-6 xl:col-span-8">
-            <div>
-                <Link
-                    :href="tenant.signatures.requests.index().url"
-                    class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-                >
-                    <Icon name="arrow-left" /> Volver a solicitudes
-                </Link>
-                <h2
-                    class="mt-3 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Enlaces prepagados
-                </h2>
-                <p class="mt-1 text-sm text-ink-600 dark:text-ink-400">
-                    Cobra primero y envía a tu cliente un enlace de un solo uso:
-                    su solicitud llegará ya pagada, lista para enviar a
-                    Uanataca.
-                </p>
-            </div>
+        <div class="col-span-12 space-y-5 xl:col-span-8">
+            <Link
+                :href="tenant.signatures.requests.index().url"
+                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
+            >
+                <Icon name="arrow-left" /> Volver a solicitudes
+            </Link>
+
+            <PageHeader
+                eyebrow="Firmas electrónicas"
+                title="Enlaces prepagados"
+                description="Cobra primero y envía a tu cliente un enlace de un solo uso: su solicitud llegará ya pagada, lista para enviar a Uanataca."
+            />
 
             <Card>
                 <ul class="divide-y divide-ink-100 dark:divide-ink-800">

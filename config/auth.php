@@ -111,6 +111,15 @@ return [
             'throttle' => 60,
         ],
 
+        // Tenant user invitations: same token table as resets, but the
+        // link stays valid for a week (see TenantUserInvitations).
+        'invitations' => [
+            'provider' => 'users',
+            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60 * 24 * 7,
+            'throttle' => 0,
+        ],
+
         'central_users' => [
             'provider' => 'central_users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),

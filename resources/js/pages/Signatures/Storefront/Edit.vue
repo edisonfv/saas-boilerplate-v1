@@ -401,6 +401,7 @@ const priceError = (productId: string): string | undefined =>
                 :processing="form.processing"
                 :is-dirty="form.isDirty"
                 submit-label="Guardar sitio"
+                hint="Los cambios se publican en tu sitio al guardar; las fotos que quitaste del banner se eliminan."
                 :cancel-href="tenant.signatures.requests.index().url"
             />
         </form>

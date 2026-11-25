@@ -52,7 +52,7 @@ Route::middleware(['tenant.active:allow-lapsed', 'tenant.module:signatures,allow
         Route::permanentRedirect('/firmas', '/');
     });
 
-Route::middleware(['auth', 'tenant.active', 'tenant.module:signatures'])
+Route::middleware(['auth', 'verified:tenant.verification.notice', 'tenant.active', 'tenant.module:signatures'])
     ->prefix('firmas-electronicas')
     ->name('tenant.signatures.')
     ->group(function () {

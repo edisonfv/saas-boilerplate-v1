@@ -80,7 +80,7 @@ const quickLinks = computed(() =>
     <Head title="Dashboard" />
 
     <CentralLayout title="Dashboard">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <section
                 class="relative overflow-hidden rounded-2xl bg-brand-night px-6 py-8 text-white shadow-xl shadow-ink-950/10 md:px-10 md:py-10"
             >
@@ -133,7 +133,7 @@ const quickLinks = computed(() =>
                 </div>
             </section>
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <StatCard
                     label="Tenants"
                     :value="stats.tenants"
@@ -173,7 +173,7 @@ const quickLinks = computed(() =>
                     </Link>
                 </div>
                 <div
-                    class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+                    class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
                 >
                     <StatCard
                         label="Firmas vendidas"
@@ -215,7 +215,7 @@ const quickLinks = computed(() =>
                         v-for="link in quickLinks"
                         :key="link.title"
                         :href="link.href"
-                        class="group rounded-xl border border-ink-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-md dark:border-ink-800 dark:bg-ink-900 dark:hover:border-primary-500/40"
+                        class="surface surface-interactive group p-5"
                     >
                         <div class="flex items-start justify-between gap-4">
                             <div

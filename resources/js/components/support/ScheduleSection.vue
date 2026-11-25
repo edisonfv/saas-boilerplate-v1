@@ -21,10 +21,7 @@ const open = defineModel<boolean>('open', { default: false });
 </script>
 
 <template>
-    <section
-        :id="id"
-        class="scroll-mt-24 rounded-xl border border-ink-200 bg-white shadow-sm shadow-ink-950/[0.03] dark:border-ink-800 dark:bg-ink-900"
-    >
+    <section :id="id" class="surface scroll-mt-24">
         <button
             type="button"
             :aria-expanded="open"

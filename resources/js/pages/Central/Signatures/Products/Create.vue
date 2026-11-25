@@ -33,6 +33,7 @@ defineProps<{
                 :processing="processing"
                 :is-dirty="isDirty"
                 submit-label="Crear producto"
+                hint="Después de crearlo podrás añadirle los paquetes prepago."
                 :cancel-href="central.signatures.products.index().url"
             />
         </Form>

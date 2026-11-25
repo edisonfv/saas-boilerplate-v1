@@ -59,6 +59,7 @@ defineProps<{
                     :processing="processing"
                     :is-dirty="isDirty"
                     submit-label="Guardar cambios"
+                    hint="El nuevo precio a crédito se carga en las firmas que se emitan desde ahora."
                 >
                     <template #secondary>
                         <Link

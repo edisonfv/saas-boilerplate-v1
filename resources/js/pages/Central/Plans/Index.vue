@@ -4,11 +4,13 @@ import { toggleActive } from '@/actions/Modules/Central/Http/Controllers/PlanCon
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
+import { ui } from '@/lib/ui';
 import central from '@/routes/central';
 
 interface PlanPrice {
@@ -57,35 +59,24 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
     <Head title="Planes" />
 
     <CentralLayout title="Planes">
-        <div class="space-y-6">
-            <div
-                class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Catálogo central"
+                title="Planes, precios y límites"
+                description="Cada plan habilita módulos, features y límites comerciales para los tenants."
             >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Catálogo central
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
+                <template v-if="can.create" #actions>
+                    <Link
+                        :href="central.plans.create().url"
+                        :class="ui.buttonPrimary"
                     >
-                        Planes, precios y límites
-                    </h2>
-                    <p class="mt-2 text-sm text-ink-600 dark:text-ink-400">
-                        Cada plan habilita módulos, features y límites
-                        comerciales para los tenants.
-                    </p>
-                </div>
-                <Link
-                    v-if="can.create"
-                    :href="central.plans.create().url"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700"
-                >
-                    <Icon name="plus" class="size-4.5" />
-                    Nuevo plan
-                </Link>
-            </div>
+                        <Icon name="plus" class="size-4.5" />
+                        Nuevo plan
+                    </Link>
+                </template>
+            </PageHeader>
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <StatCard
                     label="Total planes"
                     :value="stats.total"

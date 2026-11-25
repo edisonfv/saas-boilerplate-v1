@@ -135,6 +135,19 @@
     }
 
     /*
+     * Raised surface for cards and panels: a hairline ring plus a soft,
+     * layered shadow so content lifts off the page instead of sitting flat.
+     * `.surface-interactive` adds a gentle lift on hover for clickable cards.
+     */
+    .surface {
+        @apply rounded-xl border border-ink-200/80 bg-white shadow-[0_1px_2px_0_rgb(14_21_53/0.04),0_4px_12px_-2px_rgb(14_21_53/0.06),0_12px_28px_-12px_rgb(14_21_53/0.10)] dark:border-ink-800 dark:bg-ink-900 dark:shadow-[0_1px_2px_0_rgb(0_0_0/0.3),0_8px_24px_-8px_rgb(0_0_0/0.45)];
+    }
+
+    .surface-interactive {
+        @apply transition duration-200 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[0_2px_4px_0_rgb(14_21_53/0.05),0_10px_24px_-6px_rgb(14_21_53/0.12),0_20px_40px_-16px_rgb(14_21_53/0.16)] dark:hover:border-primary-500/40;
+    }
+
+    /*
      * Form primitives — every form field shares these so the look is
      * re-skinned in one place. Width stays on the element (`w-full`,
      * `sm:w-64`…) because utilities always win over this layer.

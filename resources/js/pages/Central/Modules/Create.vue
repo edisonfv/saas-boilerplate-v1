@@ -4,6 +4,7 @@ import { store } from '@/actions/Modules/Central/Http/Controllers/ModuleControll
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import central from '@/routes/central';
 
@@ -17,7 +18,7 @@ defineProps<{
     <Head title="Nuevo módulo" />
 
     <CentralLayout title="Nuevo módulo">
-        <div class="space-y-6">
+        <div class="space-y-5">
             <Link
                 :href="central.modules.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -26,16 +27,7 @@ defineProps<{
                 Volver a módulos
             </Link>
 
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Capacidades vendibles
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Crear módulo
-                </h2>
-            </div>
+            <PageHeader eyebrow="Capacidades vendibles" title="Crear módulo" />
 
             <Form
                 autocomplete="off"
@@ -152,6 +144,7 @@ defineProps<{
                     :processing="processing"
                     :is-dirty="isDirty"
                     submit-label="Crear módulo"
+                    hint="El slug prefija los permisos del módulo (slug.acción), así que elígelo con cuidado."
                     processing-label="Creando…"
                     :cancel-href="central.modules.index().url"
                 />

@@ -78,9 +78,14 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'es'),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    // Languages users can pick (cookie "locale", see App\Http\Middleware\SetLocale).
+    // Spanish is the source language: UI strings are Spanish keys and
+    // lang/en.json translates them, so the fallback must stay Spanish.
+    'supported_locales' => ['es', 'en'],
+
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'es'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

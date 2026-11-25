@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImage;
 use App\Models\Concerns\UsesUuidPrimaryKey;
+use App\Models\Contracts\Imageable;
 use Database\Factories\CentralUserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -30,10 +32,10 @@ use Spatie\Permission\Traits\HasRoles;
  */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class CentralUser extends Authenticatable implements MustVerifyEmail
+class CentralUser extends Authenticatable implements Imageable, MustVerifyEmail
 {
     /** @use HasFactory<CentralUserFactory> */
-    use HasFactory, HasRoles, Notifiable, UsesUuidPrimaryKey;
+    use HasFactory, HasImage, HasRoles, Notifiable, UsesUuidPrimaryKey;
 
     protected string $guard_name = 'central';
 

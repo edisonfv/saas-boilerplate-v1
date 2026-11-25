@@ -4,6 +4,7 @@ import { computed, reactive, ref } from 'vue';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import StatCard from '@/components/StatCard.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { money } from '@/lib/signatures';
@@ -134,32 +135,19 @@ const percent = (value: number | null) =>
     <Head title="Ventas de firmas" />
 
     <CentralLayout title="Ventas de firmas">
-        <div class="space-y-6">
-            <div
-                class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        <div class="space-y-5">
+            <PageHeader
+                eyebrow="Firmas electrónicas · Uanataca"
+                title="Ventas y utilidad"
+                description="Lo que venden tus distribuidores, a qué precio, cuánto ganas sobre el costo de Uanataca y qué cuentas necesitan atención. Las firmas rechazadas o reversadas no cuentan."
             >
-                <div>
-                    <p class="eyebrow text-primary-600 dark:text-primary-400">
-                        Firmas electrónicas · Uanataca
-                    </p>
-                    <h2
-                        class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                    >
-                        Ventas y utilidad
-                    </h2>
-                    <p
-                        class="mt-2 max-w-3xl text-sm text-ink-600 dark:text-ink-400"
-                    >
-                        Lo que venden tus distribuidores, a qué precio, cuánto
-                        ganas sobre el costo de Uanataca y qué cuentas necesitan
-                        atención. Las firmas rechazadas o reversadas no cuentan.
-                    </p>
-                </div>
-                <a :href="exportUrl" :class="ui.buttonSecondary">
-                    <Icon name="arrow-right" class="size-4 rotate-90" />
-                    Exportar CSV
-                </a>
-            </div>
+                <template #actions>
+                    <a :href="exportUrl" :class="ui.buttonSecondary">
+                        <Icon name="arrow-right" class="size-4 rotate-90" />
+                        Exportar CSV
+                    </a>
+                </template>
+            </PageHeader>
 
             <Card>
                 <form
@@ -366,7 +354,7 @@ const percent = (value: number | null) =>
                 </p>
             </Card>
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <StatCard
                     label="Firmas vendidas"
                     :value="summary.units"
