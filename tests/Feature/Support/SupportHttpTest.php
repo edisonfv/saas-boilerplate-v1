@@ -263,7 +263,7 @@ test('a guest opens a ticket on the central site and follows it with the token',
         'requester_email' => 'prospecto@empresa.test',
         'requester_company' => 'Empresa X',
         'subject' => 'Quiero una demo',
-        'description' => '¿Pueden mostrarme el módulo de firmas?',
+        'description' => '¿Pueden mostrarme el módulo de soporte?',
         'category' => 'Question',
     ])->assertRedirect();
 
