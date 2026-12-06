@@ -69,7 +69,6 @@ async function copy(id: string, link: string) {
             </Link>
 
             <PageHeader
-                eyebrow="Firmas electrónicas"
                 title="Enlaces prepagados"
                 description="Cobra primero y envía a tu cliente un enlace de un solo uso: su solicitud llegará ya pagada, lista para enviar a Uanataca."
             />

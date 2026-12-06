@@ -23,7 +23,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.user.name}`" />
 
     <CentralLayout :title="`Editar ${props.user.name}`">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.staff.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -32,7 +32,7 @@ const props = defineProps<{
                 Volver a staff
             </Link>
 
-            <PageHeader eyebrow="Control de acceso" :title="props.user.name">
+            <PageHeader :title="props.user.name">
                 <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
                     {{ props.user.email }}
                 </p>

@@ -25,7 +25,7 @@ defineProps<{
     <Head title="Nuevo plan" />
 
     <CentralLayout title="Nuevo plan">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.plans.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -35,7 +35,6 @@ defineProps<{
             </Link>
 
             <PageHeader
-                eyebrow="Catálogo central"
                 title="Crear plan"
                 description="Define el nombre, precios por periodo, módulos, features y límites que incluye este plan."
             />

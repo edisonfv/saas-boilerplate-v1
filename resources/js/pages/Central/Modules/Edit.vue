@@ -26,7 +26,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.module.name}`" />
 
     <CentralLayout :title="`Editar ${props.module.name}`">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.modules.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -35,7 +35,7 @@ const props = defineProps<{
                 Volver a módulos
             </Link>
 
-            <PageHeader eyebrow="Capacidades vendibles" title="Editar módulo" />
+            <PageHeader title="Editar módulo" />
 
             <Form
                 autocomplete="off"

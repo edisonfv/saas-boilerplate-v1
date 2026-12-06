@@ -13,7 +13,7 @@ import central from '@/routes/central';
     <Head title="Nuevo límite" />
 
     <CentralLayout title="Nuevo límite">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.limitTypes.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -22,10 +22,7 @@ import central from '@/routes/central';
                 Volver a límites
             </Link>
 
-            <PageHeader
-                eyebrow="Catálogo central"
-                title="Crear tipo de límite"
-            />
+            <PageHeader title="Crear tipo de límite" />
 
             <Form
                 autocomplete="off"

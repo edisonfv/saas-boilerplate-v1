@@ -22,7 +22,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.limitType.name}`" />
 
     <CentralLayout :title="`Editar ${props.limitType.name}`">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.limitTypes.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -31,10 +31,7 @@ const props = defineProps<{
                 Volver a límites
             </Link>
 
-            <PageHeader
-                eyebrow="Catálogo central"
-                title="Editar tipo de límite"
-            />
+            <PageHeader title="Editar tipo de límite" />
 
             <Form
                 autocomplete="off"

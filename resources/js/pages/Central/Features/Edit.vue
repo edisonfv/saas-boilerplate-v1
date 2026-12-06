@@ -23,7 +23,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.feature.name}`" />
 
     <CentralLayout :title="`Editar ${props.feature.name}`">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.features.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -32,7 +32,7 @@ const props = defineProps<{
                 Volver a features
             </Link>
 
-            <PageHeader eyebrow="Catálogo central" title="Editar feature" />
+            <PageHeader title="Editar feature" />
 
             <Form
                 autocomplete="off"

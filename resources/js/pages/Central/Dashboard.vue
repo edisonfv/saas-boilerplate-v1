@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import AppLogoMark from '@/components/AppLogoMark.vue';
 import Icon from '@/components/Icon.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { usePermissions } from '@/composables/usePermissions';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { brand } from '@/lib/brand';
@@ -80,7 +81,7 @@ const quickLinks = computed(() =>
     <Head title="Dashboard" />
 
     <CentralLayout title="Dashboard">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <section
                 class="relative overflow-hidden rounded-2xl bg-brand-night px-6 py-8 text-white shadow-xl shadow-ink-950/10 md:px-10 md:py-10"
             >
@@ -133,7 +134,7 @@ const quickLinks = computed(() =>
                 </div>
             </section>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatGrid class="sm:grid-cols-2 xl:grid-cols-4">
                 <StatCard
                     label="Tenants"
                     :value="stats.tenants"
@@ -158,7 +159,7 @@ const quickLinks = computed(() =>
                     icon="shield"
                     helper="Acceso del staff"
                 />
-            </div>
+            </StatGrid>
 
             <section v-if="signatures" class="space-y-3">
                 <div class="flex items-center justify-between gap-4">
@@ -172,9 +173,7 @@ const quickLinks = computed(() =>
                         Ver ventas <Icon name="arrow-right" class="size-4" />
                     </Link>
                 </div>
-                <div
-                    class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
-                >
+                <StatGrid class="sm:grid-cols-2 xl:grid-cols-4">
                     <StatCard
                         label="Firmas vendidas"
                         :value="signatures.month.units"
@@ -203,7 +202,7 @@ const quickLinks = computed(() =>
                         icon="exclamation-triangle"
                         helper="Crédito, saldo o bloqueo"
                     />
-                </div>
+                </StatGrid>
             </section>
 
             <section v-if="quickLinks.length" class="space-y-3">

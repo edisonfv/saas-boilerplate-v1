@@ -35,7 +35,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.plan.name}`" />
 
     <CentralLayout :title="`Editar ${props.plan.name}`">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.plans.show(props.plan.id).url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -44,7 +44,7 @@ const props = defineProps<{
                 Volver al plan
             </Link>
 
-            <PageHeader eyebrow="Catálogo central" title="Editar plan" />
+            <PageHeader title="Editar plan" />
 
             <Form
                 autocomplete="off"

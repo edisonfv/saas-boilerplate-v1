@@ -12,6 +12,7 @@ import TenantHeader from '@/components/central/TenantHeader.vue';
 import type { TenantHeaderData } from '@/components/central/TenantHeader.vue';
 import Icon from '@/components/Icon.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { subscriptionStatusTone } from '@/lib/status';
 
@@ -75,7 +76,7 @@ const isActive = computed(() => props.tenant.status === 'Active');
     <Head :title="`Tenant: ${tenant.company_name ?? tenant.id}`" />
 
     <CentralLayout :title="`Tenant: ${tenant.id}`">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <TenantHeader :tenant="header" active="summary">
                 <template #actions>
                     <Form
@@ -143,7 +144,7 @@ const isActive = computed(() => props.tenant.status === 'Active');
                 </template>
             </TenantHeader>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <StatGrid class="sm:grid-cols-3">
                 <StatCard
                     label="Módulos activos"
                     :value="entitlements?.modules.length ?? 0"
@@ -166,7 +167,7 @@ const isActive = computed(() => props.tenant.status === 'Active');
                     icon="chart"
                     helper="Controles de uso"
                 />
-            </div>
+            </StatGrid>
 
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <Card title="Empresa">

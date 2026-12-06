@@ -7,6 +7,7 @@ import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { useDateTime } from '@/composables/useDateTime';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import { money } from '@/lib/signatures';
@@ -104,10 +105,7 @@ function applyPeriod(): void {
 
     <GeneralLayout title="Liquidación de firmas">
         <div class="col-span-12 space-y-5">
-            <PageHeader
-                eyebrow="Firmas electrónicas"
-                title="Liquidación y rentabilidad"
-            >
+            <PageHeader title="Liquidación y rentabilidad">
                 <p
                     class="mt-1 max-w-3xl text-sm text-ink-600 dark:text-ink-400"
                 >
@@ -149,7 +147,7 @@ function applyPeriod(): void {
                 </template>
             </PageHeader>
 
-            <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <StatGrid class="grid-cols-2 xl:grid-cols-4">
                 <StatCard
                     label="Firmas liquidadas"
                     :value="summary.sold"
@@ -186,7 +184,7 @@ function applyPeriod(): void {
                     icon="chart"
                     :helper="`Rentabilidad ${percent(summary.margin_percent)}`"
                 />
-            </div>
+            </StatGrid>
 
             <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
                 <Card title="Rentabilidad por producto" class="xl:col-span-2">

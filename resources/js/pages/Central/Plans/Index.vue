@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { ui } from '@/lib/ui';
@@ -59,9 +60,8 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
     <Head title="Planes" />
 
     <CentralLayout title="Planes">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Catálogo central"
                 title="Planes, precios y límites"
                 description="Cada plan habilita módulos, features y límites comerciales para los tenants."
             >
@@ -76,7 +76,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                 </template>
             </PageHeader>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <StatGrid class="sm:grid-cols-3">
                 <StatCard
                     label="Total planes"
                     :value="stats.total"
@@ -95,22 +95,12 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     icon="clock"
                     helper="Prueba inicial definida"
                 />
-            </div>
+            </StatGrid>
 
             <Card>
                 <div
-                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end"
                 >
-                    <div>
-                        <h3
-                            class="text-sm font-semibold text-ink-950 dark:text-white"
-                        >
-                            Inventario de planes
-                        </h3>
-                        <p class="text-sm text-ink-500 dark:text-ink-400">
-                            Vista resumida para comparar empaquetado comercial.
-                        </p>
-                    </div>
                     <input
                         v-model="search"
                         type="search"

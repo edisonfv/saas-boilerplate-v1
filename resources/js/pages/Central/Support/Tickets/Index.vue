@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { useDateTime } from '@/composables/useDateTime';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { ticketPriorityTone, ticketStatusTone } from '@/lib/support';
@@ -152,9 +153,8 @@ watch(search, () => {
     <Head title="Tickets de soporte" />
 
     <CentralLayout title="Tickets de soporte">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Mesa de ayuda"
                 title="Solicitudes de los clientes"
                 description="Atiende, asigna y da seguimiento a los tickets que llegan desde los tenants, el formulario público y el staff."
             >
@@ -169,7 +169,7 @@ watch(search, () => {
                 </template>
             </PageHeader>
 
-            <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <StatGrid class="grid-cols-2 xl:grid-cols-4">
                 <StatCard
                     label="Abiertos"
                     :value="stats.open"
@@ -194,7 +194,7 @@ watch(search, () => {
                     icon="currency"
                     helper="Horas o monto fijo"
                 />
-            </div>
+            </StatGrid>
 
             <Card>
                 <nav

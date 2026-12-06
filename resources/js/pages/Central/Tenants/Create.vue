@@ -47,7 +47,7 @@ watch(selectedPlanId, () => {
     <Head title="Nuevo tenant" />
 
     <CentralLayout title="Nuevo tenant">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.tenants.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -57,7 +57,6 @@ watch(selectedPlanId, () => {
             </Link>
 
             <PageHeader
-                eyebrow="Estado comercial"
                 title="Crear tenant"
                 description="Aprovisiona la empresa, su dominio, el owner inicial y una suscripción con precio activo."
             />

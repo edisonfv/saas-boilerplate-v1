@@ -29,7 +29,7 @@ const { t } = useTranslations();
     <Head :title="`Editar ${props.role.name}`" />
 
     <GeneralLayout :title="`Editar ${props.role.name}`">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="tenant.roles.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
@@ -37,7 +37,7 @@ const { t } = useTranslations();
                 {{ t('Volver a roles') }}
             </Link>
 
-            <PageHeader eyebrow="Control de acceso" title="Editar rol" />
+            <PageHeader title="Editar rol" />
 
             <Form
                 autocomplete="off"

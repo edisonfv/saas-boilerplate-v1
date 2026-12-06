@@ -34,9 +34,8 @@ const authUser = computed(
     <Head title="Perfil" />
 
     <CentralLayout title="Perfil">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Cuenta central"
                 title="Perfil y seguridad"
                 description="Administra tus datos de staff, credenciales y cierre de cuenta."
             />
