@@ -38,7 +38,7 @@ final class CentralPermissions
             ],
             'tenants' => [
                 'label' => 'Tenants',
-                'actions' => [Action::View(), Action::Create(), Action::Update()],
+                'actions' => [Action::View(), Action::Create(), Action::Update(), Action::Delete()],
                 'special' => ['impersonate' => 'Impersonar tenants'],
             ],
             'staff' => [
@@ -48,6 +48,10 @@ final class CentralPermissions
             'roles' => [
                 'label' => 'Roles',
                 'actions' => [Action::View(), Action::Create(), Action::Update(), Action::Delete()],
+            ],
+            'audit' => [
+                'label' => 'Registro de auditoría',
+                'actions' => [Action::View()],
             ],
             'support-tickets' => [
                 'label' => 'Tickets de soporte',
@@ -65,13 +69,14 @@ final class CentralPermissions
                 'label' => 'Reportes de soporte',
                 'actions' => [Action::View()],
             ],
-            // Reservados: sin ruta/controlador todavía (no hay feature de
-            // suscripciones ni billing construida), pero se sincronizan igual
-            // para que el catálogo quede completo desde ya.
+            // Cambios de plan y add-ons de un tenant (pestaña "Suscripción").
             'subscriptions' => [
                 'label' => 'Suscripciones',
-                'actions' => [Action::View()],
+                'actions' => [Action::View(), Action::Update()],
             ],
+            // Reservado: sin ruta/controlador todavía (no hay facturación
+            // construida), pero se sincroniza igual para que el catálogo
+            // quede completo desde ya.
             'billing' => [
                 'label' => 'Facturación',
                 'actions' => [Action::View()],

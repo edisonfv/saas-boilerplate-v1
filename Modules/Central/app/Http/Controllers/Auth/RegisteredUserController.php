@@ -2,15 +2,17 @@
 
 namespace Modules\Central\Http\Controllers\Auth;
 
+use App\Enums\AuditEvent;
 use App\Http\Controllers\Controller;
 use App\Models\CentralUser;
+use App\Models\Role;
+use App\Services\Audit\AuditTrail;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
 use Inertia\Response;
 use Modules\Central\Http\Requests\RegisterCentralUserRequest;
-use App\Models\Role;
 
 class RegisteredUserController extends Controller
 {
@@ -30,7 +32,7 @@ class RegisteredUserController extends Controller
      * The authenticated admin performs this action on behalf of someone
      * else — the new account is not logged in automatically.
      */
-    public function store(RegisterCentralUserRequest $request): RedirectResponse
+    public function store(RegisterCentralUserRequest $request, AuditTrail $audit): RedirectResponse
     {
         $user = CentralUser::create([
             'name' => $request->string('name')->toString(),
@@ -41,6 +43,12 @@ class RegisteredUserController extends Controller
         $user->assignRole($request->string('role')->toString());
 
         event(new Registered($user));
+
+        $audit->record(AuditEvent::StaffCreated(), $user, [
+            'name' => $user->name,
+            'email' => $user->email,
+            'role' => $request->string('role')->toString(),
+        ]);
 
         return redirect()->route('central.dashboard')->with('status', 'staff-created');
     }

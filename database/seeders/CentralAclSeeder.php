@@ -37,7 +37,7 @@ class CentralAclSeeder extends Seeder
         Role::firstOrCreate(['name' => 'billing', 'guard_name' => 'central'])
             ->syncPermissions($byName([
                 'central.plans.view', 'central.plans.create', 'central.plans.update',
-                'central.subscriptions.view',
+                'central.subscriptions.view', 'central.subscriptions.update',
                 'central.billing.view',
                 'central.tenants.view', 'central.tenants.create', 'central.tenants.update',
                 'central.support-tickets.view', 'central.support-tickets.billing', 'central.support-reports.view',

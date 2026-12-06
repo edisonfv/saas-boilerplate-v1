@@ -98,6 +98,12 @@ const sections: NavigationSection[] = [
                 icon: 'shield',
                 permission: 'central.roles.view',
             },
+            {
+                name: 'Auditoría',
+                href: central.audit.index().url,
+                icon: 'key',
+                permission: 'central.audit.view',
+            },
         ],
     },
 ];

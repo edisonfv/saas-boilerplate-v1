@@ -21,6 +21,7 @@ interface StaffRow {
     avatar: string | null;
     roles: string[];
     email_verified_at: string | null;
+    two_factor_enabled: boolean;
 }
 
 const props = defineProps<{
@@ -130,6 +131,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                 </th>
                                 <th class="px-4 py-3">Roles</th>
                                 <th class="px-4 py-3">Verificado</th>
+                                <th class="px-4 py-3">2FA</th>
                                 <th class="px-4 py-3"></th>
                             </tr>
                         </thead>
@@ -185,6 +187,21 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                                             member.email_verified_at
                                                 ? 'Verificado'
                                                 : 'Pendiente'
+                                        }}
+                                    </Badge>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <Badge
+                                        :tone="
+                                            member.two_factor_enabled
+                                                ? 'green'
+                                                : 'amber'
+                                        "
+                                    >
+                                        {{
+                                            member.two_factor_enabled
+                                                ? 'Activa'
+                                                : 'Inactiva'
                                         }}
                                     </Badge>
                                 </td>

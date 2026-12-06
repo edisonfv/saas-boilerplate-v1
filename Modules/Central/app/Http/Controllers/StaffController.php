@@ -2,9 +2,11 @@
 
 namespace Modules\Central\Http\Controllers;
 
+use App\Enums\AuditEvent;
 use App\Http\Controllers\Controller;
 use App\Models\CentralUser;
 use App\Models\Role;
+use App\Services\Audit\AuditTrail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -35,6 +37,7 @@ class StaffController extends Controller
                 'avatar' => $user->imageUrl(),
                 'roles' => $user->roles->pluck('name'),
                 'email_verified_at' => $user->email_verified_at,
+                'two_factor_enabled' => $user->hasEnabledTwoFactorAuthentication(),
             ]);
 
         return Inertia::render('Central/Staff/Index', [
@@ -63,9 +66,10 @@ class StaffController extends Controller
         ]);
     }
 
-    public function update(UpdateStaffRolesRequest $request, CentralUser $user): RedirectResponse
+    public function update(UpdateStaffRolesRequest $request, CentralUser $user, AuditTrail $audit): RedirectResponse
     {
         $requestedRoleIds = $request->input('roles', []);
+        $previousRoles = $user->getRoleNames();
 
         $canUpdate = DB::transaction(function () use ($requestedRoleIds, $user): bool {
             $lockedUser = CentralUser::query()->whereKey($user->getKey())->lockForUpdate()->firstOrFail();
@@ -85,6 +89,14 @@ class StaffController extends Controller
         if (! $canUpdate) {
             return back()->withErrors(['roles' => 'No puedes quitar el rol super-admin al ultimo administrador.']);
         }
+
+        $roles = $user->refresh()->getRoleNames();
+
+        $audit->record(AuditEvent::StaffRolesUpdated(), $user, [
+            'name' => $user->name,
+            'granted' => $roles->diff($previousRoles)->values()->all(),
+            'revoked' => $previousRoles->diff($roles)->values()->all(),
+        ]);
 
         return redirect()->route('central.staff.index')->with('status', 'staff-updated');
     }

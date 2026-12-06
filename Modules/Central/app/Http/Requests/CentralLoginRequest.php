@@ -2,6 +2,8 @@
 
 namespace Modules\Central\Http\Requests;
 
+use App\Models\CentralUser;
+use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -33,13 +35,19 @@ class CentralLoginRequest extends FormRequest
     }
 
     /**
-     * Attempt to authenticate the request's credentials against the "central" guard.
+     * Check the credentials against the "central" guard without logging in,
+     * so staff with two-factor authentication can be challenged first.
      */
-    public function authenticate(): void
+    public function validateCredentials(): CentralUser
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::guard('central')->attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        /** @var EloquentUserProvider $provider */
+        $provider = Auth::guard('central')->getProvider();
+        $credentials = ['email' => $this->string('email')->toString(), 'password' => $this->string('password')->toString()];
+        $user = $provider->retrieveByCredentials(['email' => $credentials['email']]);
+
+        if (! $user instanceof CentralUser || ! $provider->validateCredentials($user, $credentials)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -47,7 +55,11 @@ class CentralLoginRequest extends FormRequest
             ]);
         }
 
+        $provider->rehashPasswordIfRequired($user, $credentials);
+
         RateLimiter::clear($this->throttleKey());
+
+        return $user;
     }
 
     /**

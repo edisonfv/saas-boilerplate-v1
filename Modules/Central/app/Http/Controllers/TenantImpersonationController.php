@@ -2,10 +2,11 @@
 
 namespace Modules\Central\Http\Controllers;
 
+use App\Enums\AuditEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Tenant;
 use App\Models\User;
-use Illuminate\Support\Facades\Log;
+use App\Services\Audit\AuditTrail;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Modules\Central\Http\Requests\ImpersonateTenantUserRequest;
@@ -20,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class TenantImpersonationController extends Controller
 {
-    public function store(ImpersonateTenantUserRequest $request, Tenant $tenant): Response
+    public function store(ImpersonateTenantUserRequest $request, Tenant $tenant, AuditTrail $audit): Response
     {
         $domain = $tenant->domains()->value('domain');
 
@@ -55,10 +56,10 @@ class TenantImpersonationController extends Controller
             'return_url' => route('central.tenants.show', $tenant),
         ]);
 
-        Log::info('Tenant impersonation started.', [
-            'tenant_id' => $tenant->getTenantKey(),
+        $audit->record(AuditEvent::ImpersonationStarted(), $tenant, [
             'user_id' => $user->getKey(),
-            'central_user_id' => $staff->getKey(),
+            'user_name' => $user->name,
+            'user_email' => $user->email,
         ]);
 
         return Inertia::location($tenantUrl.'/impersonate/'.$token->token);
