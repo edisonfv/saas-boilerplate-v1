@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { subscriptionStatusTone } from '@/lib/status';
@@ -25,16 +26,6 @@ interface TenantRow {
     status_label: string | null;
     trial_ends_at: string | null;
     created_at: string;
-    /** Signature distributor account; null when not affiliated (or hidden). */
-    signatures: {
-        affiliation_mode: 'Credit' | 'Prepaid';
-        affiliation_mode_label: string;
-        is_active: boolean;
-        credit_limit: string;
-        credit_used: string;
-        available_units: number;
-        sold_this_month: number;
-    } | null;
 }
 
 const props = defineProps<{
@@ -46,22 +37,17 @@ const props = defineProps<{
         total: number;
     };
     statuses: Record<string, string>;
-    affiliationModes: Record<string, string>;
     stats: {
         total: number;
         withSubscription: number;
         withoutSubscription: number;
-        distributors: number | null;
-        signaturesThisMonth: number | null;
     };
     can: {
         create: boolean;
-        signatures: boolean;
     };
 }>();
 
 const status = ref('');
-const affiliation = ref('');
 
 const { search, toggleSort, sortIndicator, reload } = useListingFilters(
     central.tenants.index().url,
@@ -74,32 +60,19 @@ const { search, toggleSort, sortIndicator, reload } = useListingFilters(
             filters['filter[status]'] = status.value;
         }
 
-        if (affiliation.value) {
-            filters['filter[affiliation]'] = affiliation.value;
-        }
-
         return filters;
     },
 );
-
-function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
-    const limit = Number(row.credit_limit);
-
-    return limit > 0
-        ? Math.min(100, Math.round((Number(row.credit_used) / limit) * 100))
-        : 0;
-}
 </script>
 
 <template>
     <Head title="Tenants" />
 
     <CentralLayout title="Tenants">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Estado comercial"
                 title="Tenants provisionados"
-                description="Revisa dominio, plan, estado de suscripción y, para los distribuidores de firmas, su afiliación, saldo y ventas del mes."
+                description="Revisa dominio, plan contratado y estado de suscripción de cada cuenta."
             >
                 <template v-if="can.create" #actions>
                     <Link
@@ -112,12 +85,7 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
                 </template>
             </PageHeader>
 
-            <div
-                :class="[
-                    'grid grid-cols-1 gap-3 sm:grid-cols-3',
-                    can.signatures && 'xl:grid-cols-5',
-                ]"
-            >
+            <StatGrid class="sm:grid-cols-3">
                 <StatCard
                     label="Total tenants"
                     :value="stats.total"
@@ -129,43 +97,23 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
                     :value="stats.withSubscription"
                     icon="check-circle"
                     helper="Plan asignado"
+                    tone="success"
                 />
                 <StatCard
                     label="Sin suscripción"
                     :value="stats.withoutSubscription"
                     icon="x-circle"
                     helper="Requieren atención"
+                    :tone="
+                        stats.withoutSubscription > 0 ? 'warning' : 'neutral'
+                    "
                 />
-                <template v-if="can.signatures">
-                    <StatCard
-                        label="Distribuidores de firmas"
-                        :value="stats.distributors ?? 0"
-                        icon="key"
-                        helper="Afiliados a crédito o prepago"
-                    />
-                    <StatCard
-                        label="Firmas vendidas (mes)"
-                        :value="stats.signaturesThisMonth ?? 0"
-                        icon="chart"
-                        helper="Todos los distribuidores"
-                    />
-                </template>
-            </div>
+            </StatGrid>
 
             <Card>
                 <div
-                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end"
                 >
-                    <div>
-                        <h3
-                            class="text-sm font-semibold text-ink-950 dark:text-white"
-                        >
-                            Directorio de tenants
-                        </h3>
-                        <p class="text-sm text-ink-500 dark:text-ink-400">
-                            Acceso rápido a suscripción y entitlements.
-                        </p>
-                    </div>
                     <div
                         class="flex flex-col gap-2 sm:flex-row sm:items-center"
                     >
@@ -188,22 +136,6 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
                             >
                                 {{ label }}
                             </option>
-                        </select>
-                        <select
-                            v-if="can.signatures"
-                            v-model="affiliation"
-                            class="form-control w-full sm:w-48"
-                            @change="reload"
-                        >
-                            <option value="">Toda afiliación</option>
-                            <option
-                                v-for="(label, value) in affiliationModes"
-                                :key="value"
-                                :value="value"
-                            >
-                                Firmas: {{ label }}
-                            </option>
-                            <option value="None">Sin afiliar</option>
                         </select>
                     </div>
                 </div>
@@ -233,9 +165,6 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
                                 <th class="px-4 py-3">Plan</th>
                                 <th class="px-4 py-3">Operación</th>
                                 <th class="px-4 py-3">Suscripción</th>
-                                <th v-if="can.signatures" class="px-4 py-3">
-                                    Firmas
-                                </th>
                             </tr>
                         </thead>
                         <tbody
@@ -301,96 +230,10 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
                                         Sin estado
                                     </span>
                                 </td>
-                                <td v-if="can.signatures" class="px-4 py-4">
-                                    <Link
-                                        v-if="tenant.signatures"
-                                        :href="
-                                            central.tenants.signatures(
-                                                tenant.id,
-                                            ).url
-                                        "
-                                        class="block space-y-1 hover:opacity-80"
-                                    >
-                                        <div
-                                            class="flex flex-wrap items-center gap-1.5"
-                                        >
-                                            <Badge
-                                                :tone="
-                                                    tenant.signatures.is_active
-                                                        ? 'blue'
-                                                        : 'red'
-                                                "
-                                            >
-                                                {{
-                                                    tenant.signatures
-                                                        .affiliation_mode_label
-                                                }}
-                                            </Badge>
-                                            <span
-                                                class="text-xs text-ink-500 tabular-nums"
-                                            >
-                                                {{
-                                                    tenant.signatures
-                                                        .sold_this_month
-                                                }}
-                                                este mes
-                                            </span>
-                                        </div>
-                                        <p
-                                            v-if="
-                                                tenant.signatures
-                                                    .affiliation_mode ===
-                                                'Credit'
-                                            "
-                                            :class="[
-                                                'text-xs tabular-nums',
-                                                creditPercent(
-                                                    tenant.signatures,
-                                                ) >= 80
-                                                    ? 'text-amber-600 dark:text-amber-400'
-                                                    : 'text-ink-500',
-                                            ]"
-                                        >
-                                            Crédito
-                                            {{
-                                                creditPercent(
-                                                    tenant.signatures,
-                                                )
-                                            }}% usado
-                                        </p>
-                                        <p
-                                            v-else
-                                            :class="[
-                                                'text-xs tabular-nums',
-                                                tenant.signatures
-                                                    .available_units <= 5
-                                                    ? 'text-amber-600 dark:text-amber-400'
-                                                    : 'text-ink-500',
-                                            ]"
-                                        >
-                                            {{
-                                                tenant.signatures
-                                                    .available_units
-                                            }}
-                                            firmas disponibles
-                                        </p>
-                                    </Link>
-                                    <Link
-                                        v-else
-                                        :href="
-                                            central.tenants.signatures(
-                                                tenant.id,
-                                            ).url
-                                        "
-                                        class="text-xs text-ink-400 hover:text-primary-600"
-                                    >
-                                        Sin afiliar
-                                    </Link>
-                                </td>
                             </tr>
                             <tr v-if="props.tenants.data.length === 0">
                                 <td
-                                    :colspan="can.signatures ? 7 : 6"
+                                    colspan="6"
                                     class="px-4 py-10 text-center text-sm text-ink-500 dark:text-ink-400"
                                 >
                                     No hay tenants que coincidan con la

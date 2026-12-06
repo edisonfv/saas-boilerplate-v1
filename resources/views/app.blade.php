@@ -26,8 +26,8 @@
             })();
         </script>
 
-        {{-- Search/social metadata of public pages (tenant websites), from the
-        `seo` view data (App\Services\Signatures\StorefrontSeo). Rendered here,
+        {{-- Search/social metadata of public pages, from the `seo` view data
+        (Inertia::render(...)->withViewData(['seo' => ...])). Rendered here,
         not with Inertia's <Head>, so crawlers and link previews get it
         without JavaScript or the SSR server. --}}
         @isset($seo)

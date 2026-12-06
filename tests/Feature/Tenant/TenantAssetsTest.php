@@ -37,7 +37,7 @@ test('tenant pages load the compiled frontend from the public build, not from te
 test('tenant files are still served through the tenant asset route', function () {
     $tenant = Tenant::create(['id' => 'tenant-'.uniqid(), 'company_name' => 'Acme S.A.']);
 
-    $url = $tenant->run(fn () => tenant_asset('storefront/banner/photo.jpg'));
+    $url = $tenant->run(fn () => tenant_asset('uploads/logo.png'));
 
-    expect($url)->toContain('/tenancy/assets/storefront/banner/photo.jpg');
+    expect($url)->toContain('/tenancy/assets/uploads/logo.png');
 });

@@ -58,9 +58,9 @@ class TenantEntitlements
 
     /**
      * Modules the tenant contracted, even when its billing period lapsed.
-     * Only for surfaces that must keep working while the tenant renews (the
-     * public signatures website keeps taking orders, which motivates the
-     * renewal). A suspended tenant or a cancelled subscription gets none.
+     * Only for surfaces that must keep working while the tenant renews
+     * (e.g. a public website). A suspended tenant or a cancelled
+     * subscription gets none.
      *
      * @return Collection<int, string>
      */

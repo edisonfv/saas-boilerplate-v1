@@ -4,10 +4,10 @@ import { computed } from 'vue';
 import AppLogoMark from '@/components/AppLogoMark.vue';
 import Icon from '@/components/Icon.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { usePermissions } from '@/composables/usePermissions';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { brand } from '@/lib/brand';
-import { money } from '@/lib/signatures';
 import central from '@/routes/central';
 import type { IconName } from '@/types/icon';
 
@@ -18,16 +18,6 @@ defineProps<{
         tenants: number;
         centralRoles: number;
     };
-    signatures: {
-        month: {
-            units: number;
-            revenue: string;
-            central_profit: string;
-            central_margin: number | null;
-            retail: string;
-        };
-        alerts: number;
-    } | null;
 }>();
 
 const page = usePage();
@@ -80,33 +70,31 @@ const quickLinks = computed(() =>
     <Head title="Dashboard" />
 
     <CentralLayout title="Dashboard">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <section
-                class="relative overflow-hidden rounded-2xl bg-brand-night px-6 py-8 text-white shadow-xl shadow-ink-950/10 md:px-10 md:py-10"
+                class="relative overflow-hidden rounded-xl bg-brand-night px-6 py-5 text-white shadow-lg shadow-ink-950/10 md:px-8 md:py-6"
             >
                 <AppLogoMark
                     tone="light"
-                    class="pointer-events-none absolute -top-10 -right-10 size-72 opacity-[0.07]"
+                    class="pointer-events-none absolute -top-12 -right-8 size-56 opacity-[0.07]"
                 />
                 <div
                     class="pointer-events-none absolute -bottom-24 left-1/3 size-72 rounded-full bg-primary-500/25 blur-3xl"
                 />
 
                 <div
-                    class="relative flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between"
+                    class="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
                 >
                     <div class="max-w-2xl">
                         <p class="eyebrow text-accent-400">
                             {{ brand.consoleName }}
                         </p>
                         <h2
-                            class="mt-3 text-2xl font-extrabold tracking-tight md:text-3xl"
+                            class="mt-1.5 text-xl font-bold tracking-tight md:text-2xl"
                         >
                             {{ greeting }}
                         </h2>
-                        <p
-                            class="mt-2 text-sm leading-6 text-ink-300 md:text-base"
-                        >
+                        <p class="mt-1 text-sm text-ink-300">
                             Controla el catálogo comercial, los tenants y el
                             acceso del staff desde una sola consola.
                         </p>
@@ -133,7 +121,7 @@ const quickLinks = computed(() =>
                 </div>
             </section>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatGrid class="sm:grid-cols-2 xl:grid-cols-4">
                 <StatCard
                     label="Tenants"
                     :value="stats.tenants"
@@ -158,53 +146,7 @@ const quickLinks = computed(() =>
                     icon="shield"
                     helper="Acceso del staff"
                 />
-            </div>
-
-            <section v-if="signatures" class="space-y-3">
-                <div class="flex items-center justify-between gap-4">
-                    <h3 class="eyebrow text-ink-500 dark:text-ink-400">
-                        Firmas electrónicas · este mes
-                    </h3>
-                    <Link
-                        :href="central.signatures.sales.index().url"
-                        class="inline-flex items-center gap-1 text-sm font-semibold text-primary-700 hover:text-primary-800 dark:text-primary-300"
-                    >
-                        Ver ventas <Icon name="arrow-right" class="size-4" />
-                    </Link>
-                </div>
-                <div
-                    class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
-                >
-                    <StatCard
-                        label="Firmas vendidas"
-                        :value="signatures.month.units"
-                        icon="key"
-                        :helper="`Venta al público ${money(signatures.month.retail)}`"
-                    />
-                    <StatCard
-                        label="Ingresos de central"
-                        :value="money(signatures.month.revenue)"
-                        icon="currency"
-                        helper="Lo que pagan los distribuidores"
-                    />
-                    <StatCard
-                        label="Utilidad de central"
-                        :value="money(signatures.month.central_profit)"
-                        icon="chart"
-                        :helper="
-                            signatures.month.central_margin === null
-                                ? 'Registra el costo Uanataca'
-                                : `Margen ${signatures.month.central_margin}%`
-                        "
-                    />
-                    <StatCard
-                        label="Distribuidores por atender"
-                        :value="signatures.alerts"
-                        icon="exclamation-triangle"
-                        helper="Crédito, saldo o bloqueo"
-                    />
-                </div>
-            </section>
+            </StatGrid>
 
             <section v-if="quickLinks.length" class="space-y-3">
                 <h3 class="eyebrow text-ink-500 dark:text-ink-400">

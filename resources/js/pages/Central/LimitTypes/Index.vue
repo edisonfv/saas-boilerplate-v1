@@ -45,9 +45,8 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
     <Head title="Límites" />
 
     <CentralLayout title="Límites">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Catálogo central"
                 title="Tipos de límite"
                 description="Contadores comerciales (usuarios, almacenamiento, etc.) que un plan puede acotar con un valor."
             >
@@ -64,15 +63,8 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
 
             <Card>
                 <div
-                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end"
                 >
-                    <div>
-                        <h3
-                            class="text-sm font-semibold text-ink-950 dark:text-white"
-                        >
-                            Inventario de límites
-                        </h3>
-                    </div>
                     <input
                         v-model="search"
                         type="search"

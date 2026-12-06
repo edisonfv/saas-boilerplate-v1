@@ -2,6 +2,7 @@
 import { Form, Head } from '@inertiajs/vue3';
 import { store } from '@/actions/Modules/Central/Http/Controllers/Auth/RegisteredUserController';
 import Card from '@/components/Card.vue';
+import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 
 defineProps<{
@@ -13,23 +14,11 @@ defineProps<{
     <Head title="Nuevo staff" />
 
     <CentralLayout title="Nuevo staff">
-        <div class="space-y-6">
-            <div>
-                <p class="eyebrow text-primary-600 dark:text-primary-400">
-                    Acceso central
-                </p>
-                <h2
-                    class="mt-2 text-2xl font-extrabold text-ink-950 dark:text-white"
-                >
-                    Crear cuenta de staff
-                </h2>
-                <p
-                    class="mt-2 max-w-2xl text-sm text-ink-600 dark:text-ink-400"
-                >
-                    Asigna un rol central para separar soporte, billing, ventas
-                    y administración total.
-                </p>
-            </div>
+        <div class="space-y-4">
+            <PageHeader
+                title="Crear cuenta de staff"
+                description="Asigna un rol central para separar soporte, billing, ventas y administración total."
+            />
 
             <Card title="Datos de la cuenta">
                 <Form

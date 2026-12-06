@@ -6,7 +6,7 @@ use App\Models\Tenant;
 
 /**
  * Shapes the tenant identity shown at the top of every tab of a tenant in
- * the central console (summary, electronic signatures…).
+ * the central console.
  */
 class TenantPresenter
 {

@@ -468,7 +468,7 @@ const rulesSummary = computed(
 
     <CentralLayout title="Agenda de soporte">
         <div class="space-y-8">
-            <PageHeader eyebrow="Soporte" title="Agenda de sesiones">
+            <PageHeader title="Agenda de sesiones">
                 <p
                     class="mt-1 max-w-3xl text-sm text-ink-600 dark:text-ink-400"
                 >

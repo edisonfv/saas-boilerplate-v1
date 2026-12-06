@@ -1,9 +1,13 @@
 <?php
 
+use App\Enums\BillingPeriod;
 use App\Models\CentralUser;
 use App\Models\Image;
+use App\Models\Plan;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\TenantPlanSubscriber;
+use Database\Seeders\CatalogSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -93,6 +97,8 @@ test('tenant users keep their photo in the tenant database, served as a tenant a
     $tenant = Tenant::create(['id' => 'tenant-'.uniqid()]);
     $domain = $tenant->id.'.tenant-photo.local';
     $tenant->createDomain($domain);
+    $this->seed(CatalogSeeder::class);
+    app(TenantPlanSubscriber::class)->subscribe($tenant, Plan::where('slug', 'starter')->sole(), BillingPeriod::Monthly());
     $user = $tenant->run(fn () => User::factory()->create(['name' => 'Ana']));
 
     $this->actingAs($user, 'web')

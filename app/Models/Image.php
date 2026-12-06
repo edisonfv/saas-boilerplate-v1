@@ -26,11 +26,12 @@ use Illuminate\Support\Facades\Storage;
  * @property string $imageable_id
  * @property string $disk
  * @property string $path
+ * @property int|null $size bytes; null for images stored before sizes were recorded
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Model $imageable
  */
-#[Fillable(['disk', 'path'])]
+#[Fillable(['disk', 'path', 'size'])]
 class Image extends Model
 {
     use UsesUuidPrimaryKey;

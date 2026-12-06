@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { store } from '@/actions/Modules/General/Http/Controllers/UserController';
 import Card from '@/components/Card.vue';
@@ -26,14 +26,7 @@ const { t } = useTranslations();
 
     <GeneralLayout title="Invitar usuario">
         <div class="max-w-3xl space-y-5">
-            <Link
-                :href="tenant.users.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
-            >
-                {{ t('Volver a usuarios') }}
-            </Link>
-
-            <PageHeader eyebrow="Control de acceso" title="Invitar usuario">
+            <PageHeader title="Invitar usuario">
                 <p class="mt-1 text-sm text-ink-600 dark:text-ink-400">
                     {{ t('Recibirá un correo para crear su contraseña.') }}
                     <template v-if="seats.limit !== null">

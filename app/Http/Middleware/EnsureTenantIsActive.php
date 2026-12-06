@@ -18,8 +18,8 @@ use Symfony\Component\HttpFoundation\Response;
  * page explaining why, and can still log out. Tenants without any
  * subscription keep the baseline General module (module routes are already
  * gated by "tenant.module"). With the "allow-lapsed" option only a
- * suspension blocks: used by the public signatures website, which keeps
- * taking orders while the tenant renews.
+ * suspension blocks: for public surfaces (e.g. a tenant's website) that
+ * must keep working while the tenant renews.
  */
 class EnsureTenantIsActive
 {
