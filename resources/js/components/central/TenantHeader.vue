@@ -20,12 +20,12 @@ export interface TenantHeaderData {
 }
 
 /**
- * Identity and tabs shared by every page of one tenant, so its account,
- * subscription and signature distribution live in a single place.
+ * Identity and tabs shared by every page of one tenant, so its account
+ * and subscription live in a single place.
  */
 const props = defineProps<{
     tenant: TenantHeaderData;
-    active: 'summary' | 'signatures';
+    active: 'summary';
 }>();
 
 const { can } = usePermissions();
@@ -38,13 +38,6 @@ const tabs = computed(() =>
             icon: 'building' as const,
             href: central.tenants.show(props.tenant.id).url,
             visible: can('central.tenants.view'),
-        },
-        {
-            key: 'signatures',
-            label: 'Firmas electrónicas',
-            icon: 'key' as const,
-            href: central.tenants.signatures(props.tenant.id).url,
-            visible: can('central.signature-accounts.view'),
         },
     ].filter((tab) => tab.visible),
 );

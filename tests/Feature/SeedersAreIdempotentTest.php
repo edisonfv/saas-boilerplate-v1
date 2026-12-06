@@ -13,7 +13,7 @@ function centralRowCounts(): array
     return collect([
         'modules', 'module_permissions', 'module_prices', 'features', 'limit_types',
         'plans', 'plan_prices', 'plan_module', 'plan_feature', 'plan_limit',
-        'signature_products', 'signature_packages', 'support_business_hours', 'support_attendance_types',
+        'support_business_hours', 'support_attendance_types',
         config('permission.table_names.roles'), config('permission.table_names.permissions'),
         config('permission.table_names.role_has_permissions'),
     ])->mapWithKeys(fn (string $table) => [$table => DB::table($table)->count()])->all();

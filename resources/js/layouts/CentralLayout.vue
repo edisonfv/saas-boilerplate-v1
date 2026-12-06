@@ -24,28 +24,10 @@ const sections: NavigationSection[] = [
         label: 'Plataforma',
         items: [
             {
-                // Also each tenant's signature distributor account (a tab).
                 name: 'Tenants',
                 href: central.tenants.index().url,
                 icon: 'building',
                 permission: 'central.tenants.view',
-            },
-        ],
-    },
-    {
-        label: 'Firmas electrónicas',
-        items: [
-            {
-                name: 'Ventas y utilidad',
-                href: central.signatures.sales.index().url,
-                icon: 'chart',
-                permission: 'central.signature-sales.view',
-            },
-            {
-                name: 'Productos y paquetes',
-                href: central.signatures.products.index().url,
-                icon: 'key',
-                permission: 'central.signature-products.view',
             },
         ],
     },
