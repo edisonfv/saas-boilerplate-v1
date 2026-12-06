@@ -4,7 +4,10 @@ namespace App\Services\Attachments;
 
 use App\Models\Attachment;
 use App\Models\Contracts\Attachable;
+use App\Models\Tenant;
 use App\Models\TenantAttachment;
+use App\Rules\WithinTenantStorage;
+use App\Services\TenantStorage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -15,7 +18,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  * config('tenancy.filesystem.disks'), so files uploaded from a tenant
  * workspace land in the same central location as the console's. Tenant
  * models (HasTenantAttachments) store on the tenant-suffixed private
- * "local" disk instead, so their files stay inside the tenant.
+ * "local" disk instead, so their files stay inside the tenant and count
+ * against the plan's storage limit (App\Services\TenantStorage).
  */
 class AttachmentStore
 {
@@ -29,6 +33,8 @@ class AttachmentStore
 
     public const MaxFiles = 5;
 
+    public function __construct(private TenantStorage $storage) {}
+
     /**
      * @param  array<int, UploadedFile>  $files
      * @param  string|null  $uploadedBy  id of the uploader (central user for central owners, tenant user for tenant owners)
@@ -37,6 +43,12 @@ class AttachmentStore
     {
         $disk = $owner->attachments()->getRelated() instanceof TenantAttachment ? TenantAttachment::Disk : self::Disk;
         $directory = ($disk === self::Disk ? '' : 'attachments/').$owner->getMorphClass().'/'.$owner->getKey();
+
+        $tenant = tenant();
+
+        if ($disk === TenantAttachment::Disk && $tenant instanceof Tenant) {
+            $this->storage->assertCanStore($tenant, (int) array_sum(array_map(fn (UploadedFile $file): int => (int) $file->getSize(), $files)));
+        }
 
         foreach ($files as $file) {
             $owner->attachments()->create([
@@ -66,5 +78,19 @@ class AttachmentStore
             'attachments' => ['nullable', 'array', 'max:'.self::MaxFiles],
             'attachments.*' => ['file', 'mimes:'.self::AllowedMimes, 'max:'.self::MaxKilobytes],
         ];
+    }
+
+    /**
+     * rules() for uploads owned by a tenant model (HasTenantAttachments):
+     * the batch must also fit in the plan's remaining storage.
+     *
+     * @return array<string, list<mixed>>
+     */
+    public static function tenantRules(): array
+    {
+        $rules = self::rules();
+        $rules['attachments'][] = new WithinTenantStorage;
+
+        return $rules;
     }
 }

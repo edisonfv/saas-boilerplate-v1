@@ -202,5 +202,6 @@
     "El usuario entra con los roles marcados en cuanto crea su contraseña desde el correo.": "The user signs in with the checked roles as soon as they set their password from the email.",
     "Los cambios de permisos aplican a todos los usuarios que tienen este rol.": "Permission changes apply to every user with this role.",
     "Los permisos cambian al guardar; el último owner no puede perder su rol.": "Permissions change when you save; the last owner can't lose their role.",
-    "Solo puedes asignar permisos de los módulos que tu empresa tiene contratados.": "You can only grant permissions for modules your company has subscribed to."
+    "Solo puedes asignar permisos de los módulos que tu empresa tiene contratados.": "You can only grant permissions for modules your company has subscribed to.",
+    "No hay espacio suficiente en el almacenamiento de tu plan para este archivo.": "There is not enough storage left in your plan for this file."
 }

@@ -27,6 +27,7 @@ class ImageStore
         $image = $owner->image()->create([
             'disk' => self::Disk,
             'path' => $file->store('images/'.$owner->getMorphClass().'/'.$owner->getKey(), self::Disk),
+            'size' => $file->getSize(),
         ]);
 
         $owner->setRelation('image', $image);
