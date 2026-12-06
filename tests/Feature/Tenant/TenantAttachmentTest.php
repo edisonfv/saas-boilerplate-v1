@@ -1,12 +1,16 @@
 <?php
 
+use App\Enums\BillingPeriod;
 use App\Models\Concerns\HasTenantAttachments;
 use App\Models\Contracts\Attachable;
+use App\Models\Plan;
 use App\Models\Tenant;
 use App\Models\TenantAttachment;
 use App\Models\User;
 use App\Policies\AttachmentPolicy;
 use App\Services\Attachments\AttachmentStore;
+use App\Services\TenantPlanSubscriber;
+use Database\Seeders\CatalogSeeder;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -26,6 +30,7 @@ class TenantAttachmentOwner extends User implements Attachable
 
 beforeEach(function () {
     Relation::morphMap(['tenant_attachment_owner' => TenantAttachmentOwner::class]);
+    $this->seed(CatalogSeeder::class);
 });
 
 afterEach(function () {
@@ -34,6 +39,7 @@ afterEach(function () {
 
 test('tenant models keep their files in the tenant database and tenant disk', function () {
     $tenant = Tenant::create(['id' => 'tenant-'.uniqid()]);
+    app(TenantPlanSubscriber::class)->subscribe($tenant, Plan::where('slug', 'starter')->sole(), BillingPeriod::Monthly());
 
     $tenant->run(function () use ($tenant) {
         $owner = TenantAttachmentOwner::query()->findOrFail(User::factory()->create()->id);
