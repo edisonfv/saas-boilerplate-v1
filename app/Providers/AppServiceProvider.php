@@ -3,8 +3,10 @@
 namespace App\Providers;
 
 use App\Models\CentralUser;
+use App\Models\Role;
 use App\Models\SupportTicket;
 use App\Models\SupportTicketMessage;
+use App\Models\Tenant;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Registered;
@@ -58,6 +60,8 @@ class AppServiceProvider extends ServiceProvider
         Relation::enforceMorphMap([
             'central_user' => CentralUser::class,
             'user' => User::class,
+            'tenant' => Tenant::class,
+            'role' => Role::class,
             'support_ticket' => SupportTicket::class,
             'support_ticket_message' => SupportTicketMessage::class,
         ]);

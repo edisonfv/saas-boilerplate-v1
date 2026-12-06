@@ -7,6 +7,7 @@ use Spatie\Enum\Laravel\Enum;
 /**
  * @method static self Pending()
  * @method static self Applied()
+ * @method static self Cancelled()
  */
 final class SubscriptionChangeStatus extends Enum
 {
@@ -21,6 +22,7 @@ final class SubscriptionChangeStatus extends Enum
         return [
             'Pending' => 'Pendiente',
             'Applied' => 'Aplicado',
+            'Cancelled' => 'Cancelado',
         ];
     }
 }

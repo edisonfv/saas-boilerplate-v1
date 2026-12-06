@@ -31,6 +31,12 @@ final class GeneralPermissions
                 'label' => 'Roles',
                 'actions' => [Action::View(), Action::Create(), Action::Update(), Action::Delete()],
             ],
+            // "Update" requests, withdraws and cancels add-ons; activation
+            // stays with central staff once the payment is confirmed.
+            'billing' => [
+                'label' => 'Suscripción y add-ons',
+                'actions' => [Action::View(), Action::Update()],
+            ],
         ];
     }
 }

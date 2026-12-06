@@ -2,7 +2,11 @@
 
 namespace Modules\Central\Http\Controllers;
 
+use App\Enums\AuditEvent;
 use App\Http\Controllers\Controller;
+use App\Models\Permission;
+use App\Models\Role;
+use App\Services\Audit\AuditTrail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -10,8 +14,6 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Modules\Central\Http\Requests\StoreRoleRequest;
 use Modules\Central\Http\Requests\UpdateRoleRequest;
-use App\Models\Permission;
-use App\Models\Role;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -55,12 +57,19 @@ class RoleController extends Controller
         ]);
     }
 
-    public function store(StoreRoleRequest $request): RedirectResponse
+    public function store(StoreRoleRequest $request, AuditTrail $audit): RedirectResponse
     {
-        DB::transaction(function () use ($request): void {
+        $role = DB::transaction(function () use ($request): Role {
             $role = Role::create(['name' => $request->string('name')->toString(), 'guard_name' => 'central']);
             $role->syncPermissions($request->input('permissions', []));
+
+            return $role;
         });
+
+        $audit->record(AuditEvent::RoleCreated(), $role, [
+            'name' => $role->name,
+            'permissions' => $role->permissions->pluck('name')->all(),
+        ]);
 
         return redirect()->route('central.roles.index')->with('status', 'role-created');
     }
@@ -80,20 +89,32 @@ class RoleController extends Controller
         ]);
     }
 
-    public function update(UpdateRoleRequest $request, Role $role): RedirectResponse
+    public function update(UpdateRoleRequest $request, Role $role, AuditTrail $audit): RedirectResponse
     {
         abort_if($role->guard_name !== 'central', 404);
         abort_if($role->name === 'super-admin', 403, 'El rol super-admin no puede modificarse.');
+
+        $previousName = $role->name;
+        $previousPermissions = $role->permissions->pluck('name');
 
         DB::transaction(function () use ($request, $role): void {
             $role->update(['name' => $request->string('name')->toString()]);
             $role->syncPermissions($request->input('permissions', []));
         });
 
+        $permissions = $role->refresh()->permissions->pluck('name');
+
+        $audit->record(AuditEvent::RoleUpdated(), $role, array_filter([
+            'name' => $role->name,
+            'previous_name' => $previousName !== $role->name ? $previousName : null,
+            'granted' => $permissions->diff($previousPermissions)->values()->all(),
+            'revoked' => $previousPermissions->diff($permissions)->values()->all(),
+        ], fn ($value): bool => $value !== null && $value !== []));
+
         return redirect()->route('central.roles.index')->with('status', 'role-updated');
     }
 
-    public function destroy(Role $role): RedirectResponse
+    public function destroy(Role $role, AuditTrail $audit): RedirectResponse
     {
         abort_if($role->guard_name !== 'central', 404);
         abort_if($role->name === 'super-admin', 403, 'El rol super-admin no puede eliminarse.');
@@ -101,6 +122,8 @@ class RoleController extends Controller
         if ($role->users()->exists()) {
             return back()->withErrors(['role' => 'No puedes eliminar un rol asignado a usuarios.']);
         }
+
+        $audit->record(AuditEvent::RoleDeleted(), $role, ['name' => $role->name]);
 
         $role->delete();
 

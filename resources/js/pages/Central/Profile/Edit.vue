@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head, usePage } from '@inertiajs/vue3';
+import { Form, Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { update as updatePassword } from '@/actions/Modules/Central/Http/Controllers/Auth/PasswordController';
 import {
@@ -10,13 +10,16 @@ import {
     destroy as destroyPhoto,
     update as updatePhoto,
 } from '@/actions/Modules/Central/Http/Controllers/ProfilePhotoController';
+import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import ProfilePhotoCard from '@/components/ProfilePhotoCard.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
+import central from '@/routes/central';
 
 defineProps<{
     status?: string | null;
+    twoFactorEnabled: boolean;
 }>();
 
 const page = usePage();
@@ -197,46 +200,82 @@ const authUser = computed(
                     </Card>
                 </div>
 
-                <Card title="Eliminar cuenta">
-                    <p class="mb-4 text-sm text-ink-500 dark:text-ink-400">
-                        Esta acción elimina tu acceso central. Se pedirá tu
-                        contraseña para confirmar.
-                    </p>
-
-                    <Form
-                        autocomplete="off"
-                        v-bind="destroyProfile.form()"
-                        #default="{ errors, processing }"
-                        class="space-y-4"
-                    >
-                        <div>
-                            <label for="delete_password" class="form-label">
-                                Contraseña
-                            </label>
-                            <input
-                                id="delete_password"
-                                type="password"
-                                name="password"
-                                required
-                                autocomplete="current-password"
-                                class="form-control w-full focus:border-red-500 focus:ring-red-500/15"
-                            />
-                            <p v-if="errors.password" class="form-error">
-                                {{ errors.password }}
-                            </p>
-                        </div>
-
-                        <button
-                            type="submit"
-                            :disabled="processing"
-                            class="w-full rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700 disabled:opacity-50"
+                <div class="space-y-6">
+                    <Card title="Verificación en dos pasos">
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-4 text-sm text-ink-600 dark:text-ink-300"
                         >
-                            {{
-                                processing ? 'Eliminando...' : 'Eliminar cuenta'
-                            }}
-                        </button>
-                    </Form>
-                </Card>
+                            <p class="flex items-center gap-2">
+                                Estado
+                                <Badge
+                                    :tone="twoFactorEnabled ? 'green' : 'amber'"
+                                >
+                                    {{
+                                        twoFactorEnabled ? 'Activa' : 'Inactiva'
+                                    }}
+                                </Badge>
+                            </p>
+                            <Link
+                                :href="central.security.edit().url"
+                                class="font-medium text-primary-700 hover:text-primary-800 dark:text-primary-300"
+                            >
+                                {{
+                                    twoFactorEnabled ? 'Administrar' : 'Activar'
+                                }}
+                            </Link>
+                        </div>
+                        <p
+                            v-if="!twoFactorEnabled"
+                            class="mt-3 text-sm text-ink-500 dark:text-ink-400"
+                        >
+                            Tu cuenta puede suplantar tenants y cambiar planes:
+                            protégela con un código de tu app de autenticación.
+                        </p>
+                    </Card>
+
+                    <Card title="Eliminar cuenta">
+                        <p class="mb-4 text-sm text-ink-500 dark:text-ink-400">
+                            Esta acción elimina tu acceso central. Se pedirá tu
+                            contraseña para confirmar.
+                        </p>
+
+                        <Form
+                            autocomplete="off"
+                            v-bind="destroyProfile.form()"
+                            #default="{ errors, processing }"
+                            class="space-y-4"
+                        >
+                            <div>
+                                <label for="delete_password" class="form-label">
+                                    Contraseña
+                                </label>
+                                <input
+                                    id="delete_password"
+                                    type="password"
+                                    name="password"
+                                    required
+                                    autocomplete="current-password"
+                                    class="form-control w-full focus:border-red-500 focus:ring-red-500/15"
+                                />
+                                <p v-if="errors.password" class="form-error">
+                                    {{ errors.password }}
+                                </p>
+                            </div>
+
+                            <button
+                                type="submit"
+                                :disabled="processing"
+                                class="w-full rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700 disabled:opacity-50"
+                            >
+                                {{
+                                    processing
+                                        ? 'Eliminando...'
+                                        : 'Eliminar cuenta'
+                                }}
+                            </button>
+                        </Form>
+                    </Card>
+                </div>
             </div>
         </div>
     </CentralLayout>

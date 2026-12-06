@@ -2,8 +2,10 @@
 
 namespace Modules\Central\Http\Controllers;
 
+use App\Enums\AuditEvent;
 use App\Http\Controllers\Controller;
 use App\Models\CentralUser;
+use App\Services\Audit\AuditTrail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,6 +23,7 @@ class ProfileController extends Controller
     {
         return Inertia::render('Central/Profile/Edit', [
             'status' => $request->session()->get('status'),
+            'twoFactorEnabled' => $request->user('central')->hasEnabledTwoFactorAuthentication(),
         ]);
     }
 
@@ -45,7 +48,7 @@ class ProfileController extends Controller
     /**
      * Delete the platform staff's account.
      */
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Request $request, AuditTrail $audit): RedirectResponse
     {
         $request->validate([
             'password' => ['required', 'current_password:central'],
@@ -59,6 +62,11 @@ class ProfileController extends Controller
                 'password' => 'No puedes eliminar la única cuenta super-admin de la plataforma.',
             ]);
         }
+
+        $audit->record(AuditEvent::StaffAccountDeleted(), $user, [
+            'name' => $user->name,
+            'email' => $user->email,
+        ], actor: $user);
 
         Auth::guard('central')->logout();
 

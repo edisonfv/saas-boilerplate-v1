@@ -15,6 +15,7 @@ use Modules\General\Http\Controllers\Auth\TwoFactorChallengeController;
 use Modules\General\Http\Controllers\Auth\VerifyEmailController;
 use Modules\General\Http\Controllers\DashboardController;
 use Modules\General\Http\Controllers\RoleController;
+use Modules\General\Http\Controllers\Settings\BillingController;
 use Modules\General\Http\Controllers\Settings\ProfileController;
 use Modules\General\Http\Controllers\Settings\ProfilePhotoController;
 use Modules\General\Http\Controllers\Settings\SecurityController;
@@ -138,6 +139,16 @@ Route::middleware('auth')->group(function () {
 
         Route::middleware('permission:tenant.roles.delete')->group(function () {
             Route::delete('/roles/{role}', [RoleController::class, 'destroy'])->name('tenant.roles.destroy');
+        });
+
+        Route::get('/settings/billing', [BillingController::class, 'show'])
+            ->middleware('permission:tenant.billing.view')
+            ->name('tenant.billing.show');
+
+        Route::middleware('permission:tenant.billing.update')->prefix('settings/billing')->group(function () {
+            Route::post('/addons', [BillingController::class, 'store'])->name('tenant.billing.addons.store');
+            Route::delete('/addon-requests/{purchase}', [BillingController::class, 'withdraw'])->name('tenant.billing.addons.withdraw');
+            Route::delete('/addons/{addon}', [BillingController::class, 'cancel'])->name('tenant.billing.addons.cancel');
         });
     });
 });

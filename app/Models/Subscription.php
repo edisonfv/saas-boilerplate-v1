@@ -80,6 +80,22 @@ class Subscription extends Model
     }
 
     /**
+     * @return HasMany<AddonPurchase, $this>
+     */
+    public function addonPurchases(): HasMany
+    {
+        return $this->hasMany(AddonPurchase::class);
+    }
+
+    /**
+     * @return HasMany<SubscriptionChange, $this>
+     */
+    public function changes(): HasMany
+    {
+        return $this->hasMany(SubscriptionChange::class);
+    }
+
+    /**
      * Features contracted with the plan, frozen at subscribe/plan-change time.
      *
      * @return BelongsToMany<Feature, $this>
