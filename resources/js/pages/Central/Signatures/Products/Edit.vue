@@ -3,7 +3,6 @@ import { Form, Head, Link } from '@inertiajs/vue3';
 import Badge from '@/components/Badge.vue';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
-import Icon from '@/components/Icon.vue';
 import ProductFields from '@/components/signatures/ProductFields.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { money } from '@/lib/signatures';
@@ -32,15 +31,6 @@ defineProps<{
 
     <CentralLayout :title="product.name">
         <div class="grid grid-cols-12 gap-6">
-            <div class="col-span-12">
-                <Link
-                    :href="central.signatures.products.index().url"
-                    class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-                >
-                    <Icon name="arrow-left" /> Volver al catálogo
-                </Link>
-            </div>
-
             <Form
                 autocomplete="off"
                 v-bind="central.signatures.products.update.form(product.id)"

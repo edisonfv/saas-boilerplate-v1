@@ -47,14 +47,6 @@ defineProps<{
 
     <CentralLayout :title="plan.name">
         <div class="space-y-4">
-            <Link
-                :href="central.plans.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-            >
-                <Icon name="arrow-left" />
-                Volver a planes
-            </Link>
-
             <PageHeader :title="plan.name">
                 <div class="mt-1 flex flex-wrap items-center gap-2">
                     <Badge :tone="plan.is_active ? 'green' : 'gray'">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import { store } from '@/actions/Modules/Central/Http/Controllers/TenantController';
 import Card from '@/components/Card.vue';
@@ -48,14 +48,6 @@ watch(selectedPlanId, () => {
 
     <CentralLayout title="Nuevo tenant">
         <div class="space-y-4">
-            <Link
-                :href="central.tenants.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-            >
-                <Icon name="arrow-left" />
-                Volver a tenants
-            </Link>
-
             <PageHeader
                 title="Crear tenant"
                 description="Aprovisiona la empresa, su dominio, el owner inicial y una suscripción con precio activo."

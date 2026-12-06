@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head } from '@inertiajs/vue3';
 import { update } from '@/actions/Modules/Central/Http/Controllers/RoleController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
-import Icon from '@/components/Icon.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import central from '@/routes/central';
@@ -28,14 +27,6 @@ const props = defineProps<{
 
     <CentralLayout :title="`Editar ${props.role.name}`">
         <div class="space-y-4">
-            <Link
-                :href="central.roles.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-            >
-                <Icon name="arrow-left" />
-                Volver a roles
-            </Link>
-
             <PageHeader title="Editar rol" />
 
             <Form

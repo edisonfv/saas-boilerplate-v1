@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head } from '@inertiajs/vue3';
 import { update } from '@/actions/Modules/General/Http/Controllers/UserController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
 import PageHeader from '@/components/PageHeader.vue';
-import { useTranslations } from '@/composables/useTranslations';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import tenant from '@/routes/tenant';
 
@@ -17,8 +16,6 @@ const props = defineProps<{
     roles: { id: string; name: string }[];
     assigned_role_ids: string[];
 }>();
-
-const { t } = useTranslations();
 </script>
 
 <template>
@@ -26,13 +23,6 @@ const { t } = useTranslations();
 
     <GeneralLayout :title="`Editar ${props.user.name}`">
         <div class="space-y-4">
-            <Link
-                :href="tenant.users.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
-            >
-                {{ t('Volver a usuarios') }}
-            </Link>
-
             <PageHeader :title="props.user.name">
                 <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
                     {{ props.user.email }}

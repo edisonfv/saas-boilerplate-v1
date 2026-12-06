@@ -183,6 +183,14 @@ const breadcrumbs = computed<Breadcrumb[]>(() => {
     return crumbs;
 });
 
+/** Nearest linked ancestor, shown as a back arrow where the trail is hidden. */
+const parentCrumb = computed<Breadcrumb | undefined>(() =>
+    breadcrumbs.value
+        .slice(0, -1)
+        .reverse()
+        .find((crumb) => crumb.href),
+);
+
 const collapseLabel = computed(() =>
     t(isSidebarCollapsed.value ? 'Expandir menú' : 'Contraer menú'),
 );
@@ -653,6 +661,16 @@ onBeforeUnmount(() => {
                     </Link>
 
                     <div class="flex min-w-0 items-center gap-1.5">
+                        <Link
+                            v-if="parentCrumb?.href"
+                            :href="parentCrumb.href"
+                            class="-ml-1 flex size-8 shrink-0 items-center justify-center rounded-lg text-ink-500 transition hover:bg-ink-100 hover:text-ink-950 sm:hidden dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-white"
+                            :aria-label="
+                                t('Volver a :page', { page: parentCrumb.label })
+                            "
+                        >
+                            <Icon name="arrow-left" class="size-4" />
+                        </Link>
                         <nav
                             v-if="breadcrumbs.length > 1"
                             :aria-label="t('Ruta de navegación')"

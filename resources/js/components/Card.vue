@@ -16,7 +16,7 @@ const { t } = useTranslations();
     <div class="surface">
         <div
             v-if="title"
-            class="border-b border-ink-200 px-5 py-4 dark:border-ink-800"
+            class="border-b border-ink-200 px-5 py-3 dark:border-ink-800"
         >
             <h2 class="text-sm font-bold text-ink-950 dark:text-white">
                 {{ t(title) }}

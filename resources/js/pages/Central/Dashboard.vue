@@ -83,31 +83,29 @@ const quickLinks = computed(() =>
     <CentralLayout title="Dashboard">
         <div class="space-y-4">
             <section
-                class="relative overflow-hidden rounded-2xl bg-brand-night px-6 py-8 text-white shadow-xl shadow-ink-950/10 md:px-10 md:py-10"
+                class="relative overflow-hidden rounded-xl bg-brand-night px-6 py-5 text-white shadow-lg shadow-ink-950/10 md:px-8 md:py-6"
             >
                 <AppLogoMark
                     tone="light"
-                    class="pointer-events-none absolute -top-10 -right-10 size-72 opacity-[0.07]"
+                    class="pointer-events-none absolute -top-12 -right-8 size-56 opacity-[0.07]"
                 />
                 <div
                     class="pointer-events-none absolute -bottom-24 left-1/3 size-72 rounded-full bg-primary-500/25 blur-3xl"
                 />
 
                 <div
-                    class="relative flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between"
+                    class="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
                 >
                     <div class="max-w-2xl">
                         <p class="eyebrow text-accent-400">
                             {{ brand.consoleName }}
                         </p>
                         <h2
-                            class="mt-3 text-2xl font-extrabold tracking-tight md:text-3xl"
+                            class="mt-1.5 text-xl font-bold tracking-tight md:text-2xl"
                         >
                             {{ greeting }}
                         </h2>
-                        <p
-                            class="mt-2 text-sm leading-6 text-ink-300 md:text-base"
-                        >
+                        <p class="mt-1 text-sm text-ink-300">
                             Controla el catálogo comercial, los tenants y el
                             acceso del staff desde una sola consola.
                         </p>

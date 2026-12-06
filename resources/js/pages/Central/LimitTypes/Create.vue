@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head } from '@inertiajs/vue3';
 import { store } from '@/actions/Modules/Central/Http/Controllers/LimitTypeController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
-import Icon from '@/components/Icon.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import central from '@/routes/central';
@@ -14,14 +13,6 @@ import central from '@/routes/central';
 
     <CentralLayout title="Nuevo límite">
         <div class="space-y-4">
-            <Link
-                :href="central.limitTypes.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-            >
-                <Icon name="arrow-left" />
-                Volver a límites
-            </Link>
-
             <PageHeader title="Crear tipo de límite" />
 
             <Form

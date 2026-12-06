@@ -105,13 +105,6 @@ const confirmSubmit = () =>
 
     <GeneralLayout :title="request.code">
         <div class="col-span-12 space-y-5 xl:col-span-8">
-            <Link
-                :href="tenant.signatures.requests.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-            >
-                <Icon name="arrow-left" /> Volver a solicitudes
-            </Link>
-
             <Card>
                 <div
                     class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"
