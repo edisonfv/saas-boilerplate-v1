@@ -15,7 +15,7 @@ class TenantProvisioner
     public function __construct(private TenantPlanSubscriber $subscriber) {}
 
     /**
-     * @param  array{id: string, company_name: string, legal_name: string|null, tax_identifier: string|null, country_code: string, timezone: string, owner_name: string, owner_email: string, owner_password: string}  $attributes
+     * @param  array{id: string, company_name: string, legal_name?: string|null, tax_identifier?: string|null, country_code: string, timezone: string, owner_name: string, owner_email: string, owner_password: string}  $attributes
      */
     public function provision(array $attributes, Plan $plan, BillingPeriod $billingPeriod): Tenant
     {
@@ -25,8 +25,8 @@ class TenantProvisioner
             $tenant = Tenant::create([
                 'id' => $attributes['id'],
                 'company_name' => $attributes['company_name'],
-                'legal_name' => $attributes['legal_name'],
-                'tax_identifier' => $attributes['tax_identifier'],
+                'legal_name' => $attributes['legal_name'] ?? null,
+                'tax_identifier' => $attributes['tax_identifier'] ?? null,
                 'country_code' => $attributes['country_code'],
                 'timezone' => $attributes['timezone'],
                 'primary_contact_name' => $attributes['owner_name'],
