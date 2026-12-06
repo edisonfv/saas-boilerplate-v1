@@ -27,7 +27,7 @@ const props = defineProps<{
     <Head :title="`Editar ${props.role.name}`" />
 
     <CentralLayout :title="`Editar ${props.role.name}`">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.roles.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -36,7 +36,7 @@ const props = defineProps<{
                 Volver a roles
             </Link>
 
-            <PageHeader eyebrow="Control de acceso" title="Editar rol" />
+            <PageHeader title="Editar rol" />
 
             <Form
                 autocomplete="off"

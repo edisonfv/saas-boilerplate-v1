@@ -9,6 +9,7 @@ import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import QuotaCard from '@/components/signatures/QuotaCard.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { useDateTime } from '@/composables/useDateTime';
 import GeneralLayout from '@/layouts/GeneralLayout.vue';
 import {
@@ -59,7 +60,7 @@ function applyFilters() {
 
     <GeneralLayout title="Firmas electrónicas">
         <div class="col-span-12 space-y-5 xl:col-span-8">
-            <PageHeader eyebrow="Punto de venta" title="Solicitudes de firma">
+            <PageHeader title="Solicitudes de firma">
                 <template #actions>
                     <Link
                         v-if="can.payments"
@@ -85,7 +86,7 @@ function applyFilters() {
                 </template>
             </PageHeader>
 
-            <div class="grid gap-3 sm:grid-cols-3">
+            <StatGrid class="sm:grid-cols-3">
                 <StatCard
                     label="Comprobantes por revisar"
                     :value="counts.payment_review"
@@ -103,7 +104,7 @@ function applyFilters() {
                     :value="counts.issued"
                     icon="check-circle"
                 />
-            </div>
+            </StatGrid>
 
             <Card>
                 <form

@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { subscriptionStatusTone } from '@/lib/status';
@@ -95,9 +96,8 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
     <Head title="Tenants" />
 
     <CentralLayout title="Tenants">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Estado comercial"
                 title="Tenants provisionados"
                 description="Revisa dominio, plan, estado de suscripción y, para los distribuidores de firmas, su afiliación, saldo y ventas del mes."
             >
@@ -112,11 +112,8 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
                 </template>
             </PageHeader>
 
-            <div
-                :class="[
-                    'grid grid-cols-1 gap-3 sm:grid-cols-3',
-                    can.signatures && 'xl:grid-cols-5',
-                ]"
+            <StatGrid
+                :class="['sm:grid-cols-3', can.signatures && 'xl:grid-cols-5']"
             >
                 <StatCard
                     label="Total tenants"
@@ -129,12 +126,16 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
                     :value="stats.withSubscription"
                     icon="check-circle"
                     helper="Plan asignado"
+                    tone="success"
                 />
                 <StatCard
                     label="Sin suscripción"
                     :value="stats.withoutSubscription"
                     icon="x-circle"
                     helper="Requieren atención"
+                    :tone="
+                        stats.withoutSubscription > 0 ? 'warning' : 'neutral'
+                    "
                 />
                 <template v-if="can.signatures">
                     <StatCard
@@ -150,22 +151,12 @@ function creditPercent(row: NonNullable<TenantRow['signatures']>): number {
                         helper="Todos los distribuidores"
                     />
                 </template>
-            </div>
+            </StatGrid>
 
             <Card>
                 <div
-                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end"
                 >
-                    <div>
-                        <h3
-                            class="text-sm font-semibold text-ink-950 dark:text-white"
-                        >
-                            Directorio de tenants
-                        </h3>
-                        <p class="text-sm text-ink-500 dark:text-ink-400">
-                            Acceso rápido a suscripción y entitlements.
-                        </p>
-                    </div>
                     <div
                         class="flex flex-col gap-2 sm:flex-row sm:items-center"
                     >

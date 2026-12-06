@@ -9,6 +9,7 @@ import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import QuotaCard from '@/components/signatures/QuotaCard.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { useDateTime } from '@/composables/useDateTime';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { ledgerEntryTone, money, signatureStatusTone } from '@/lib/signatures';
@@ -101,9 +102,9 @@ const confirmRefund = () =>
                 <TenantHeader :tenant="header" active="signatures" />
             </div>
 
-            <div
+            <StatGrid
                 v-if="performance"
-                class="col-span-12 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
+                class="col-span-12 sm:grid-cols-2 xl:grid-cols-4"
             >
                 <StatCard
                     label="Firmas vendidas (mes)"
@@ -133,7 +134,7 @@ const confirmRefund = () =>
                     icon="users"
                     :helper="`Gana el distribuidor ${money(performance.month.distributor_profit)}`"
                 />
-            </div>
+            </StatGrid>
 
             <div class="col-span-12 space-y-6 xl:col-span-8">
                 <Card v-if="pricing.length" title="Precios del distribuidor">

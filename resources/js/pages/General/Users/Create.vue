@@ -33,7 +33,7 @@ const { t } = useTranslations();
                 {{ t('Volver a usuarios') }}
             </Link>
 
-            <PageHeader eyebrow="Control de acceso" title="Invitar usuario">
+            <PageHeader title="Invitar usuario">
                 <p class="mt-1 text-sm text-ink-600 dark:text-ink-400">
                     {{ t('Recibirá un correo para crear su contraseña.') }}
                     <template v-if="seats.limit !== null">

@@ -18,7 +18,7 @@ defineProps<{
     <Head title="Nuevo módulo" />
 
     <CentralLayout title="Nuevo módulo">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <Link
                 :href="central.modules.index().url"
                 class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
@@ -27,7 +27,7 @@ defineProps<{
                 Volver a módulos
             </Link>
 
-            <PageHeader eyebrow="Capacidades vendibles" title="Crear módulo" />
+            <PageHeader title="Crear módulo" />
 
             <Form
                 autocomplete="off"

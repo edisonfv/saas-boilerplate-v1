@@ -6,6 +6,7 @@ import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { money } from '@/lib/signatures';
 import { ui } from '@/lib/ui';
@@ -135,9 +136,8 @@ const percent = (value: number | null) =>
     <Head title="Ventas de firmas" />
 
     <CentralLayout title="Ventas de firmas">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Firmas electrónicas · Uanataca"
                 title="Ventas y utilidad"
                 description="Lo que venden tus distribuidores, a qué precio, cuánto ganas sobre el costo de Uanataca y qué cuentas necesitan atención. Las firmas rechazadas o reversadas no cuentan."
             >
@@ -354,7 +354,7 @@ const percent = (value: number | null) =>
                 </p>
             </Card>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatGrid class="sm:grid-cols-2 xl:grid-cols-4">
                 <StatCard
                     label="Firmas vendidas"
                     :value="summary.units"
@@ -384,7 +384,7 @@ const percent = (value: number | null) =>
                     icon="layers"
                     helper="Ya cobradas, pendientes de emitir"
                 />
-            </div>
+            </StatGrid>
 
             <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
                 <Card title="Firmas vendidas por mes" class="xl:col-span-2">

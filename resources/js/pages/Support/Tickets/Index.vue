@@ -48,7 +48,6 @@ const usedPercent = props.usage.included_minutes
     <GeneralLayout title="Soporte">
         <div class="col-span-12 space-y-5 xl:col-span-8">
             <PageHeader
-                eyebrow="Centro de ayuda"
                 :title="
                     seesAll ? 'Solicitudes de la empresa' : 'Mis solicitudes'
                 "

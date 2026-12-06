@@ -7,6 +7,7 @@ import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import UserAvatar from '@/components/UserAvatar.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
@@ -50,9 +51,8 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
     <Head title="Staff" />
 
     <CentralLayout title="Staff">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Control de acceso"
                 title="Equipo central"
                 description="Consulta el staff registrado y sus roles asignados."
             >
@@ -67,7 +67,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                 </template>
             </PageHeader>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <StatGrid class="sm:grid-cols-2">
                 <StatCard
                     label="Total staff"
                     :value="stats.total"
@@ -80,19 +80,12 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     icon="shield"
                     helper="Con acceso total"
                 />
-            </div>
+            </StatGrid>
 
             <Card>
                 <div
-                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end"
                 >
-                    <div>
-                        <h3
-                            class="text-sm font-semibold text-ink-950 dark:text-white"
-                        >
-                            Directorio de staff
-                        </h3>
-                    </div>
                     <input
                         v-model="search"
                         type="search"

@@ -29,9 +29,8 @@ defineProps<{
     <Head title="Catálogo de firmas" />
 
     <CentralLayout title="Catálogo de firmas">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Firmas electrónicas · Uanataca"
                 title="Productos y paquetes"
                 description="El precio de crédito se cobra por firma emitida a los tenants en crédito; los paquetes se venden a los tenants prepago."
             >
