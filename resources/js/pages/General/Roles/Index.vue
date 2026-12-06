@@ -51,8 +51,8 @@ const { t } = useTranslations();
     <Head :title="t('Roles')" />
 
     <GeneralLayout title="Roles">
-        <div class="space-y-5">
-            <PageHeader eyebrow="Control de acceso" title="Roles">
+        <div class="space-y-4">
+            <PageHeader title="Roles">
                 <p class="mt-1 text-sm text-ink-600 dark:text-ink-400">
                     Crea roles combinando los permisos disponibles ({{
                         stats.totalPermissions

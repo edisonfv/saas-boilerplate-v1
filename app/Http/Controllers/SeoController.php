@@ -2,54 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Tenant;
-use App\Services\TenantEntitlements;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 /**
  * robots.txt and sitemap.xml of every domain (replaces the static
- * public/robots.txt, which couldn't differ per tenant). Tenant websites
- * list their public pages and keep the workspace and customers' signed
- * links out of crawlers; the central domain keeps the console out.
+ * public/robots.txt, which couldn't differ per tenant). The central domain
+ * lists its public pages and keeps the console out of crawlers; tenant
+ * domains are private workspaces with nothing to index.
  */
 class SeoController extends Controller
 {
-    public function __construct(private TenantEntitlements $entitlements) {}
-
     public function robots(Request $request): Response
     {
-        $lines = ['User-agent: *'];
-
-        if ($this->hasPublicWebsite($request)) {
-            $lines = [
-                ...$lines,
-                'Allow: /$',
-                'Allow: /solicitud$',
-                'Disallow: /solicitud/',
-                'Disallow: /firmas-electronicas',
-                'Disallow: /login',
-                'Disallow: /tenancy/',
-                '',
-                'Sitemap: '.url('/sitemap.xml'),
-            ];
-        } elseif ($this->isCentral($request)) {
-            $lines = [...$lines, 'Disallow: /central', 'Disallow: /soporte/seguimiento'];
-        } else {
-            // A tenant without a public website: nothing to index.
-            $lines[] = 'Disallow: /';
-        }
+        $lines = $this->isCentral($request)
+            ? ['User-agent: *', 'Disallow: /central', 'Disallow: /soporte/seguimiento', '', 'Sitemap: '.url('/sitemap.xml')]
+            : ['User-agent: *', 'Disallow: /'];
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 
     public function sitemap(Request $request): Response
     {
-        $paths = match (true) {
-            $this->hasPublicWebsite($request) => ['/' => '1.0', '/solicitud' => '0.8'],
-            $this->isCentral($request) => ['/' => '1.0'],
-            default => [],
-        };
+        $paths = $this->isCentral($request) ? ['/' => '1.0'] : [];
 
         $urls = collect($paths)->map(fn (string $priority, string $path) => sprintf(
             '<url><loc>%s</loc><changefreq>weekly</changefreq><priority>%s</priority></url>',
@@ -67,14 +42,5 @@ class SeoController extends Controller
     private function isCentral(Request $request): bool
     {
         return in_array($request->getHost(), config('tenancy.central_domains', []), true);
-    }
-
-    private function hasPublicWebsite(Request $request): bool
-    {
-        $tenant = tenant();
-
-        return ! $this->isCentral($request)
-            && $tenant instanceof Tenant
-            && $this->entitlements->activeModules($tenant)->contains(config('signatures.module_slug', 'signatures'));
     }
 }

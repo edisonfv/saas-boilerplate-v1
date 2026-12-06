@@ -6,6 +6,7 @@ import Card from '@/components/Card.vue';
 import Icon from '@/components/Icon.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { ui } from '@/lib/ui';
 import central from '@/routes/central';
@@ -45,16 +46,8 @@ defineProps<{
     <Head :title="plan.name" />
 
     <CentralLayout :title="plan.name">
-        <div class="space-y-5">
-            <Link
-                :href="central.plans.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-            >
-                <Icon name="arrow-left" />
-                Volver a planes
-            </Link>
-
-            <PageHeader eyebrow="Catálogo central" :title="plan.name">
+        <div class="space-y-4">
+            <PageHeader :title="plan.name">
                 <div class="mt-1 flex flex-wrap items-center gap-2">
                     <Badge :tone="plan.is_active ? 'green' : 'gray'">
                         {{ plan.is_active ? 'Activo' : 'Inactivo' }}
@@ -95,7 +88,7 @@ defineProps<{
                 </template>
             </PageHeader>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <StatGrid class="sm:grid-cols-3">
                 <StatCard
                     label="Precios"
                     :value="plan.prices.length"
@@ -114,7 +107,7 @@ defineProps<{
                     icon="layers"
                     helper="Capacidades habilitadas"
                 />
-            </div>
+            </StatGrid>
 
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <Card title="Precios">

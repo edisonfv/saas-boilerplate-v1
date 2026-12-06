@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import type { PaginationLink } from '@/components/Pagination.vue';
 import StatCard from '@/components/StatCard.vue';
+import StatGrid from '@/components/StatGrid.vue';
 import { useListingFilters } from '@/composables/useListingFilters';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { ui } from '@/lib/ui';
@@ -53,9 +54,8 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
     <Head title="Módulos" />
 
     <CentralLayout title="Módulos">
-        <div class="space-y-5">
+        <div class="space-y-4">
             <PageHeader
-                eyebrow="Capacidades vendibles"
                 title="Catálogo de módulos"
                 description="Los módulos declaran features, permisos blueprint y si pueden contratarse como addons independientes."
             >
@@ -70,7 +70,7 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                 </template>
             </PageHeader>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <StatGrid class="sm:grid-cols-3">
                 <StatCard
                     label="Total módulos"
                     :value="stats.total"
@@ -89,22 +89,12 @@ const { search, toggleSort, sortIndicator } = useListingFilters(
                     icon="key"
                     helper="Sembrables en tenants"
                 />
-            </div>
+            </StatGrid>
 
             <Card>
                 <div
-                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                    class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end"
                 >
-                    <div>
-                        <h3
-                            class="text-sm font-semibold text-ink-950 dark:text-white"
-                        >
-                            Inventario de módulos
-                        </h3>
-                        <p class="text-sm text-ink-500 dark:text-ink-400">
-                            Útil para revisar empaquetado, addons y permisos.
-                        </p>
-                    </div>
                     <input
                         v-model="search"
                         type="search"

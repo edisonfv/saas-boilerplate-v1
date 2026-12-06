@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head } from '@inertiajs/vue3';
 import { store } from '@/actions/Modules/General/Http/Controllers/RoleController';
 import Card from '@/components/Card.vue';
 import FormActions from '@/components/FormActions.vue';
@@ -24,15 +24,8 @@ const { t } = useTranslations();
     <Head :title="t('Nuevo rol')" />
 
     <GeneralLayout title="Nuevo rol">
-        <div class="space-y-5">
-            <Link
-                :href="tenant.roles.index().url"
-                class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
-            >
-                {{ t('Volver a roles') }}
-            </Link>
-
-            <PageHeader eyebrow="Control de acceso" title="Crear rol" />
+        <div class="space-y-4">
+            <PageHeader title="Crear rol" />
 
             <Form
                 autocomplete="off"

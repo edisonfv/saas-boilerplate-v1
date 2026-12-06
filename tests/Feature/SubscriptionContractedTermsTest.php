@@ -83,13 +83,13 @@ test('a plan change keeps addons and absorbs the ones the new plan includes with
     $starter = Plan::where('slug', 'starter')->sole();
     $pro = Plan::where('slug', 'pro')->sole();
     $inventory = Module::where('slug', 'inventory')->sole();
-    $signatures = Module::factory()->sellableAsAddon()->create(['slug' => 'signatures', 'name' => 'Firmas']);
+    $reports = Module::factory()->sellableAsAddon()->create(['slug' => 'reports', 'name' => 'Reportes']);
     $tenant = Tenant::create(['id' => 'tenant-'.uniqid()]);
 
     $subscriber = app(TenantPlanSubscriber::class);
     $subscription = $subscriber->subscribe($tenant, $starter, BillingPeriod::Monthly());
 
-    foreach ([$inventory, $signatures] as $addon) {
+    foreach ([$inventory, $reports] as $addon) {
         $subscription->modules()->create([
             'module_id' => $addon->id,
             'source' => ModuleSource::Addon(),
@@ -106,11 +106,11 @@ test('a plan change keeps addons and absorbs the ones the new plan includes with
     $activeRows = $subscription->modules()->whereNull('ends_at')->with('module')->get();
 
     expect($activeRows->filter(fn ($row) => $row->source->equals(ModuleSource::Addon()))->pluck('module.slug')->all())
-        ->toBe(['signatures'])
+        ->toBe(['reports'])
         ->and($activeRows->filter(fn ($row) => $row->source->equals(ModuleSource::Plan()))->pluck('module.slug')->sort()->values()->all())
         ->toBe(['crm', 'inventory', 'projects'])
         ->and(app(TenantEntitlements::class)->activeModules($tenant)->sort()->values()->all())
-        ->toBe(['crm', 'inventory', 'projects', 'signatures']);
+        ->toBe(['crm', 'inventory', 'projects', 'reports']);
 
     Event::assertNotDispatched(
         SubscriptionModuleChanged::class,

@@ -63,8 +63,8 @@ const { t } = useTranslations();
     <Head :title="t('Usuarios')" />
 
     <GeneralLayout title="Usuarios">
-        <div class="space-y-5">
-            <PageHeader eyebrow="Control de acceso" title="Usuarios">
+        <div class="space-y-4">
+            <PageHeader title="Usuarios">
                 <p class="mt-1 text-sm text-ink-600 dark:text-ink-400">
                     {{
                         t(':total usuarios, :owners con rol owner.', {

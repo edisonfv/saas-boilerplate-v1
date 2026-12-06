@@ -183,6 +183,14 @@ const breadcrumbs = computed<Breadcrumb[]>(() => {
     return crumbs;
 });
 
+/** Nearest linked ancestor, shown as a back arrow where the trail is hidden. */
+const parentCrumb = computed<Breadcrumb | undefined>(() =>
+    breadcrumbs.value
+        .slice(0, -1)
+        .reverse()
+        .find((crumb) => crumb.href),
+);
+
 const collapseLabel = computed(() =>
     t(isSidebarCollapsed.value ? 'Expandir menú' : 'Contraer menú'),
 );
@@ -631,7 +639,7 @@ onBeforeUnmount(() => {
                 aria-hidden="true"
             />
             <header
-                class="sticky top-1 z-20 flex h-16 items-center justify-between gap-3 border-b border-ink-200/80 bg-white/90 px-4 backdrop-blur-md md:px-6 xl:px-8 dark:border-ink-800 dark:bg-ink-950/85"
+                class="sticky top-1 z-20 flex h-14 items-center justify-between gap-3 border-b border-ink-200/80 bg-white/90 px-4 backdrop-blur-md md:px-6 xl:px-8 dark:border-ink-800 dark:bg-ink-950/85"
             >
                 <div class="flex min-w-0 items-center gap-3">
                     <button
@@ -652,11 +660,21 @@ onBeforeUnmount(() => {
                         <AppLogoMark class="size-8" />
                     </Link>
 
-                    <div class="min-w-0">
+                    <div class="flex min-w-0 items-center gap-1.5">
+                        <Link
+                            v-if="parentCrumb?.href"
+                            :href="parentCrumb.href"
+                            class="-ml-1 flex size-8 shrink-0 items-center justify-center rounded-lg text-ink-500 transition hover:bg-ink-100 hover:text-ink-950 sm:hidden dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-white"
+                            :aria-label="
+                                t('Volver a :page', { page: parentCrumb.label })
+                            "
+                        >
+                            <Icon name="arrow-left" class="size-4" />
+                        </Link>
                         <nav
                             v-if="breadcrumbs.length > 1"
                             :aria-label="t('Ruta de navegación')"
-                            class="hidden items-center gap-1 text-xs font-medium text-ink-500 sm:flex dark:text-ink-400"
+                            class="hidden min-w-0 items-center gap-1.5 text-sm font-medium text-ink-500 sm:flex dark:text-ink-400"
                         >
                             <template
                                 v-for="(crumb, index) in breadcrumbs.slice(
@@ -677,12 +695,13 @@ onBeforeUnmount(() => {
                                 }}</span>
                                 <Icon
                                     name="chevron-right"
-                                    class="size-3 shrink-0 text-ink-300 dark:text-ink-600"
+                                    class="size-3.5 shrink-0 text-ink-300 dark:text-ink-600"
                                 />
                             </template>
                         </nav>
                         <h1
-                            class="truncate text-base font-bold text-ink-950 md:text-lg dark:text-white"
+                            class="truncate text-sm font-semibold text-ink-950 dark:text-white"
+                            aria-current="page"
                         >
                             {{ t(title) }}
                         </h1>
@@ -711,7 +730,7 @@ onBeforeUnmount(() => {
             <main
                 id="main-content"
                 tabindex="-1"
-                class="min-w-0 flex-1 px-4 py-6 focus:outline-none md:px-6 md:py-8 xl:px-8"
+                class="min-w-0 flex-1 px-4 py-5 focus:outline-none md:px-6 md:py-6 xl:px-8"
             >
                 <div class="app-grid">
                     <slot />

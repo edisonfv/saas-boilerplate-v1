@@ -20,12 +20,12 @@ export interface TenantHeaderData {
 }
 
 /**
- * Identity and tabs shared by every page of one tenant, so its account,
- * subscription and signature distribution live in a single place.
+ * Identity and tabs shared by every page of one tenant, so its account
+ * and subscription live in a single place.
  */
 const props = defineProps<{
     tenant: TenantHeaderData;
-    active: 'summary' | 'signatures';
+    active: 'summary';
 }>();
 
 const { can } = usePermissions();
@@ -39,36 +39,20 @@ const tabs = computed(() =>
             href: central.tenants.show(props.tenant.id).url,
             visible: can('central.tenants.view'),
         },
-        {
-            key: 'signatures',
-            label: 'Firmas electrónicas',
-            icon: 'key' as const,
-            href: central.tenants.signatures(props.tenant.id).url,
-            visible: can('central.signature-accounts.view'),
-        },
     ].filter((tab) => tab.visible),
 );
 </script>
 
 <template>
     <div class="space-y-4">
-        <Link
-            v-if="can('central.tenants.view')"
-            :href="central.tenants.index().url"
-            class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 hover:text-ink-950 dark:text-ink-400 dark:hover:text-white"
-        >
-            <Icon name="arrow-left" />
-            Volver a tenants
-        </Link>
-
         <section class="surface">
             <div
-                class="flex flex-col gap-4 p-5 md:flex-row md:items-start md:justify-between"
+                class="flex flex-col gap-3 px-5 py-4 md:flex-row md:items-center md:justify-between"
             >
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <h2
-                            class="text-xl font-semibold text-ink-950 dark:text-white"
+                            class="text-lg font-bold tracking-tight text-ink-950 dark:text-white"
                         >
                             {{ tenant.company_name ?? tenant.id }}
                         </h2>
@@ -89,7 +73,7 @@ const tabs = computed(() =>
                         </Badge>
                         <Badge v-else>Sin suscripción</Badge>
                     </div>
-                    <p class="mt-2 text-sm text-ink-500">
+                    <p class="mt-0.5 text-sm text-ink-500 dark:text-ink-400">
                         {{ tenant.id }} ·
                         {{ tenant.domain ?? 'Sin dominio registrado' }}
                     </p>
@@ -111,7 +95,7 @@ const tabs = computed(() =>
                     :href="tab.href"
                     :aria-current="tab.key === active ? 'page' : undefined"
                     :class="[
-                        'inline-flex items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold whitespace-nowrap transition',
+                        'inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-semibold whitespace-nowrap transition',
                         tab.key === active
                             ? 'border-primary-600 text-primary-700 dark:border-primary-400 dark:text-primary-300'
                             : 'border-transparent text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white',
