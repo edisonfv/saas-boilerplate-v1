@@ -88,6 +88,39 @@ test('creating a tenant provisions its database, domain and subscription', funct
     $tenant->delete();
 });
 
+test('the optional legal identity fields may be left out of the request', function () {
+    $this->seed(CentralAclSeeder::class);
+
+    $plan = Plan::factory()->create();
+    PlanPrice::factory()->create([
+        'plan_id' => $plan->id,
+        'billing_period' => BillingPeriod::Monthly(),
+    ]);
+    $tenantId = 'bare-'.uniqid();
+    $password = 'Strong-owner-password-123!';
+
+    $this->actingAs(tenantManager(), 'central')->post(route('central.tenants.store'), [
+        'id' => $tenantId,
+        'company_name' => 'Bare Corp',
+        'country_code' => 'EC',
+        'timezone' => 'America/Guayaquil',
+        'owner_name' => 'Tenant Owner',
+        'owner_email' => 'owner@bare.test',
+        'owner_password' => $password,
+        'owner_password_confirmation' => $password,
+        'plan_id' => $plan->id,
+        'billing_period' => BillingPeriod::Monthly()->value,
+    ])->assertSessionHasNoErrors();
+
+    $tenant = Tenant::findOrFail($tenantId);
+
+    expect($tenant->legal_name)->toBeNull()
+        ->and($tenant->tax_identifier)->toBeNull()
+        ->and($tenant->status->equals(TenantStatus::Active()))->toBeTrue();
+
+    $tenant->delete();
+});
+
 test('creating a tenant with a duplicate identifier fails validation without leaving an orphaned row', function () {
     $this->seed(CentralAclSeeder::class);
 

@@ -26,10 +26,11 @@ use Illuminate\Support\Carbon;
  * @property string|null $currency
  * @property Carbon $starts_at
  * @property Carbon|null $ends_at
+ * @property Carbon|null $deactivated_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['subscription_id', 'module_id', 'source', 'unit_price', 'currency', 'starts_at', 'ends_at'])]
+#[Fillable(['subscription_id', 'module_id', 'source', 'unit_price', 'currency', 'starts_at', 'ends_at', 'deactivated_at'])]
 class SubscriptionModule extends Model
 {
     /** @use HasFactory<SubscriptionModuleFactory> */
@@ -62,6 +63,7 @@ class SubscriptionModule extends Model
             'source' => ModuleSource::class,
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
+            'deactivated_at' => 'datetime',
         ];
     }
 }

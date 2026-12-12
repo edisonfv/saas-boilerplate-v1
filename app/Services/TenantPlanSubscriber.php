@@ -118,6 +118,25 @@ class TenantPlanSubscriber
     }
 
     /**
+     * Cancels a scheduled (still pending) plan change, e.g. a downgrade the
+     * tenant changed their mind about before the period ended.
+     */
+    public function cancelChange(SubscriptionChange $change): SubscriptionChange
+    {
+        return DB::transaction(function () use ($change): SubscriptionChange {
+            $lockedChange = SubscriptionChange::query()->whereKey($change->getKey())->lockForUpdate()->sole();
+
+            if (! $lockedChange->status->equals(SubscriptionChangeStatus::Pending())) {
+                throw new \RuntimeException('Este cambio de plan ya no está pendiente.');
+            }
+
+            $lockedChange->update(['status' => SubscriptionChangeStatus::Cancelled()]);
+
+            return $lockedChange;
+        });
+    }
+
+    /**
      * Applies a plan change: syncs plan-sourced subscription_modules to the
      * target plan, replaces the frozen terms (price, features, limits) with
      * the target plan's current ones, updates the subscription's plan, and

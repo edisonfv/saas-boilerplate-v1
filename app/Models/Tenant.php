@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\TenantStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Stancl\Tenancy\Contracts\TenantWithDatabase;
@@ -39,6 +40,36 @@ class Tenant extends BaseTenant implements TenantWithDatabase
     public function subscription(): HasOne
     {
         return $this->hasOne(Subscription::class, 'tenant_id', 'id');
+    }
+
+    /**
+     * Add-on requests of the tenant's subscription (scopes route bindings).
+     *
+     * @return HasManyThrough<AddonPurchase, Subscription, $this>
+     */
+    public function addonPurchases(): HasManyThrough
+    {
+        return $this->hasManyThrough(AddonPurchase::class, Subscription::class, 'tenant_id', 'subscription_id', 'id', 'id');
+    }
+
+    /**
+     * Module rows (plan and add-on) of the tenant's subscription.
+     *
+     * @return HasManyThrough<SubscriptionModule, Subscription, $this>
+     */
+    public function subscriptionModules(): HasManyThrough
+    {
+        return $this->hasManyThrough(SubscriptionModule::class, Subscription::class, 'tenant_id', 'subscription_id', 'id', 'id');
+    }
+
+    /**
+     * Plan changes of the tenant's subscription.
+     *
+     * @return HasManyThrough<SubscriptionChange, Subscription, $this>
+     */
+    public function subscriptionChanges(): HasManyThrough
+    {
+        return $this->hasManyThrough(SubscriptionChange::class, Subscription::class, 'tenant_id', 'subscription_id', 'id', 'id');
     }
 
     public function operationalStatus(): TenantStatus

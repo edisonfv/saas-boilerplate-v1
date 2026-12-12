@@ -22,3 +22,8 @@ Schedule::command('subscriptions:expire-lapsed')
     ->hourly()
     ->withoutOverlapping()
     ->onOneServer();
+
+Schedule::command('subscriptions:end-addons')
+    ->hourly()
+    ->withoutOverlapping()
+    ->onOneServer();

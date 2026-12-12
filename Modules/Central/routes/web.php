@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Central\Http\Controllers\AttachmentController;
+use Modules\Central\Http\Controllers\AuditLogController;
 use Modules\Central\Http\Controllers\Auth\AuthenticatedSessionController;
 use Modules\Central\Http\Controllers\Auth\ConfirmablePasswordController;
 use Modules\Central\Http\Controllers\Auth\EmailVerificationNotificationController;
@@ -10,6 +11,7 @@ use Modules\Central\Http\Controllers\Auth\NewPasswordController;
 use Modules\Central\Http\Controllers\Auth\PasswordController;
 use Modules\Central\Http\Controllers\Auth\PasswordResetLinkController;
 use Modules\Central\Http\Controllers\Auth\RegisteredUserController;
+use Modules\Central\Http\Controllers\Auth\TwoFactorChallengeController;
 use Modules\Central\Http\Controllers\Auth\VerifyEmailController;
 use Modules\Central\Http\Controllers\DashboardController;
 use Modules\Central\Http\Controllers\FeatureController;
@@ -19,14 +21,18 @@ use Modules\Central\Http\Controllers\PlanController;
 use Modules\Central\Http\Controllers\ProfileController;
 use Modules\Central\Http\Controllers\ProfilePhotoController;
 use Modules\Central\Http\Controllers\RoleController;
+use Modules\Central\Http\Controllers\SecurityController;
 use Modules\Central\Http\Controllers\StaffController;
 use Modules\Central\Http\Controllers\Support\AppointmentController as SupportAppointmentController;
 use Modules\Central\Http\Controllers\Support\ReportController as SupportReportController;
 use Modules\Central\Http\Controllers\Support\ScheduleController as SupportScheduleController;
 use Modules\Central\Http\Controllers\Support\TicketActionController as SupportTicketActionController;
 use Modules\Central\Http\Controllers\Support\TicketController as SupportTicketController;
+use Modules\Central\Http\Controllers\TenantActivityController;
+use Modules\Central\Http\Controllers\TenantAddonController;
 use Modules\Central\Http\Controllers\TenantController;
 use Modules\Central\Http\Controllers\TenantImpersonationController;
+use Modules\Central\Http\Controllers\TenantSubscriptionController;
 
 // Central is the routing exception: these routes resolve only on the central
 // domain (config('tenancy.central_domains')), never through tenancy middleware.
@@ -36,6 +42,11 @@ Route::prefix('central')->name('central.')->group(function () {
     Route::middleware('guest:central')->group(function () {
         Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
         Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+
+        Route::get('/two-factor-challenge', [TwoFactorChallengeController::class, 'create'])->name('two-factor.login');
+        Route::post('/two-factor-challenge', [TwoFactorChallengeController::class, 'store'])
+            ->middleware('throttle:6,1')
+            ->name('two-factor.login.store');
 
         Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
         Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
@@ -65,6 +76,15 @@ Route::prefix('central')->name('central.')->group(function () {
             ->name('profile.photo.update');
         Route::delete('/profile/photo', [ProfilePhotoController::class, 'destroy'])->name('profile.photo.destroy');
         Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
+
+        // The staff member's own two-factor settings show secrets: fresh password required.
+        Route::middleware('password.confirm:central.password.confirm')->group(function () {
+            Route::get('/security', [SecurityController::class, 'edit'])->name('security.edit');
+            Route::post('/two-factor', [SecurityController::class, 'enable'])->name('two-factor.enable');
+            Route::post('/two-factor/confirm', [SecurityController::class, 'confirm'])->name('two-factor.confirm');
+            Route::delete('/two-factor', [SecurityController::class, 'disable'])->name('two-factor.disable');
+            Route::post('/two-factor/recovery-codes', [SecurityController::class, 'regenerateRecoveryCodes'])->name('two-factor.recovery-codes');
+        });
 
         // Deleting the account is sensitive enough to require a fresh
         // password confirmation, not just the inline password field.
@@ -197,7 +217,34 @@ Route::prefix('central')->name('central.')->group(function () {
             Route::middleware('permission:central.tenants.update')->group(function () {
                 Route::patch('/tenants/{tenant}/toggle-status', [TenantController::class, 'toggleStatus'])->name('tenants.toggle-status');
                 Route::patch('/tenants/{tenant}/renew', [TenantController::class, 'renewSubscription'])->name('tenants.renew');
+                Route::get('/tenants/{tenant}/edit', [TenantController::class, 'edit'])->name('tenants.edit');
+                Route::patch('/tenants/{tenant}', [TenantController::class, 'update'])->name('tenants.update');
             });
+
+            Route::delete('/tenants/{tenant}', [TenantController::class, 'destroy'])
+                ->middleware('permission:central.tenants.delete')
+                ->name('tenants.destroy');
+
+            Route::get('/tenants/{tenant}/subscription', [TenantSubscriptionController::class, 'show'])
+                ->middleware('permission:central.subscriptions.view')
+                ->name('tenants.subscription.show');
+
+            Route::middleware('permission:central.subscriptions.update')->scopeBindings()->group(function () {
+                Route::post('/tenants/{tenant}/subscription/plan', [TenantSubscriptionController::class, 'changePlan'])->name('tenants.subscription.plan');
+                Route::delete('/tenants/{tenant}/subscription/changes/{subscriptionChange}', [TenantSubscriptionController::class, 'cancelChange'])->name('tenants.subscription.changes.cancel');
+                Route::post('/tenants/{tenant}/addons', [TenantAddonController::class, 'store'])->name('tenants.addons.store');
+                Route::patch('/tenants/{tenant}/addon-purchases/{addonPurchase}/approve', [TenantAddonController::class, 'approve'])->name('tenants.addons.approve');
+                Route::patch('/tenants/{tenant}/addon-purchases/{addonPurchase}/reject', [TenantAddonController::class, 'reject'])->name('tenants.addons.reject');
+                Route::delete('/tenants/{tenant}/subscription-modules/{subscriptionModule}', [TenantAddonController::class, 'cancel'])->name('tenants.addons.cancel');
+            });
+
+            Route::get('/tenants/{tenant}/activity', [TenantActivityController::class, 'index'])
+                ->middleware('permission:central.audit.view')
+                ->name('tenants.activity');
+
+            Route::get('/audit', [AuditLogController::class, 'index'])
+                ->middleware('permission:central.audit.view')
+                ->name('audit.index');
 
             // Support desk ---------------------------------------------------
             Route::prefix('support')->name('support.')->group(function () {

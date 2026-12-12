@@ -2,6 +2,7 @@
 
 namespace Modules\Central\Http\Controllers;
 
+use App\Enums\AuditEvent;
 use App\Enums\BillingPeriod;
 use App\Enums\SubscriptionStatus;
 use App\Enums\TenantStatus;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Plan;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\Audit\AuditTrail;
 use App\Services\TenantEntitlements;
 use App\Services\TenantPlanSubscriber;
 use App\Services\TenantPresenter;
@@ -19,7 +21,9 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Modules\Central\Http\Requests\DestroyTenantRequest;
 use Modules\Central\Http\Requests\StoreTenantRequest;
+use Modules\Central\Http\Requests\UpdateTenantRequest;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
@@ -90,6 +94,7 @@ class TenantController extends Controller
             'can' => [
                 'impersonate' => $canImpersonate,
                 'manage' => $request->user()->can('central.tenants.update'),
+                'delete' => $request->user()->can('central.tenants.delete'),
             ],
             // Users staff may "log in as" (see TenantImpersonationController).
             'impersonableUsers' => $canImpersonate ? $this->impersonableUsers($tenant) : [],
@@ -148,7 +153,7 @@ class TenantController extends Controller
         ]);
     }
 
-    public function store(StoreTenantRequest $request, TenantProvisioner $provisioner): RedirectResponse
+    public function store(StoreTenantRequest $request, TenantProvisioner $provisioner, AuditTrail $audit): RedirectResponse
     {
         $validated = $request->validated();
         $plan = Plan::findOrFail($request->string('plan_id')->toString());
@@ -168,7 +173,68 @@ class TenantController extends Controller
             ]);
         }
 
+        $audit->record(AuditEvent::TenantCreated(), $tenant, [
+            'company_name' => $tenant->company_name,
+            'plan' => $plan->name,
+            'billing_period' => $billingPeriod->value,
+        ]);
+
         return redirect()->route('central.tenants.show', $tenant)->with('status', 'tenant-created');
+    }
+
+    public function edit(Request $request, Tenant $tenant, TenantPresenter $presenter): Response
+    {
+        return Inertia::render('Central/Tenants/Edit', [
+            'header' => $presenter->header($tenant),
+            'tenant' => $tenant->only([
+                'id',
+                'company_name',
+                'legal_name',
+                'tax_identifier',
+                'country_code',
+                'timezone',
+                'primary_contact_name',
+                'primary_contact_email',
+            ]),
+            'can' => [
+                'delete' => $request->user()->can('central.tenants.delete'),
+            ],
+        ]);
+    }
+
+    public function update(UpdateTenantRequest $request, Tenant $tenant, AuditTrail $audit): RedirectResponse
+    {
+        $tenant->fill($request->validated());
+        $changes = collect($tenant->getDirty())
+            ->mapWithKeys(fn (mixed $value, string $field): array => [$field => [
+                'from' => $tenant->getOriginal($field),
+                'to' => $value,
+            ]])
+            ->all();
+
+        if ($changes !== []) {
+            $tenant->save();
+            $audit->record(AuditEvent::TenantUpdated(), $tenant, ['changes' => $changes]);
+        }
+
+        return redirect()->route('central.tenants.show', $tenant)->with('status', 'tenant-updated');
+    }
+
+    /**
+     * Deletes the tenant, its subscription and (through the tenancy
+     * pipeline) its database. The audit entry is written first so the trail
+     * keeps who deleted it.
+     */
+    public function destroy(DestroyTenantRequest $request, Tenant $tenant, AuditTrail $audit): RedirectResponse
+    {
+        $audit->record(AuditEvent::TenantDeleted(), $tenant, [
+            'company_name' => $tenant->company_name,
+            'domain' => $tenant->domains()->value('domain'),
+        ]);
+
+        $tenant->delete();
+
+        return redirect()->route('central.tenants.index')->with('status', 'tenant-deleted');
     }
 
     /**
@@ -192,7 +258,7 @@ class TenantController extends Controller
             ->all());
     }
 
-    public function toggleStatus(Tenant $tenant, TenantEntitlements $entitlements): RedirectResponse
+    public function toggleStatus(Tenant $tenant, TenantEntitlements $entitlements, AuditTrail $audit): RedirectResponse
     {
         $tenant->update([
             'status' => $tenant->operationalStatus()->equals(TenantStatus::Active())
@@ -200,6 +266,10 @@ class TenantController extends Controller
                 : TenantStatus::Active(),
         ]);
         $entitlements->forget($tenant);
+
+        $audit->record($tenant->operationalStatus()->equals(TenantStatus::Active())
+            ? AuditEvent::TenantReactivated()
+            : AuditEvent::TenantSuspended(), $tenant);
 
         return back()->with('status', $tenant->operationalStatus()->equals(TenantStatus::Active())
             ? 'tenant-activated'
@@ -209,11 +279,13 @@ class TenantController extends Controller
     /**
      * Starts the tenant's next billing period, unlocking a lapsed workspace.
      */
-    public function renewSubscription(Tenant $tenant, TenantPlanSubscriber $subscriber): RedirectResponse
+    public function renewSubscription(Tenant $tenant, TenantPlanSubscriber $subscriber, AuditTrail $audit): RedirectResponse
     {
-        $subscription = $tenant->subscription()->firstOrFail();
+        $subscription = $subscriber->renew($tenant->subscription()->firstOrFail());
 
-        $subscriber->renew($subscription);
+        $audit->record(AuditEvent::SubscriptionRenewed(), $tenant, [
+            'current_period_end' => $subscription->current_period_end?->toDateString(),
+        ]);
 
         return back()->with('status', 'subscription-renewed');
     }

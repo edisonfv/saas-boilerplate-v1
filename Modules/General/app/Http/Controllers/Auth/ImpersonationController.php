@@ -2,7 +2,10 @@
 
 namespace Modules\General\Http\Controllers\Auth;
 
+use App\Enums\AuditEvent;
 use App\Http\Controllers\Controller;
+use App\Models\CentralUser;
+use App\Services\Audit\AuditTrail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -28,6 +31,7 @@ class ImpersonationController extends Controller
         $impersonation = ImpersonationToken::query()->findOrFail($token);
 
         $impersonator = [
+            'id' => $impersonation->getAttribute('impersonator_id'),
             'name' => $impersonation->getAttribute('impersonator_name'),
             'return_url' => $impersonation->getAttribute('return_url'),
         ];
@@ -41,11 +45,23 @@ class ImpersonationController extends Controller
         return $response;
     }
 
-    public function leave(Request $request): Response
+    public function leave(Request $request, AuditTrail $audit): Response
     {
         $impersonator = $request->session()->get(self::SessionKey);
 
         abort_if($impersonator === null, 403);
+
+        $impersonatedUser = $request->user('web');
+        $staffId = $impersonator['id'] ?? null;
+        $staff = $staffId !== null
+            ? tenancy()->central(fn (): ?CentralUser => CentralUser::query()->find($staffId))
+            : null;
+
+        $audit->record(AuditEvent::ImpersonationEnded(), properties: [
+            'user_id' => $impersonatedUser?->getAuthIdentifier(),
+            'user_name' => $impersonatedUser?->name,
+            'impersonator_name' => $impersonator['name'] ?? null,
+        ], actor: $staff);
 
         Auth::guard('web')->logout();
 

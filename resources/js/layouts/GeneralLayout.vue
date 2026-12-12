@@ -49,6 +49,12 @@ const sections: NavigationSection[] = [
                 icon: 'shield',
                 permission: 'tenant.roles.view',
             },
+            {
+                name: 'Suscripción',
+                href: tenant.billing.show().url,
+                icon: 'currency',
+                permission: 'tenant.billing.view',
+            },
         ],
     },
     {

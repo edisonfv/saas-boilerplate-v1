@@ -115,12 +115,13 @@ test('the roles index only shows the baseline tenant permissions for a tenant wi
     $response->assertOk();
 
     $groups = $response->inertiaProps('permissions');
-    expect($groups)->toHaveCount(2);
+    expect($groups)->toHaveCount(3);
 
     $allPermissionNames = collect($groups)->flatMap(fn (array $group) => collect($group['items'])->pluck('name'))
         ->sort()->values()->all();
 
     expect($allPermissionNames)->toBe([
+        'tenant.billing.update', 'tenant.billing.view',
         'tenant.roles.create', 'tenant.roles.delete', 'tenant.roles.update', 'tenant.roles.view',
         'tenant.users.create', 'tenant.users.delete', 'tenant.users.update', 'tenant.users.view',
     ]);

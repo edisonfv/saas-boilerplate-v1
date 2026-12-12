@@ -25,7 +25,7 @@ export interface TenantHeaderData {
  */
 const props = defineProps<{
     tenant: TenantHeaderData;
-    active: 'summary';
+    active: 'summary' | 'subscription' | 'activity';
 }>();
 
 const { can } = usePermissions();
@@ -38,6 +38,20 @@ const tabs = computed(() =>
             icon: 'building' as const,
             href: central.tenants.show(props.tenant.id).url,
             visible: can('central.tenants.view'),
+        },
+        {
+            key: 'subscription',
+            label: 'Suscripción',
+            icon: 'currency' as const,
+            href: central.tenants.subscription.show(props.tenant.id).url,
+            visible: can('central.subscriptions.view'),
+        },
+        {
+            key: 'activity',
+            label: 'Actividad',
+            icon: 'clock' as const,
+            href: central.tenants.activity(props.tenant.id).url,
+            visible: can('central.audit.view'),
         },
     ].filter((tab) => tab.visible),
 );

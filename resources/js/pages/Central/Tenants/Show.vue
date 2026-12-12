@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import {
     renewSubscription,
@@ -15,6 +15,7 @@ import StatCard from '@/components/StatCard.vue';
 import StatGrid from '@/components/StatGrid.vue';
 import CentralLayout from '@/layouts/CentralLayout.vue';
 import { subscriptionStatusTone } from '@/lib/status';
+import central from '@/routes/central';
 
 interface Tenant {
     id: string;
@@ -62,6 +63,7 @@ const props = defineProps<{
     can: {
         impersonate: boolean;
         manage: boolean;
+        delete: boolean;
     };
     impersonableUsers: ImpersonableUser[];
     tenant: Tenant;
@@ -116,6 +118,14 @@ const isActive = computed(() => props.tenant.status === 'Active');
                             Entrar como
                         </button>
                     </Form>
+                    <Link
+                        v-if="can.manage"
+                        :href="central.tenants.edit(tenant.id).url"
+                        class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-ink-300 px-3.5 text-sm font-medium text-ink-700 transition hover:bg-ink-50 dark:border-ink-700 dark:text-ink-200 dark:hover:bg-ink-800"
+                    >
+                        <Icon name="pencil" class="size-4.5" />
+                        Editar
+                    </Link>
                     <Form
                         autocomplete="off"
                         v-if="can.manage"

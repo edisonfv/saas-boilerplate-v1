@@ -95,8 +95,8 @@ This application is a Laravel application and its main Laravel ecosystems packag
 
 - Inertia creates fully client-side rendered SPAs without modern SPA complexity, leveraging existing server-side patterns.
 - Components live in `resources/js/pages` (unless specified in `vite.config.js`). Use `Inertia::render()` for server-side routing instead of Blade views.
-- ALWAYS use `search-docs` tool for version-specific Inertia documentation and updated code examples.
-- IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
+- Use the `search-docs` tool for version-specific Inertia documentation and code examples.
+- Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
 
 # Inertia v3
 
@@ -169,7 +169,7 @@ Use Wayfinder to generate TypeScript functions for Laravel routes. Import from `
 # Inertia + Vue
 
 Vue components must have a single root element.
-- IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
+- Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
 
 </laravel-boost-guidelines>
 
@@ -235,7 +235,7 @@ This is a multi-tenant SaaS boilerplate (Laravel 13 + Inertia/Vue 3) split into 
 
 - **Multi-tenancy** (`stancl/tenancy`): a central app (no tenant context) plus per-tenant apps, each with its own database, provisioned synchronously on `Tenant::create()` (migrations + seeding via the `TenantCreated` event pipeline). `Modules/Central` (nwidart/laravel-modules) is the routing/controller home for everything central; tenant-side code lives in the main `app/` tree under the `web` guard.
 - **Commercial catalog** (central-only): Plan, Module, Feature, LimitType — full CRUD, soft-toggle `is_active` instead of deletion. Plans bundle Modules/Features/LimitTypes with per-billing-period prices (`PlanPrice`, `BillingPeriod` enum). Subscribing a tenant to a plan (`TenantPlanSubscriber`) creates a `Subscription` + `SubscriptionModule` rows and fires `SubscriptionModuleChanged`, which auto-syncs the tenant's ACL permissions.
-- **Dual, independent ACL** (`spatie/laravel-permission` installed twice): `central` guard (`CentralUser`, central DB, `platform_*` tables) and `web` guard (`User`, per-tenant DB) never share tables, guards, or semantics — central and tenant authorization are fully separate systems by design.
-- **Central authentication**: login, admin-gated registration (`central.staff.manage`), password reset, email verification, password confirmation, profile (with password-confirmed account deletion).
+- **Dual, independent ACL** (`spatie/laravel-permission` installed twice): `central` guard (`CentralUser`, `roles`/`permissions` tables in the central DB) and `web` guard (`User`, the same tables in each tenant DB) never share tables, guards, or semantics — central and tenant authorization are fully separate systems by design.
+- **Central authentication**: login (with optional TOTP two-factor), staff registration gated by `central.staff.create`, password reset, email verification, password confirmation, profile (with password-confirmed account deletion).
 - **Light/dark theme**: class-based (`.dark` on `<html>`), driven by `useAppearance.ts` + a blade bootstrap script + a Tailwind v4 `@custom-variant dark (&:where(.dark, .dark *));` in `resources/css/app.css` (Tailwind v4 defaults `dark:` to the OS media query otherwise).
 - **Listings/filters/pagination**: see "Listings, filters and pagination" above — all central catalog/tenant index pages use `spatie/laravel-query-builder` with real search, sortable columns, and 15-per-page pagination, backed by `Pagination.vue` and `useListingFilters.ts`.
