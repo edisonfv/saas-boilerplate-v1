@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1ea853865e816bb727040007d336c409",
+    "content-hash": "6d1884cc8bc0376b776b955b00ca65d3",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -599,11 +599,17 @@
         },
         {
             "name": "edisonfv/saas-core",
-            "version": "dev-feature/extract-core",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/edisonfv/saas-core.git",
+                "reference": "93b4e3d9264c6ac61cbbc8850ce1114a54b9a6b9"
+            },
             "dist": {
-                "type": "path",
-                "url": "../saas-core",
-                "reference": "b3dfcf5cc32440b221207a11299919a0b016a586"
+                "type": "zip",
+                "url": "https://api.github.com/repos/edisonfv/saas-core/zipball/93b4e3d9264c6ac61cbbc8850ce1114a54b9a6b9",
+                "reference": "93b4e3d9264c6ac61cbbc8850ce1114a54b9a6b9",
+                "shasum": ""
             },
             "require": {
                 "inertiajs/inertia-laravel": "^3.0",
@@ -639,10 +645,7 @@
                 "proprietary"
             ],
             "description": "Private multi-tenant SaaS core for Laravel: tenancy, central admin panel, plans, subscriptions, roles and permissions, support desk and the admin UI.",
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "time": "2026-12-12T22:05:22+00:00"
         },
         {
             "name": "egulias/email-validator",
@@ -12264,9 +12267,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "edisonfv/saas-core": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
