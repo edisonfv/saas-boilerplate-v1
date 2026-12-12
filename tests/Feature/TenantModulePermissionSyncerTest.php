@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Collection;
 use SaasCore\Models\Module;
 use SaasCore\Models\ModulePermission;
 use SaasCore\Models\Permission;
@@ -67,6 +68,30 @@ test('manual command skips modules without entitlement unless forced', function 
 
     $tenant->run(function () {
         expect(Permission::where('name', 'crm.create')->exists())->toBeTrue();
+    });
+
+    $tenant->delete();
+});
+
+test('a project decides which roles receive module permissions by extending the syncer', function () {
+    $module = Module::factory()->create(['slug' => 'privacy']);
+    ModulePermission::factory()->create(['module_id' => $module->id, 'slug' => 'privacy.view']);
+
+    app()->bind(TenantModulePermissionSyncer::class, fn () => new class extends TenantModulePermissionSyncer
+    {
+        protected function grantToRoles(Collection $permissions): void
+        {
+            Role::firstOrCreate(['name' => 'dpo', 'guard_name' => 'web'])->givePermissionTo($permissions);
+        }
+    });
+
+    $tenant = Tenant::create(['id' => 'tenant-'.uniqid()]);
+
+    app(TenantModulePermissionSyncer::class)->sync($tenant, $module);
+
+    $tenant->run(function () {
+        expect(Role::findByName('dpo', 'web')->hasPermissionTo('privacy.view'))->toBeTrue()
+            ->and(Role::where('name', 'owner')->exists())->toBeFalse();
     });
 
     $tenant->delete();
