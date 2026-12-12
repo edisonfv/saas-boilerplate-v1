@@ -8,7 +8,7 @@ beforeEach(function () {
     $this->buildDirectory = 'build-test-'.uniqid();
     $manifest = [];
 
-    foreach (['resources/css/app.css', 'resources/js/app.ts', 'resources/js/pages/General/Auth/Login.vue'] as $entry) {
+    foreach (['resources/css/app.css', 'resources/js/app.ts', 'vendor/edisonfv/saas-core/resources/js/pages/General/Auth/Login.vue'] as $entry) {
         $manifest[$entry] = ['file' => 'assets/'.basename($entry).'.js', 'src' => $entry, 'isEntry' => true];
     }
 

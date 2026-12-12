@@ -1,5 +1,7 @@
 <?php
 
+use SaasCore\SaasCore;
+
 return [
 
     /*
@@ -58,6 +60,7 @@ return [
 
         'paths' => [
             resource_path('js/pages'),
+            SaasCore::path('resources/js/pages'),
         ],
 
         'extensions' => [
