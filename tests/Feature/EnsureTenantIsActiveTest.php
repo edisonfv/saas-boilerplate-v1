@@ -1,8 +1,8 @@
 <?php
 
-use App\Enums\TenantStatus;
-use App\Http\Middleware\EnsureTenantIsActive;
-use App\Models\Tenant;
+use SaasCore\Enums\TenantStatus;
+use SaasCore\Http\Middleware\EnsureTenantIsActive;
+use SaasCore\Models\Tenant;
 
 afterEach(function () {
     tenancy()->end();

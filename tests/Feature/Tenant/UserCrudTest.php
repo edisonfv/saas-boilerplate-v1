@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\Tenant;
-use App\Models\User;
-use App\Models\Role;
+use SaasCore\Models\Role;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
 
 function createUserTestTenant(): array
 {

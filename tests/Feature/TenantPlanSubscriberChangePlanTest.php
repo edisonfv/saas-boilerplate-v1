@@ -1,14 +1,14 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Enums\ModuleSource;
-use App\Enums\SubscriptionChangeStatus;
-use App\Enums\SubscriptionChangeType;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
-use App\Models\Permission;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Enums\ModuleSource;
+use SaasCore\Enums\SubscriptionChangeStatus;
+use SaasCore\Enums\SubscriptionChangeType;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Tenant;
+use SaasCore\Services\TenantPlanSubscriber;
 
 test('an upgrade applies immediately: plan, modules and permissions update right away', function () {
     $this->seed(CatalogSeeder::class);

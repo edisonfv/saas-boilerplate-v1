@@ -1,14 +1,14 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Enums\ModuleSource;
-use App\Enums\SubscriptionStatus;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
-use App\Models\Permission;
-use App\Models\Role;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Enums\ModuleSource;
+use SaasCore\Enums\SubscriptionStatus;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Role;
+use SaasCore\Models\Tenant;
+use SaasCore\Services\TenantPlanSubscriber;
 
 test('subscribing a tenant to a plan creates its subscription, subscription modules, and seeds tenant permissions', function () {
     $this->seed(CatalogSeeder::class);

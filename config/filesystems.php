@@ -38,7 +38,7 @@ return [
             'report' => false,
         ],
 
-        // Private polymorphic attachments (App\Services\Attachments\AttachmentStore).
+        // Private polymorphic attachments (SaasCore\Services\Attachments\AttachmentStore).
         // Deliberately NOT listed in config('tenancy.filesystem.disks'), so
         // uploads from tenant workspaces land in the central location.
         'attachments' => [
@@ -67,6 +67,10 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            // Server-side encryption at rest for tenant files (27001 A.8.24).
+            'options' => [
+                'ServerSideEncryption' => env('AWS_SERVER_SIDE_ENCRYPTION', 'AES256'),
+            ],
             'throw' => false,
             'report' => false,
         ],

@@ -1,18 +1,18 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Models\CentralUser;
-use App\Models\Plan;
-use App\Models\SupportTechnician;
-use App\Models\Tenant;
-use App\Models\User;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
-use Database\Seeders\CentralAclSeeder;
-use Database\Seeders\GeneralModuleSeeder;
-use Database\Seeders\SupportModuleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Database\Seeders\GeneralModuleSeeder;
+use SaasCore\Database\Seeders\SupportModuleSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Plan;
+use SaasCore\Models\SupportTechnician;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
+use SaasCore\Services\TenantPlanSubscriber;
 use Tests\TestCase;
 
 /*

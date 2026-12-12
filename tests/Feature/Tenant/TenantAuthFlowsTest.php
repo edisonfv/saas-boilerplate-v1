@@ -1,12 +1,12 @@
 <?php
 
-use App\Models\Tenant;
-use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use PragmaRX\Google2FA\Google2FA;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
 
 afterEach(function () {
     tenancy()->end();

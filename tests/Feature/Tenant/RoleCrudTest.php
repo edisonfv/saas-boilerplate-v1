@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Permission;
-use App\Models\Role;
-use App\Models\Tenant;
-use App\Models\User;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Role;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
 
 function createRoleTestTenant(): array
 {
@@ -123,7 +123,7 @@ test('the roles index only shows the baseline tenant permissions for a tenant wi
     expect($allPermissionNames)->toBe([
         'tenant.billing.update', 'tenant.billing.view',
         'tenant.roles.create', 'tenant.roles.delete', 'tenant.roles.update', 'tenant.roles.view',
-        'tenant.users.create', 'tenant.users.delete', 'tenant.users.update', 'tenant.users.view',
+        'tenant.users.create', 'tenant.users.delete', 'tenant.users.security-policy', 'tenant.users.update', 'tenant.users.view',
     ]);
 
     $tenant->delete();

@@ -1,6 +1,3 @@
 {
-    "Central": true,
-    "TestModule": true,
-    "General": true,
-    "Support": true
+    "TestModule": true
 }

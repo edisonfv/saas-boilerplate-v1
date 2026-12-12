@@ -1,26 +1,26 @@
 <?php
 
-use App\Enums\TicketBillingMode;
-use App\Enums\TicketBillingStatus;
-use App\Enums\TicketCategory;
-use App\Enums\TicketChannel;
-use App\Enums\TicketEventType;
-use App\Enums\TicketPriority;
-use App\Enums\TicketStatus;
-use App\Models\SupportSetting;
-use App\Models\SupportTicket;
-use App\Models\Tenant;
-use App\Notifications\Support\RequesterReplied;
-use App\Notifications\Support\TicketAssigned;
-use App\Notifications\Support\TicketReceived;
-use App\Notifications\Support\TicketReplied;
-use App\Notifications\Support\TicketResolved;
-use App\Services\Support\OpenTicketData;
-use App\Services\Support\SupportActor;
-use App\Services\Support\SupportTicketManager;
-use App\Services\Support\SupportUsage;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Notification;
+use SaasCore\Enums\TicketBillingMode;
+use SaasCore\Enums\TicketBillingStatus;
+use SaasCore\Enums\TicketCategory;
+use SaasCore\Enums\TicketChannel;
+use SaasCore\Enums\TicketEventType;
+use SaasCore\Enums\TicketPriority;
+use SaasCore\Enums\TicketStatus;
+use SaasCore\Models\SupportSetting;
+use SaasCore\Models\SupportTicket;
+use SaasCore\Models\Tenant;
+use SaasCore\Notifications\Support\RequesterReplied;
+use SaasCore\Notifications\Support\TicketAssigned;
+use SaasCore\Notifications\Support\TicketReceived;
+use SaasCore\Notifications\Support\TicketReplied;
+use SaasCore\Notifications\Support\TicketResolved;
+use SaasCore\Services\Support\OpenTicketData;
+use SaasCore\Services\Support\SupportActor;
+use SaasCore\Services\Support\SupportTicketManager;
+use SaasCore\Services\Support\SupportUsage;
 
 beforeEach(function () {
     seedSupport();

@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\CentralUser;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Notification;
+use SaasCore\Models\CentralUser;
 
 test('a password reset link can be requested', function () {
     Notification::fake();

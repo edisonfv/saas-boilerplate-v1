@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\CentralUser;
-use Database\Seeders\CentralAclSeeder;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\CentralUser;
 
 test('a guest cannot reach the staff registration page', function () {
     $response = $this->get(route('central.register'));

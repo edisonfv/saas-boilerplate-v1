@@ -1,8 +1,8 @@
 <?php
 
-use App\Enums\SubscriptionStatus;
-use App\Models\Subscription;
 use Inertia\Testing\AssertableInertia as Assert;
+use SaasCore\Enums\SubscriptionStatus;
+use SaasCore\Models\Subscription;
 
 beforeEach(function () {
     seedSupport();

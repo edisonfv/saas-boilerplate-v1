@@ -1,11 +1,11 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Http\Middleware\EnsureTenantHasFeature;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Http\Middleware\EnsureTenantHasFeature;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Tenant;
+use SaasCore\Services\TenantPlanSubscriber;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 test('the middleware allows the request through for a feature the tenant has', function () {

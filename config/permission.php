@@ -1,8 +1,8 @@
 <?php
 
+use SaasCore\Models\Permission;
+use SaasCore\Models\Role;
 use Spatie\Permission\DefaultTeamResolver;
-use App\Models\Permission;
-use App\Models\Role;
 
 return [
 

@@ -1,14 +1,14 @@
 <?php
 
-use App\Models\Tenant;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Vite;
+use SaasCore\Models\Tenant;
 
 beforeEach(function () {
     $this->buildDirectory = 'build-test-'.uniqid();
     $manifest = [];
 
-    foreach (['resources/css/app.css', 'resources/js/app.ts', 'resources/js/pages/General/Auth/Login.vue'] as $entry) {
+    foreach (['resources/css/app.css', 'resources/js/app.ts', 'vendor/edisonfv/saas-core/resources/js/pages/General/Auth/Login.vue'] as $entry) {
         $manifest[$entry] = ['file' => 'assets/'.basename($entry).'.js', 'src' => $entry, 'isEntry' => true];
     }
 

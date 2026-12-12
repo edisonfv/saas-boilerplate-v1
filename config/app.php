@@ -80,7 +80,7 @@ return [
 
     'locale' => env('APP_LOCALE', 'es'),
 
-    // Languages users can pick (cookie "locale", see App\Http\Middleware\SetLocale).
+    // Languages users can pick (cookie "locale", see SaasCore\Http\Middleware\SetLocale).
     // Spanish is the source language: UI strings are Spanish keys and
     // lang/en.json translates them, so the fallback must stay Spanish.
     'supported_locales' => ['es', 'en'],

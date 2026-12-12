@@ -1,11 +1,11 @@
 <?php
 
-use App\Models\Role;
-use App\Models\User;
-use App\Notifications\TenantUserInvited;
-use App\Services\TenantUserInvitations;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
+use SaasCore\Models\Role;
+use SaasCore\Models\User;
+use SaasCore\Notifications\TenantUserInvited;
+use SaasCore\Services\TenantUserInvitations;
 
 beforeEach(function () {
     seedSupport();

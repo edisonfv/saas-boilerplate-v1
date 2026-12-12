@@ -1,15 +1,15 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Enums\TenantStatus;
-use App\Models\CentralUser;
-use App\Models\Module;
-use App\Models\Plan;
-use App\Models\PlanPrice;
-use App\Models\Tenant;
-use App\Models\User;
-use Database\Seeders\CentralAclSeeder;
 use Illuminate\Support\Facades\Hash;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Enums\TenantStatus;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Module;
+use SaasCore\Models\Plan;
+use SaasCore\Models\PlanPrice;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
 
 function tenantManager(): CentralUser
 {

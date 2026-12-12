@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Plan;
-use App\Models\PlanPrice;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Support\Facades\DB;
+use SaasCore\Models\Plan;
+use SaasCore\Models\PlanPrice;
 
 /**
  * @return array<string, int>

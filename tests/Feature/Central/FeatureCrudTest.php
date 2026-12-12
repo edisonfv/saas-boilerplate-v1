@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\CentralUser;
-use App\Models\Feature;
-use App\Models\Module;
-use Database\Seeders\CentralAclSeeder;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Feature;
+use SaasCore\Models\Module;
 
 function featureManager(): CentralUser
 {

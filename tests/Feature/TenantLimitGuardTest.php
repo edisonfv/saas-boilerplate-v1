@@ -1,12 +1,12 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Exceptions\TenantLimitExceeded;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Services\TenantLimitGuard;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Exceptions\TenantLimitExceeded;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Tenant;
+use SaasCore\Services\TenantLimitGuard;
+use SaasCore\Services\TenantPlanSubscriber;
 
 afterEach(function () {
     tenancy()->end();

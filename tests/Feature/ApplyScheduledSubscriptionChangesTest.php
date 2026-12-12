@@ -1,12 +1,12 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Enums\SubscriptionChangeStatus;
-use App\Enums\SubscriptionChangeType;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Enums\SubscriptionChangeStatus;
+use SaasCore\Enums\SubscriptionChangeType;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Tenant;
+use SaasCore\Services\TenantPlanSubscriber;
 
 test('the command applies due (past effective_at) pending changes, but leaves future ones untouched', function () {
     $this->seed(CatalogSeeder::class);

@@ -1,11 +1,11 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Models\Feature;
-use App\Models\LimitType;
-use App\Models\Module;
-use App\Models\Plan;
 use Illuminate\Database\QueryException;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Models\Feature;
+use SaasCore\Models\LimitType;
+use SaasCore\Models\Module;
+use SaasCore\Models\Plan;
 
 test('a plan can have multiple prices with different billing periods cast to the enum', function () {
     $plan = Plan::factory()->create();

@@ -1,11 +1,11 @@
 <?php
 
-use App\Models\CentralUser;
-use App\Models\Module;
-use App\Models\ModulePermission;
-use Database\Seeders\CentralAclSeeder;
-use App\Models\Permission;
-use App\Models\Role;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Module;
+use SaasCore\Models\ModulePermission;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Role;
 
 test('a central user assigned a role inherits its permissions on the central guard', function () {
     $this->seed(CentralAclSeeder::class);

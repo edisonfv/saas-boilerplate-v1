@@ -8,7 +8,7 @@ use Laravel\Fortify\Features;
 |--------------------------------------------------------------------------
 |
 | Fortify is used only for its two-factor authentication building blocks
-| (App\Models\User uses TwoFactorAuthenticatable; the tenant controllers
+| (SaasCore\Models\User uses TwoFactorAuthenticatable; the tenant controllers
 | call its Enable/Confirm/Disable actions and TOTP provider). Its routes are
 | disabled in AppServiceProvider::register() (Fortify::ignoreRoutes()), so
 | login, password reset and verification stay in the app's own controllers.

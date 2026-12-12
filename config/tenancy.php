@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Models\Domain;
-use App\Models\Tenant;
-use App\Tenancy\Bootstrappers\CacheTenancyBootstrapper;
-use Database\Seeders\TenantDatabaseSeeder;
+use SaasCore\Database\Seeders\TenantDatabaseSeeder;
+use SaasCore\Models\Domain;
+use SaasCore\Models\Tenant;
+use SaasCore\SaasCore;
+use SaasCore\Tenancy\Bootstrappers\CacheTenancyBootstrapper;
 use Stancl\Tenancy\Bootstrappers\DatabaseTenancyBootstrapper;
 use Stancl\Tenancy\Bootstrappers\FilesystemTenancyBootstrapper;
 use Stancl\Tenancy\Bootstrappers\QueueTenancyBootstrapper;
@@ -46,7 +47,7 @@ return [
         // intentionally NOT used: it always wraps Cache calls in
         // Cache::tags(...), which the "database" cache store
         // (CACHE_STORE=database, this project's driver) doesn't support.
-        // App\Tenancy\Bootstrappers\CacheTenancyBootstrapper is our own
+        // SaasCore\Tenancy\Bootstrappers\CacheTenancyBootstrapper is our own
         // tag-free replacement: it rebuilds the CacheManager on every
         // tenancy switch so the "database" cache store can't keep a stale
         // connection memoized from before the switch (see its docblock).
@@ -212,7 +213,7 @@ return [
      */
     'migration_parameters' => [
         '--force' => true, // This needs to be true to run migrations in production.
-        '--path' => [database_path('migrations/tenant')],
+        '--path' => [SaasCore::path('database/migrations/tenant'), database_path('migrations/tenant')],
         '--realpath' => true,
     ],
 

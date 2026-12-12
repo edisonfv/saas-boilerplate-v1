@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\CentralUser;
-use App\Models\User;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\User;
 
 return [
 
