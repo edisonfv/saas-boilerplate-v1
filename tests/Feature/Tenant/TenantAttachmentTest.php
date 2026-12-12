@@ -1,21 +1,21 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Models\Concerns\HasTenantAttachments;
-use App\Models\Contracts\Attachable;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Models\TenantAttachment;
-use App\Models\User;
-use App\Policies\AttachmentPolicy;
-use App\Services\Attachments\AttachmentStore;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Models\Concerns\HasTenantAttachments;
+use SaasCore\Models\Contracts\Attachable;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\TenantAttachment;
+use SaasCore\Models\User;
+use SaasCore\Policies\AttachmentPolicy;
+use SaasCore\Services\Attachments\AttachmentStore;
+use SaasCore\Services\TenantPlanSubscriber;
 
 /**
  * Stand-in for a future tenant entity that owns files (the tenant users

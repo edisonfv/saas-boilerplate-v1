@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\Tenant;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Vite;
+use SaasCore\Models\Tenant;
 
 beforeEach(function () {
     $this->buildDirectory = 'build-test-'.uniqid();

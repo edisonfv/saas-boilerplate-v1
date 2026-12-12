@@ -1,16 +1,16 @@
 <?php
 
-use App\Enums\AddonPurchaseStatus;
-use App\Enums\AuditEvent;
-use App\Enums\ModuleSource;
-use App\Models\AddonPurchase;
-use App\Models\AuditLog;
-use App\Models\Module;
-use App\Models\SubscriptionModule;
-use App\Models\Tenant;
-use App\Models\User;
-use App\Services\TenantEntitlements;
 use Illuminate\Support\Carbon;
+use SaasCore\Enums\AddonPurchaseStatus;
+use SaasCore\Enums\AuditEvent;
+use SaasCore\Enums\ModuleSource;
+use SaasCore\Models\AddonPurchase;
+use SaasCore\Models\AuditLog;
+use SaasCore\Models\Module;
+use SaasCore\Models\SubscriptionModule;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
+use SaasCore\Services\TenantEntitlements;
 
 beforeEach(function () {
     seedSupport();

@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Middleware\HandleInertiaRequests;
-use App\Models\CentralUser;
 use Inertia\Testing\AssertableInertia as Assert;
+use SaasCore\Http\Middleware\HandleInertiaRequests;
+use SaasCore\Models\CentralUser;
 
 test('a flashed status is forwarded as inertia flash data for the toast', function () {
     $user = CentralUser::factory()->create();

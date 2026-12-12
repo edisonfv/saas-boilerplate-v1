@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Permission;
-use App\Models\Role;
-use App\Models\Tenant;
-use App\Models\User;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Role;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
 
 function createRoleTestTenant(): array
 {

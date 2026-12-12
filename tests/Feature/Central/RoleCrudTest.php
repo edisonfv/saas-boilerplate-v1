@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\CentralUser;
-use Database\Seeders\CentralAclSeeder;
-use App\Models\Permission;
-use App\Models\Role;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Role;
 
 function roleManager(): CentralUser
 {

@@ -1,12 +1,12 @@
 <?php
 
-use App\Enums\AuditEvent;
-use App\Enums\SubscriptionChangeStatus;
-use App\Models\AuditLog;
-use App\Models\CentralUser;
-use App\Models\Plan;
-use App\Models\SubscriptionChange;
-use App\Models\Tenant;
+use SaasCore\Enums\AuditEvent;
+use SaasCore\Enums\SubscriptionChangeStatus;
+use SaasCore\Models\AuditLog;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Plan;
+use SaasCore\Models\SubscriptionChange;
+use SaasCore\Models\Tenant;
 
 beforeEach(function () {
     seedSupport();

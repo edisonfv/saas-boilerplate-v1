@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ba774221d6527d525cf4b5482f3650d9",
+    "content-hash": "1ea853865e816bb727040007d336c409",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -596,6 +596,53 @@
                 }
             ],
             "time": "2025-10-31T18:51:33+00:00"
+        },
+        {
+            "name": "edisonfv/saas-core",
+            "version": "dev-feature/extract-core",
+            "dist": {
+                "type": "path",
+                "url": "../saas-core",
+                "reference": "b3dfcf5cc32440b221207a11299919a0b016a586"
+            },
+            "require": {
+                "inertiajs/inertia-laravel": "^3.0",
+                "laravel/fortify": "^1.43",
+                "laravel/framework": "^13.17",
+                "laravel/wayfinder": "^0.1.14",
+                "php": "^8.3",
+                "spatie/laravel-enum": "^3.3",
+                "spatie/laravel-permission": "^8.3",
+                "spatie/laravel-query-builder": "^7.3",
+                "stancl/tenancy": "^3.10"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "SaasCore\\SaasCoreServiceProvider",
+                        "SaasCore\\Providers\\TenancyServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-develop": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "SaasCore\\": "src/",
+                    "SaasCore\\Database\\Factories\\": "database/factories/",
+                    "SaasCore\\Database\\Seeders\\": "database/seeders/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Private multi-tenant SaaS core for Laravel: tenancy, central admin panel, plans, subscriptions, roles and permissions, support desk and the admin UI.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "egulias/email-validator",
@@ -12217,12 +12264,14 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "edisonfv/saas-core": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.3"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }

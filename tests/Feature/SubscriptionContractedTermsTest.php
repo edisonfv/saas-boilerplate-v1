@@ -1,20 +1,20 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Enums\ModuleActivationAction;
-use App\Enums\ModuleSource;
-use App\Enums\SubscriptionChangeType;
-use App\Events\SubscriptionModuleChanged;
-use App\Models\Feature;
-use App\Models\LimitType;
-use App\Models\Module;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Services\TenantEntitlements;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Event;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Enums\ModuleActivationAction;
+use SaasCore\Enums\ModuleSource;
+use SaasCore\Enums\SubscriptionChangeType;
+use SaasCore\Events\SubscriptionModuleChanged;
+use SaasCore\Models\Feature;
+use SaasCore\Models\LimitType;
+use SaasCore\Models\Module;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Tenant;
+use SaasCore\Services\TenantEntitlements;
+use SaasCore\Services\TenantPlanSubscriber;
 
 test('subscribing freezes the plan price, features and limits on the subscription', function () {
     $this->seed(CatalogSeeder::class);

@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\CentralUser;
 use Illuminate\Support\Carbon;
+use SaasCore\Models\CentralUser;
 use Stancl\Tenancy\Database\Models\ImpersonationToken;
 
 beforeEach(function () {

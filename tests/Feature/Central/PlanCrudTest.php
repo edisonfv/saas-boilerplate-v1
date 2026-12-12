@@ -1,11 +1,11 @@
 <?php
 
-use App\Models\CentralUser;
-use App\Models\Feature;
-use App\Models\LimitType;
-use App\Models\Module;
-use App\Models\Plan;
-use Database\Seeders\CentralAclSeeder;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Feature;
+use SaasCore\Models\LimitType;
+use SaasCore\Models\Module;
+use SaasCore\Models\Plan;
 
 function planManager(): CentralUser
 {

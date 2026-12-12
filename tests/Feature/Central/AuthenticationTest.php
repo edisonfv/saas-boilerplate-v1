@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\CentralUser;
+use SaasCore\Models\CentralUser;
 
 test('a central user can log in with valid credentials', function () {
     $user = CentralUser::factory()->create([

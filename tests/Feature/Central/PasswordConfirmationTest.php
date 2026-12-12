@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\CentralUser;
+use SaasCore\Models\CentralUser;
 
 test('deleting the account without a recent password confirmation redirects to the confirm page', function () {
     $user = CentralUser::factory()->create();

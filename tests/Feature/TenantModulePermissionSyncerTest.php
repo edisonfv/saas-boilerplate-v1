@@ -1,11 +1,11 @@
 <?php
 
-use App\Models\Permission;
-use App\Models\Module;
-use App\Models\ModulePermission;
-use App\Models\Tenant;
-use App\Models\Role;
-use App\Services\TenantModulePermissionSyncer;
+use SaasCore\Models\Module;
+use SaasCore\Models\ModulePermission;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Role;
+use SaasCore\Models\Tenant;
+use SaasCore\Services\TenantModulePermissionSyncer;
 
 test('syncing a module seeds its permissions into the tenant and grants them to the owner role', function () {
     $module = Module::factory()->create(['slug' => 'crm']);

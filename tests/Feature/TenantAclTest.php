@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Tenant;
-use App\Models\Role;
-use App\Models\User;
-use Database\Seeders\CentralAclSeeder;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\Role;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
 
 test('a newly created tenant is auto-provisioned with owner and member roles but no demo user', function () {
     $tenant = Tenant::create(['id' => 'tenant-'.uniqid()]);

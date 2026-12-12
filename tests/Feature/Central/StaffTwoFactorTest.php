@@ -1,10 +1,10 @@
 <?php
 
-use App\Enums\AuditEvent;
-use App\Models\AuditLog;
-use App\Models\CentralUser;
-use Database\Seeders\CentralAclSeeder;
 use PragmaRX\Google2FA\Google2FA;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Enums\AuditEvent;
+use SaasCore\Models\AuditLog;
+use SaasCore\Models\CentralUser;
 
 const StaffTwoFactorSecret = 'JBSWY3DPEHPK3PXP';
 

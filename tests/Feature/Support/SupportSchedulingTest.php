@@ -1,23 +1,23 @@
 <?php
 
-use App\Enums\AppointmentStatus;
-use App\Enums\TicketBillingMode;
-use App\Enums\TicketBillingStatus;
-use App\Enums\TicketChannel;
-use App\Models\SupportAppointment;
-use App\Models\SupportAttendanceType;
-use App\Models\SupportBlackout;
-use App\Models\SupportTicket;
-use App\Models\Tenant;
-use App\Notifications\Support\AppointmentBooked;
-use App\Notifications\Support\AppointmentCancelled;
-use App\Services\Support\SupportActor;
-use App\Services\Support\SupportAvailability;
-use App\Services\Support\SupportBookingManager;
-use App\Services\Support\SupportCalendar;
-use App\Services\Support\SupportUsage;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Notification;
+use SaasCore\Enums\AppointmentStatus;
+use SaasCore\Enums\TicketBillingMode;
+use SaasCore\Enums\TicketBillingStatus;
+use SaasCore\Enums\TicketChannel;
+use SaasCore\Models\SupportAppointment;
+use SaasCore\Models\SupportAttendanceType;
+use SaasCore\Models\SupportBlackout;
+use SaasCore\Models\SupportTicket;
+use SaasCore\Models\Tenant;
+use SaasCore\Notifications\Support\AppointmentBooked;
+use SaasCore\Notifications\Support\AppointmentCancelled;
+use SaasCore\Services\Support\SupportActor;
+use SaasCore\Services\Support\SupportAvailability;
+use SaasCore\Services\Support\SupportBookingManager;
+use SaasCore\Services\Support\SupportCalendar;
+use SaasCore\Services\Support\SupportUsage;
 
 beforeEach(function () {
     seedSupport();

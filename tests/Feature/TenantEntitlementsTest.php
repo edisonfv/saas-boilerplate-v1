@@ -1,17 +1,17 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Enums\ModuleActivationAction;
-use App\Enums\ModuleSource;
-use App\Enums\SubscriptionStatus;
-use App\Enums\TenantStatus;
-use App\Events\SubscriptionModuleChanged;
-use App\Models\Module;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Services\TenantEntitlements;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Enums\ModuleActivationAction;
+use SaasCore\Enums\ModuleSource;
+use SaasCore\Enums\SubscriptionStatus;
+use SaasCore\Enums\TenantStatus;
+use SaasCore\Events\SubscriptionModuleChanged;
+use SaasCore\Models\Module;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Tenant;
+use SaasCore\Services\TenantEntitlements;
+use SaasCore\Services\TenantPlanSubscriber;
 
 test('entitlements reflect the modules, features and limits of the subscribed plan', function () {
     $this->seed(CatalogSeeder::class);

@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Module;
-use App\Models\ModulePermission;
-use App\Models\Tenant;
-use App\Models\Permission;
+use SaasCore\Models\Module;
+use SaasCore\Models\ModulePermission;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Tenant;
 
 test('the tenants:sync-permissions command can force sync a module to a specific tenant', function () {
     $module = Module::factory()->create(['slug' => 'inventory']);

@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\CentralUser;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\URL;
+use SaasCore\Models\CentralUser;
 
 test('an unverified central user is redirected to the verification notice from the dashboard', function () {
     $user = CentralUser::factory()->create(['email_verified_at' => null]);

@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\CentralUser;
-use Database\Seeders\CentralAclSeeder;
-use App\Models\Role;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Role;
 
 function staffManager(): CentralUser
 {

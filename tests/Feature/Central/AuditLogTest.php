@@ -1,10 +1,10 @@
 <?php
 
-use App\Enums\AuditEvent;
-use App\Models\AuditLog;
-use App\Models\CentralUser;
-use App\Models\Permission;
-use App\Models\Role;
+use SaasCore\Enums\AuditEvent;
+use SaasCore\Models\AuditLog;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Permission;
+use SaasCore\Models\Role;
 use Stancl\Tenancy\Database\Models\ImpersonationToken;
 
 beforeEach(function () {

@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\Tenant;
-use App\Models\User;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
 
 function createTenantWithDomain(): array
 {

@@ -10,6 +10,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
+        "edisonfv/saas-core": "@dev",
         "inertiajs/inertia-laravel": "^3.0",
         "laravel/fortify": "^1.43",
         "laravel/framework": "^13.17",
@@ -120,5 +121,14 @@
             "wikimedia/composer-merge-plugin": true
         }
     },
-    "minimum-stability": "stable"
+    "minimum-stability": "stable",
+    "repositories": {
+        "saas-core": {
+            "type": "path",
+            "url": "../saas-core",
+            "options": {
+                "symlink": true
+            }
+        }
+    }
 }

@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Tenant;
+use SaasCore\Models\Tenant;
 
 afterEach(function () {
     tenancy()->end();

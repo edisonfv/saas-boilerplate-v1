@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\CentralUser;
-use Database\Seeders\CentralAclSeeder;
 use Illuminate\Support\Facades\Hash;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\CentralUser;
 
 test('a central user can update their name and email', function () {
     $user = CentralUser::factory()->create(['email' => 'old@example.com']);

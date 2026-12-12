@@ -38,7 +38,7 @@ return [
             'report' => false,
         ],
 
-        // Private polymorphic attachments (App\Services\Attachments\AttachmentStore).
+        // Private polymorphic attachments (SaasCore\Services\Attachments\AttachmentStore).
         // Deliberately NOT listed in config('tenancy.filesystem.disks'), so
         // uploads from tenant workspaces land in the central location.
         'attachments' => [

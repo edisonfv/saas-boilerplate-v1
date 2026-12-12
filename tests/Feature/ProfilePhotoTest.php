@@ -1,16 +1,16 @@
 <?php
 
-use App\Enums\BillingPeriod;
-use App\Models\CentralUser;
-use App\Models\Image;
-use App\Models\Plan;
-use App\Models\Tenant;
-use App\Models\User;
-use App\Services\TenantPlanSubscriber;
-use Database\Seeders\CatalogSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use SaasCore\Database\Seeders\CatalogSeeder;
+use SaasCore\Enums\BillingPeriod;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\Image;
+use SaasCore\Models\Plan;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
+use SaasCore\Services\TenantPlanSubscriber;
 
 afterEach(function () {
     tenancy()->end();

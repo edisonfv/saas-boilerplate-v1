@@ -1,21 +1,21 @@
 <?php
 
-use App\Enums\TicketChannel;
-use App\Enums\TicketStatus;
-use App\Models\SupportAppointment;
-use App\Models\SupportAttendanceType;
-use App\Models\SupportBlackout;
-use App\Models\SupportTicket;
-use App\Models\Tenant;
-use App\Models\User;
-use App\Notifications\Support\TicketReceived;
-use App\Services\Support\SupportActor;
-use App\Services\Support\SupportLinks;
-use App\Services\Support\SupportTicketManager;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
+use SaasCore\Enums\TicketChannel;
+use SaasCore\Enums\TicketStatus;
+use SaasCore\Models\SupportAppointment;
+use SaasCore\Models\SupportAttendanceType;
+use SaasCore\Models\SupportBlackout;
+use SaasCore\Models\SupportTicket;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
+use SaasCore\Notifications\Support\TicketReceived;
+use SaasCore\Services\Support\SupportActor;
+use SaasCore\Services\Support\SupportLinks;
+use SaasCore\Services\Support\SupportTicketManager;
 
 beforeEach(function () {
     seedSupport();

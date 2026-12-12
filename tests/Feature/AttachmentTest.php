@@ -1,19 +1,19 @@
 <?php
 
-use App\Enums\TicketChannel;
-use App\Models\Attachment;
-use App\Models\SupportTicket;
-use App\Models\SupportTicketMessage;
-use App\Models\Tenant;
-use App\Models\User;
-use App\Services\Attachments\AttachmentStore;
-use App\Services\Support\SupportActor;
-use App\Services\Support\SupportTicketManager;
 use Illuminate\Database\ClassMorphViolationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
+use SaasCore\Enums\TicketChannel;
+use SaasCore\Models\Attachment;
+use SaasCore\Models\SupportTicket;
+use SaasCore\Models\SupportTicketMessage;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
+use SaasCore\Services\Attachments\AttachmentStore;
+use SaasCore\Services\Support\SupportActor;
+use SaasCore\Services\Support\SupportTicketManager;
 
 beforeEach(function () {
     seedSupport();

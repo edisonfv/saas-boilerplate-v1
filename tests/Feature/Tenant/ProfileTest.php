@@ -1,10 +1,10 @@
 <?php
 
-use App\Models\Tenant;
-use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use SaasCore\Models\Tenant;
+use SaasCore\Models\User;
 
 afterEach(function () {
     tenancy()->end();

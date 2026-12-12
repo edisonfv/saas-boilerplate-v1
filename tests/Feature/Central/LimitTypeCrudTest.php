@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\CentralUser;
-use App\Models\LimitType;
-use Database\Seeders\CentralAclSeeder;
+use SaasCore\Database\Seeders\CentralAclSeeder;
+use SaasCore\Models\CentralUser;
+use SaasCore\Models\LimitType;
 
 function limitTypeManager(): CentralUser
 {
